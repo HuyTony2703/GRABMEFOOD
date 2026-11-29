@@ -54,6 +54,22 @@ public final class SupabaseCaller {
         }
     }
 
+    public boolean isAdmin(String authorization) {
+        try {
+            Boolean admin = client.post().uri("/rest/v1/rpc/is_admin")
+                .header("Authorization", authorization).contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of()).retrieve().body(Boolean.class);
+            return Boolean.TRUE.equals(admin);
+        } catch (RestClientResponseException e) {
+            if (e.getStatusCode().value() == 401 || e.getStatusCode().value() == 403) {
+                throw new AccessDenied();
+            }
+            throw new UpstreamFailure();
+        } catch (RestClientException e) {
+            throw new UpstreamFailure();
+        }
+    }
+
     public static final class AccessDenied extends RuntimeException {
         public AccessDenied() { super("Access denied"); }
     }

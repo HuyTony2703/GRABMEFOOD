@@ -32,5 +32,65 @@ public final class CommentService {
                 "body", body.strip()));
     }
 
+    public List<Map<String, Object>> reply(String authorization, UUID parentId, String body) {
+        UUID author = caller.requireActiveUser(authorization);
+        if (parentId == null || body == null || body.strip().isEmpty()
+            || body.strip().length() > 2000) throw new IllegalArgumentException();
+        List<Map<String, Object>> parent = data.read(authorization, "comments",
+            "id,target_kind,target_id,parent_id", Map.of("id", "eq." + parentId), "id.asc");
+        if (parent.isEmpty()) throw new CommentNotFound();
+        Map<String, Object> p = parent.getFirst();
+        if (p.get("parent_id") != null) throw new IllegalArgumentException("COMMENT_REPLY_DEPTH");
+        String kind = (String) p.get("target_kind");
+        UUID targetId = UUID.fromString((String) p.get("target_id"));
+        return data.write(authorization, HttpMethod.POST, "comments", Map.of(),
+            Map.of("author_id", author, "target_kind", kind, "target_id", targetId,
+                "parent_id", parentId, "body", body.strip()));
+    }
+
+    public List<Map<String, Object>> list(String authorization, String kind, UUID targetId) {
+        caller.requireActiveUser(authorization);
+        if (!"restaurant".equals(kind) && !"dish".equals(kind)) throw new IllegalArgumentException();
+        if (targetId == null) throw new IllegalArgumentException();
+        String table = "restaurant".equals(kind) ? "restaurants" : "dishes";
+        Map<String, String> filters = Map.of("id", "eq." + targetId, "is_public", "eq.true");
+        if (data.read(authorization, table, "id", filters, "id.asc").isEmpty()) {
+            throw new CommentNotFound();
+        }
+        return data.read(authorization, "comments",
+            "id,author_id,target_kind,target_id,parent_id,body,created_at",
+            Map.of("target_kind", "eq." + kind, "target_id", "eq." + targetId),
+            "created_at.asc");
+    }
+
+    public List<Map<String, Object>> update(String authorization, UUID commentId, String body) {
+        UUID author = caller.requireActiveUser(authorization);
+        if (commentId == null || body == null || body.strip().isEmpty()
+            || body.strip().length() > 2000) throw new IllegalArgumentException();
+        List<Map<String, Object>> existing = data.read(authorization, "comments",
+            "id,author_id", Map.of("id", "eq." + commentId), "id.asc");
+        if (existing.isEmpty()) throw new CommentNotFound();
+        if (!author.equals(UUID.fromString((String) existing.getFirst().get("author_id")))) {
+            throw new AccessDenied();
+        }
+        return data.write(authorization, HttpMethod.PATCH, "comments",
+            Map.of("id", "eq." + commentId), Map.of("body", body.strip()));
+    }
+
+    public void delete(String authorization, UUID commentId) {
+        UUID author = caller.requireActiveUser(authorization);
+        if (commentId == null) throw new IllegalArgumentException();
+        List<Map<String, Object>> existing = data.read(authorization, "comments",
+            "id,author_id", Map.of("id", "eq." + commentId), "id.asc");
+        if (existing.isEmpty()) throw new CommentNotFound();
+        if (!author.equals(UUID.fromString((String) existing.getFirst().get("author_id")))
+            && !caller.isAdmin(authorization)) {
+            throw new AccessDenied();
+        }
+        data.write(authorization, HttpMethod.DELETE, "comments",
+            Map.of("id", "eq." + commentId), null);
+    }
+
     public static final class CommentNotFound extends RuntimeException {}
+    public static final class AccessDenied extends RuntimeException {}
 }

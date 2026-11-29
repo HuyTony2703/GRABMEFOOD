@@ -27,6 +27,17 @@ public final class CommentController {
     CommentController(CommentService service) { this.service = service; }
 
     public record NewComment(String kind, UUID targetId, String body) {}
+    public record ReplyComment(UUID parentId, String body) {}
+    public record UpdateComment(String body) {}
+
+    @GetMapping
+    public ResponseEntity<?> list(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                  @RequestParam String kind, @RequestParam UUID targetId) {
+        if (authorization == null) throw new SupabaseCaller.AccessDenied();
+        if (service == null) throw new SupabaseCaller.UpstreamFailure();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+            .body(service.list(authorization, kind, targetId));
+    }
 
     @PostMapping
     public ResponseEntity<?> create(@RequestHeader(value = "Authorization", required = false) String authorization,
@@ -37,6 +48,33 @@ public final class CommentController {
             .body(service.create(authorization, input.kind(), input.targetId(), input.body()));
     }
 
+    @PostMapping("/{id}/replies")
+    public ResponseEntity<?> reply(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                   @PathVariable UUID id, @RequestBody ReplyComment input) {
+        if (authorization == null) throw new SupabaseCaller.AccessDenied();
+        if (service == null) throw new SupabaseCaller.UpstreamFailure();
+        return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore())
+            .body(service.reply(authorization, id, input.body()));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<?> update(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                    @PathVariable UUID id, @RequestBody UpdateComment input) {
+        if (authorization == null) throw new SupabaseCaller.AccessDenied();
+        if (service == null) throw new SupabaseCaller.UpstreamFailure();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+            .body(service.update(authorization, id, input.body()));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                    @PathVariable UUID id) {
+        if (authorization == null) throw new SupabaseCaller.AccessDenied();
+        if (service == null) throw new SupabaseCaller.UpstreamFailure();
+        service.delete(authorization, id);
+        return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
+    }
+
     @ExceptionHandler(SupabaseCaller.AccessDenied.class)
     ResponseEntity<?> denied() { return error(HttpStatus.UNAUTHORIZED, "access_denied"); }
 
@@ -45,6 +83,9 @@ public final class CommentController {
 
     @ExceptionHandler(CommentService.CommentNotFound.class)
     ResponseEntity<?> notFound() { return error(HttpStatus.NOT_FOUND, "not_found"); }
+
+    @ExceptionHandler(CommentService.AccessDenied.class)
+    ResponseEntity<?> authorDenied() { return error(HttpStatus.FORBIDDEN, "access_denied"); }
 
     @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class})
     ResponseEntity<?> invalid() { return error(HttpStatus.BAD_REQUEST, "invalid_request"); }

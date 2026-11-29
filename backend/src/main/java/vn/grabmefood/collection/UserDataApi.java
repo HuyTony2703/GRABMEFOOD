@@ -46,6 +46,27 @@ public final class UserDataApi {
         }
     }
 
+    public List<Map<String, Object>> readPage(String token, String table, String columns,
+                                              Map<String, String> filters, String order, int limit) {
+        try {
+            List<Map<String, Object>> page = client.get().uri(builder -> {
+                builder.path("/" + table).queryParam("select", columns)
+                    .queryParam("order", order).queryParam("limit", limit);
+                filters.forEach(builder::queryParam);
+                return builder.build();
+            }).header("Authorization", token).retrieve().body(ROWS);
+            return page == null ? List.of() : page;
+        } catch (RestClientException e) { throw failure(e); }
+    }
+
+    public Object rpc(String token, String function, Map<String, Object> body) {
+        try {
+            return client.post().uri("/rpc/" + function)
+                .header("Authorization", token).contentType(MediaType.APPLICATION_JSON)
+                .body(body).retrieve().body(Object.class);
+        } catch (RestClientException e) { throw failure(e); }
+    }
+
     public List<Map<String, Object>> write(String token, HttpMethod method, String table,
                                             Map<String, String> filters, Object body) {
         try {
