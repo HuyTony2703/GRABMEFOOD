@@ -33,8 +33,10 @@ $files = @(
   '/db/migrations/20261127_04_accounts.sql',
   '/db/migrations/20261127_05_notifications.sql',
   '/db/migrations/20261127_06_security.sql',
+  '/db/migrations/20261129_07_notification_events.sql',
   '/db/replay/10_checks.sql',
-  '/db/replay/20_rls_checks.sql'
+  '/db/replay/20_rls_checks.sql',
+  '/db/replay/30_notification_events.sql'
 )
 foreach ($f in $files) {
   docker exec gmf-sqlcheck psql -U postgres -d gmfcheck -v ON_ERROR_STOP=1 -q -f $f
@@ -43,8 +45,9 @@ foreach ($f in $files) {
 docker rm -f gmf-sqlcheck
 ```
 
-Kết quả mong đợi: hai dòng `local replay checks passed` và
-`local rls checks passed`. Nếu một file lỗi, `ON_ERROR_STOP` dừng ngay.
+Kết quả mong đợi: ba dòng `local replay checks passed`,
+`local rls checks passed` và `local notification event checks passed`. Nếu một
+file lỗi, `ON_ERROR_STOP` dừng ngay.
 
 ## Kiểm Cloud bằng Auth thật
 
