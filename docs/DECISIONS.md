@@ -23,7 +23,46 @@ hosting miễn phí, migration/recovery, Auth hook Dashboard và acceptance th�
 tế sau khi chuyển đổi. Không tuyên bố GATE-01 của hướng cũ “đã đạt”; phép thử
 quyền mới phải được thiết kế theo surface mới. Không tự đóng Jira Done.
 
+**GRAB-5 (owner duyệt 2026-11-27):** dùng bảng trong schema `public` với
+grants/RLS từng bảng; marker saved item chỉ giữ `target_kind`, `target_id`,
+`saved_at`, không FK tới nội dung và không giữ payload bị ẩn/xóa; thao tác
+thường dùng JWT người dùng theo RLS, credential đặc quyền chỉ dùng cho thao tác
+admin đã xác minh người gọi. Agent chốt theo uỷ quyền: thông báo sinh đồng bộ
+trong cùng transaction, retention 90 ngày, không có bảng lịch sử save/un-save.
+Owner xác nhận Auth hook cũ đã tắt trên Dashboard. SQL nguồn ở
+`database/migrations/`; ngày 2026-11-27 đã áp migration + seed catalog
+public/hidden, owner tạo 3 tài khoản test, và kiểm Auth/RLS A/B thật đạt
+**39/39** (A/B, saved marker, comment, notification, admin, locked token cũ).
+Dữ liệu test đã dọn; secret file đã xóa. Owner đã duyệt GRAB-5 **Done** và
+Jira đã cập nhật; còn nợ replay trên baseline Cloud thứ hai, tranh chấp admin cuối,
+sinh thông báo tự động và xóa tài khoản nhiều bước.
+
+**GRAB-6 (owner đã nghiệm thu Done):** public SSR
+đọc Data API trực tiếp bằng publishable key, không qua Spring cho public
+read. Owner giao agent tự chọn quán tham chiếu và asset, không cần review
+từng ảnh. Đã dùng minh họa gốc local với nhãn không phải ảnh thực tế;
+Google Maps consumer embed không cấu hình billing/API key riêng. Schema
+chỉ bổ sung `image_key` theo migration `20261127141928`; seed và nguồn
+ở [asset evidence](evidence/grab6-public-ssr-2026-11-27/ASSETS.md).
+Không coi nội dung demo là thực đơn/giá/tình trạng hoạt động đã xác minh.
+Owner đã xác nhận nghiệm thu sau lượt chạy lại browser 37 kiểm/0 lỗi và
+cho phép chuyển Jira Done. Không suy ra hệ thống riêng/admin đã tích hợp.
+
 ## Câu hỏi mở cần quyết định trước khi triển khai phần liên quan
+
+**Quy trình/skills (owner duyệt 2026-11-28):** áp dụng
+[phân vai trong AGENTS](../AGENTS.md#skill-workflow) vào Jira GRAB-6..10 và
+plan hiện có. Superpowers điều phối thực hiện; UI UX Pro Max tra cứu UX khi
+cần; Impeccable phục vụ triển khai/review UI. Spec Kit có artifact lịch sử
+nhưng CLI bị Application Control chặn, chưa khôi phục làm nguồn hiện hành.
+Không đổi requirement/rule/dependency/acceptance/status, không xác nhận hồi
+tố công cụ đã chạy và không tạo bộ spec/task thứ hai.
+
+Đã bổ sung liên kết quy ước vào 9 plan hiện có và checklist GRAB-6 trong
+API; đã đọc lại Jira GRAB-6..10 sau cập nhật: mỗi issue có một mục workflow,
+nội dung phạm vi/dependency/acceptance cũ giữ nguyên (không tính chuẩn hóa
+khoảng trắng của Jira), khi đồng bộ status vẫn To Do; GRAB-6 chuyển Done sau
+khi owner nghiệm thu riêng. Không cài/khôi phục Spec Kit.
 
 - **Nội dung/UX:** quy tắc gán khu vực và xử lý chồng lấn; copy VI/EN,
   fallback bản đồ và thông báo khi đích đã xóa. Nguồn chi tiết: [PRD](PRD.md),
