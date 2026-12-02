@@ -1,8 +1,8 @@
 # GRAB-2 wireframe render evidence
 
-**Current acceptance boundary:** DEC-063 clarified by the owner: GRAB-2 accepts the approved design deliverables, not full runtime acceptance. See wireframe §7a A for the per-criterion review and §7a B for runtime traceability to GRAB-7/8/9 and GRAB-10. Historical capture/test statements below retain their original scope; no outstanding runtime or Narrator result is converted to passed.
+**Current acceptance boundary:** DEC-063 clarified by the owner: GRAB-2 accepts the approved design deliverables, not full runtime acceptance. See the [current UX wireframe](../../superpowers/specs/2026-11-23-grab2-wireframes.md); runtime belongs to GRAB-7/8/9 and GRAB-10. Historical capture/test statements below retain their original scope; no outstanding runtime or Narrator result is converted to passed.
 
-**Final design review:** checked all four Jira acceptance criteria against wireframe §2/§8/§9 and DESIGN §1–7. Python filesystem checks verified local Markdown targets, PRD coverage groups, token/accessibility/provenance guidance, all five atlas group anchors, no script/external image/font/iframe resources, and the four PNG dimensions listed below. `git diff --check` found no whitespace errors (LF→CRLF warnings only). No new runtime test or Realtime patch was run for design closure. GitHub main links remain prospective: local uncommitted files were not pushed.
+**Historical design review:** checked the four Jira acceptance criteria against the wireframe as it existed at review time and DESIGN §1–7. Python filesystem checks verified local Markdown targets, PRD coverage groups, token/accessibility/provenance guidance, all five atlas group anchors, no script/external image/font/iframe resources, and the four PNG dimensions listed below. The source wireframe was subsequently condensed for UX-only use; historical section numbers no longer apply. No new runtime test or Realtime patch was run for design closure. GitHub main links remain prospective: local uncommitted files were not pushed.
 
 **Artifact:** `index.html`, a static low-fidelity review atlas derived from the approved text wireframes.
 **Browser:** Chrome 158.0.8127.38, headless with DevTools Protocol; no browser package/tool installed. The earlier evidence pass used Chrome 157.0.8103.79; the current captures were regenerated with 158.0.8127.38.
@@ -75,4 +75,4 @@ This capture pass applies the light editorial design from `DESIGN.md` using its 
 
 ## Limits
 
-This proves only the static HTML atlas was rendered at the listed emulated viewport sizes and the documented static checks were observed. It is not real-device or production-app verification, not an exhaustive WCAG audit, and does not verify product interaction or accessibility acceptance. DEC-082 approves the visual baseline, not runtime acceptance or GRAB-2 Done.
+This proves only the static HTML atlas was rendered at the listed emulated viewport sizes and the documented static checks were observed. It is not real-device or production-app verification, not an exhaustive WCAG audit, and does not verify product interaction or accessibility acceptance. DEC-082 approves the visual baseline; GRAB-2 Done is limited to the design deliverables, not runtime acceptance.
