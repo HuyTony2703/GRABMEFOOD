@@ -1,7 +1,8 @@
 # Database migrations
 
-Nguồn SQL duy nhất cho schema sản phẩm mới. **Chưa migration nào trong thư mục
-này được áp lên Supabase Cloud.** Gate duyệt nằm ở
+Nguồn SQL duy nhất cho schema sản phẩm mới. Migration 01–06 đã áp Cloud trong
+GRAB-5; migration GRAB-8 `20261129_07` và `20261202_08` đã được owner duyệt và
+áp ngày 2026-12-02. Gate duyệt nằm ở
 [`docs/DATABASE.md`](../docs/DATABASE.md).
 
 ## Cấu trúc
@@ -34,6 +35,7 @@ $files = @(
   '/db/migrations/20261127_05_notifications.sql',
   '/db/migrations/20261127_06_security.sql',
   '/db/migrations/20261129_07_notification_events.sql',
+  '/db/migrations/20261202_08_notification_realtime.sql',
   '/db/replay/10_checks.sql',
   '/db/replay/20_rls_checks.sql',
   '/db/replay/30_notification_events.sql'
