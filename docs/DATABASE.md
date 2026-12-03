@@ -1,7 +1,10 @@
 # Database — thiết kế GRAB-5
 
-**Trạng thái:** 6 migration, seed public/hidden và Auth/RLS A/B đã kiểm trên
-Cloud ngày 2026-11-27 theo duyệt của owner. **39/39 check đạt**. Còn giới hạn
+**Trạng thái:** 6 migration GRAB-5, seed public/hidden và Auth/RLS A/B đã kiểm
+trên Cloud ngày 2026-11-27 theo duyệt của owner. **39/39 check đạt**. Hai
+migration GRAB-8 (`20261129_07`, `20261202_08`) đã được owner duyệt và **áp
+Cloud ngày 2026-12-02**; acceptance tầng database/Data API âm đã đạt, còn
+Auth/Realtime/Spring thật chờ phiên đăng nhập test (mục 7.1). Còn giới hạn
 chưa kiểm: replay trên baseline Cloud thứ hai, tranh chấp admin cuối, luồng
  sinh thông báo tự động. GRAB-5 đã được owner duyệt Done; Jira đã chuyển Done.
  SQL nguồn ở
@@ -146,10 +149,15 @@ Nguồn duy nhất trong repo: `database/migrations/`, chạy theo thứ tự t�
 5. `20261127_05_notifications.sql` — hộp thông báo và index.
 6. `20261127_06_security.sql` — REVOKE/GRANT, bật RLS, toàn bộ policy,
    `ALTER DEFAULT PRIVILEGES`.
-7. `20261129_07_notification_events.sql` — **GRAB-8, draft chưa áp Cloud**:
+7. `20261129_07_notification_events.sql` — **GRAB-8, chưa áp Cloud**:
    trigger sinh thông báo cho reply/xóa bởi admin/saved target/món mới và RPC
    admin gửi; `security definer` hẹp, actor lấy từ `auth.uid()`, recipient
-   không lấy từ body. Chờ owner duyệt diff quyền trước khi áp.
+   không lấy từ body. Replay local (postgres:17-alpine) đã pass cả ba nhóm
+   check; chờ owner duyệt diff quyền trước khi áp Cloud.
+8. `20261202_08_notification_realtime.sql` — **GRAB-8, chưa áp Cloud**: thêm
+   `public.notifications` vào publication `supabase_realtime`. Không đổi quyền
+   đọc/ghi; RLS vẫn lọc theo subscriber. Replay local kiểm bảng có trong
+   publication; chờ owner duyệt riêng.
 
 Mỗi file idempotent trong một lần chạy mới (không tự `IF NOT EXISTS` để lỗi
 sớm nếu chạy lặp), có comment mục đích. Khi áp Cloud, mỗi file là một
@@ -227,6 +235,55 @@ Giới hạn còn lại ở mục 7.
    cảnh báo anon gọi được. Chưa drop function.
 6. **Chưa kiểm:** tranh chấp admin cuối trên Cloud (mới có trigger local),
    luồng sinh thông báo tự động, xóa tài khoản nhiều bước/pending-partial.
+
+### 7.1 GRAB-8 — hai migration đã áp Cloud ngày 2026-12-02
+
+Owner duyệt nội dung diff và duyệt áp ngày 2026-12-02. Migration history:
+`20261202115643 grab8_notification_events` và
+`20261202115705 grab8_notification_realtime`. Nguồn repo:
+
+1. `database/migrations/20261129_07_notification_events.sql`
+   - Tạo 4 trigger function `security definer` (`search_path = ''`):
+     `notify_comment_reply`, `notify_comment_removed`,
+     `notify_saved_target_unavailable`, `notify_restaurant_new_dish`.
+   - Tạo 5 trigger: reply sau INSERT `comments`; xóa sau DELETE `comments`;
+     ẩn/xóa `restaurants`; ẩn/xóa `dishes`; món mới sau INSERT `dishes`.
+   - Tạo 2 RPC admin `admin_send_notification(uuid,text,text)` và
+     `admin_send_broadcast(text,text)`, kiểm `auth.uid()` + `is_admin()` trong DB.
+   - Quyền: `REVOKE ALL` 4 trigger function khỏi `public, anon, authenticated`;
+     `REVOKE` RPC admin khỏi `public, anon`; `GRANT EXECUTE` 2 RPC cho
+     `authenticated`. **Không** cấp INSERT trực tiếp trên `notifications`.
+   - Không đổi bảng/cột/RLS policy hiện có; không đổi quyền đọc của người dùng.
+   - Rollback: `drop trigger` 5 trigger; `drop function` 6 function.
+2. `database/migrations/20261202_08_notification_realtime.sql`
+   - `alter publication supabase_realtime add table public.notifications;`
+   - Không đổi grant/RLS; subscriber vẫn chỉ nhận hàng qua policy SELECT của mình.
+   - Rollback: `alter publication supabase_realtime drop table public.notifications;`
+
+**Đã chứng minh local** (postgres:17-alpine, replay từ DB rỗng): 5 loại thông
+báo, dedup theo recipient, nhiều bộ cùng đích chỉ 1 dòng, bỏ lưu trước sự kiện
+không nhận, lưu lại trước sự kiện chỉ 1 dòng, user khóa không nhận, broadcast
+chỉ active, non-admin bị từ chối, reply lỗi không để lại thông báo, xóa quán
+không gửi nhầm thông báo xóa comment, trigger function không gọi được, bảng
+nằm trong publication.
+
+**Đã chứng minh trên Cloud (2026-12-02):** 6 function + 5 trigger + publication
+đúng; acceptance tầng database chạy trong transaction rollback với 3 tài khoản
+GRAB-5 (claim `auth.uid()`) đạt các ca reply, self-reply, món mới, admin xóa
+comment, ẩn quán đã lưu, broadcast/single send, non-admin bị từ chối, RLS đọc
+riêng, user bị khóa và direct insert bị chặn. Data API với publishable key:
+đọc public 200; đọc/ghi `notifications` và gọi RPC admin đều 401. Chi tiết:
+[evidence Cloud](evidence/grab8-cloud-2026-12-02/README.md). Sau chạy đã kiểm
+0 notification/comment/collection/fixture và 0 user bị khóa.
+
+**Chưa chứng minh:** JWT/Auth/PostgREST thật cho A/B/admin (secret file GRAB-5
+đã xóa), `target_path` qua Spring trên Cloud, token cũ của user bị khóa,
+Realtime hai tab/reconnect, event Catalog từ GRAB-9.
+
+**Cần owner cung cấp để đóng GRAB-8:** 2 user test active + 1 admin qua kênh
+secret ngoài chat (không gửi mật khẩu trong chat), hoặc xác nhận dùng lại 3
+tài khoản GRAB-5 và đặt lại mật khẩu qua Dashboard. Sau đó chạy acceptance
+Auth/Data API/Spring/Realtime rồi mới cập nhật Jira.
 
 Owner đã duyệt đóng GRAB-5 dựa trên evidence hiện tại; Jira đã chuyển **Done**.
 Các giới hạn mục 7 vẫn là nợ kiểm chứng, không phải acceptance đã đạt.

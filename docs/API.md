@@ -164,7 +164,7 @@ migration/seed riêng: trình SQL và nguồn/quyền sử dụng trước khi g
 Không xem loader chạy được hoặc build đạt là GRAB-6 Done khi các acceptance
 này còn thiếu. Không thay UI save/comment/auth demo thành tính năng thật
 trong GRAB-6; các luồng riêng thuộc task tương ứng.
-# GRAB-8 — contract đề xuất (local; chưa áp Cloud)
+# GRAB-8 — contract triển khai local (chưa áp Cloud)
 
 Theo REQ-COM-01..03, REQ-NOT-01..04 và BR-COM-01..05/BR-NOT-01..11.
 Owner duyệt hướng thông báo đồng bộ và plan
@@ -202,11 +202,13 @@ event Catalog cần thay đổi cùng transaction nhưng đường ghi Catalog t
 GRAB-9 chưa có, không tuyên bố acceptance end-to-end của loại event đó cho
 đến khi có điểm gọi được owner duyệt.
 
-**Trạng thái triển khai local (2026-11-29):** các endpoint comment/reply/list/
+**Trạng thái triển khai local (2026-12-02):** các endpoint comment/reply/list/
 edit/delete và inbox/read-state/admin-send đã có service + controller Spring,
 test fixture; frontend có comment thread, chuông chưa đọc, trang
-`/thong-bao` và tín hiệu Realtime refetch. Migration
-`database/migrations/20261129_07_notification_events.sql` và replay
-`database/replay/30_notification_events.sql` mới là **nguồn draft**, chưa chạy
-được trong phiên này vì máy không có Docker/PostgreSQL local. Chưa kiểm
-Data API/Auth/RLS/Realtime Cloud; không coi là acceptance GRAB-8.
+`/thong-bao` và tín hiệu Realtime refetch. Mỗi subscriber Realtime dùng topic
+channel riêng để chuông và trang inbox không tái sử dụng channel đã subscribe.
+Migration `database/migrations/20261129_07_notification_events.sql` và replay
+`database/replay/30_notification_events.sql` đã replay pass trên PostgreSQL 17
+Docker local (ba nhóm check), browser check Chrome thật + Spring JAR + fixture
+pass 16 bước. Chưa kiểm Data API/Auth/RLS/Realtime Cloud; không coi là
+acceptance GRAB-8.
