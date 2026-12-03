@@ -14,6 +14,10 @@ create table auth.users (
   id uuid primary key
 );
 
+-- Supabase Cloud creates this publication by default; the local harness needs
+-- it so the Realtime migration can be replayed and checked.
+create publication supabase_realtime;
+
 create function auth.uid()
 returns uuid
 language sql
