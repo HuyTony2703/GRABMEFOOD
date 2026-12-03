@@ -1,0 +1,426 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/?lang=en&q=pho",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/bai-viet?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/bai-viet/bai-demo?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/bai-viet/bai-an",
+    "status": 404,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/tuyen-chon?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/tuyen-chon/tuyen-chon-demo?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000003",
+    "status": 404,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/?lang=en&q=pho",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/?q=ph%E1%BB%9F",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/?area=10000000-0000-0000-0000-000000000001",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000001?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000002/mon/30000000-0000-0000-0000-000000000001",
+    "status": 404,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000002",
+    "status": 404,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/20000000-0000-0000-0000-000000000002",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "path": "/quan/b7e4dc5d-22a8-4bb1-9301-f0f56db2fc0a?lang=en",
+    "status": 200,
+    "ssrMetadata": true
+  },
+  {
+    "width": 1280,
+    "name": "discovery",
+    "path": "/",
+    "ready": true,
+    "overflow": false,
+    "heading": "Tìm quán ăn theo cách của bạn",
+    "lang": "vi",
+    "searchForm": true,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      },
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      },
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "name": "article",
+    "path": "/bai-viet/bai-demo",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo article",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "name": "selection",
+    "path": "/tuyen-chon/tuyen-chon-demo",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo selection",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "name": "restaurant",
+    "path": "/quan/20000000-0000-0000-0000-000000000001",
+    "ready": true,
+    "overflow": false,
+    "heading": "Pho Place A",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "name": "dish",
+    "path": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo beef pho",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "name": "no-dishes",
+    "path": "/quan/20000000-0000-0000-0000-000000000002",
+    "ready": true,
+    "overflow": false,
+    "heading": "Quán Cơm B",
+    "lang": "vi",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "mapDocument": {
+      "attributionVisible": true
+    }
+  },
+  {
+    "width": 1280,
+    "name": "reference-map",
+    "path": "/quan/b7e4dc5d-22a8-4bb1-9301-f0f56db2fc0a",
+    "ready": true,
+    "overflow": false,
+    "heading": "Ngo Quyen 3 broken rice — reference",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "discovery",
+    "path": "/",
+    "ready": true,
+    "overflow": false,
+    "heading": "Tìm quán ăn theo cách của bạn",
+    "lang": "vi",
+    "searchForm": true,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      },
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      },
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "article",
+    "path": "/bai-viet/bai-demo",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo article",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "selection",
+    "path": "/tuyen-chon/tuyen-chon-demo",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo selection",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "restaurant",
+    "path": "/quan/20000000-0000-0000-0000-000000000001",
+    "ready": true,
+    "overflow": false,
+    "heading": "Pho Place A",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "dish",
+    "path": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001",
+    "ready": true,
+    "overflow": false,
+    "heading": "Demo beef pho",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/pho.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "no-dishes",
+    "path": "/quan/20000000-0000-0000-0000-000000000002",
+    "ready": true,
+    "overflow": false,
+    "heading": "Quán Cơm B",
+    "lang": "vi",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "mapDocument": {
+      "attributionVisible": true
+    }
+  },
+  {
+    "width": 390,
+    "name": "reference-map",
+    "path": "/quan/b7e4dc5d-22a8-4bb1-9301-f0f56db2fc0a",
+    "ready": true,
+    "overflow": false,
+    "heading": "Ngo Quyen 3 broken rice — reference",
+    "lang": "en",
+    "searchForm": false,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/assets/rice.png"
+      }
+    ]
+  },
+  {
+    "interaction": "GET search form and locale preservation",
+    "ready": true,
+    "count": 1,
+    "localeLink": "/?q=pho&area="
+  },
+  {
+    "interaction": "Blocked map fallback",
+    "help": true,
+    "blockedRequests": 2,
+    "correctPlaceLink": true
+  },
+  {
+    "interaction": "Runtime console and hydration",
+    "errors": 0
+  },
+  {
+    "interaction": "Google consumer embed",
+    "responses": [
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      },
+      {
+        "status": 200
+      }
+    ],
+    "providerErrors": [
+      {
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "error": "net::ERR_BLOCKED_BY_CLIENT",
+        "reason": "inspector"
+      }
+    ]
+  }
+]
