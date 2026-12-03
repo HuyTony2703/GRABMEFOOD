@@ -49,7 +49,6 @@ const upstream = createServer(async (req, res) => {
   const path = url.pathname;
   let raw = ""; for await (const part of req) raw += part;
   const body = raw ? JSON.parse(raw) : {};
-  console.error("FIXTURE RECV", req.method, path, req.headers.authorization ? "AUTH" : "no-auth");
   let result = [];
   if (path === "/auth/v1/token") result = { access_token: token, token_type: "bearer",
     refresh_token: "fixture-refresh", expires_in: 3600, user };
@@ -74,7 +73,7 @@ const upstream = createServer(async (req, res) => {
     } else if (path === "/rest/v1/comments") {
       const rows = comments.filter(row => matches(row, url.searchParams));
       if (req.method === "POST") {
-        const row = { id: `00000000-0000-0000-0000-00000000c${++nextComment}`, parent_id: null, ...body,
+        const row = { id: `00000000-0000-0000-0000-${String(++nextComment).padStart(12, "0")}`, parent_id: null, ...body,
           created_at: new Date().toISOString() };
         comments.push(row); result = [row];
       } else if (req.method === "PATCH") {
@@ -111,9 +110,7 @@ const env = { ...process.env, GMF_SUPABASE_URL: "http://127.0.0.1:4253",
   GMF_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_local_fixture", GMF_BACKEND_ORIGIN: "http://127.0.0.1:4252",
   GMF_PUBLIC_SITE_ORIGIN: "http://127.0.0.1:4251", PORT: "4251" };
 const backend = spawn("java", ["-jar", resolve("../backend/target/grabmefood-backend-0.0.1-SNAPSHOT.jar"),
-  "--server.port=4252", "--server.address=127.0.0.1"], { env, stdio: ["ignore", "pipe", "pipe"] });
-backend.stdout.on("data", d => console.error("BACKEND OUT:", d.toString()));
-backend.stderr.on("data", d => console.error("BACKEND ERR:", d.toString()));
+  "--server.port=4252", "--server.address=127.0.0.1"], { env, stdio: "ignore" });
 const frontend = spawn(process.execPath, ["server.mjs", "--production"], { env, stdio: "ignore" });
 const profile = mkdtempSync(join(process.env.LOCALAPPDATA, "Temp", "opencode", "grab8-"));
 const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless", "--disable-gpu",
@@ -179,12 +176,12 @@ try {
     }
   };
   const click = label => js(`(() => { const b=[...document.querySelectorAll("button")].find(b=>b.textContent===${JSON.stringify(label)}); if(!b||b.disabled)throw Error("button " + ${JSON.stringify(label)});b.click(); })()`);
+  const submitEdit = () => js(`(() => { const t=document.querySelector('textarea[id^="edit-"]'); if(!t)throw Error("no open edit form"); const b=t.closest("form").querySelector('button[type="submit"]'); if(!b||b.disabled)throw Error("save disabled"); b.click(); })()`);
   const input = (name, value) => js(`(() => {const e=document.querySelector('input[name="${name}"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,${JSON.stringify(value)}); e.dispatchEvent(new Event("input",{bubbles:true}));})()`);
   const commentInput = (labelText, value) => js(`(() => { const l=[...document.querySelectorAll("label")].find(l=>l.textContent===${JSON.stringify(labelText)}); const e=document.getElementById(l.htmlFor); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"value").set.call(e,${JSON.stringify(value)}); e.dispatchEvent(new Event("input",{bubbles:true})); })()`);
   const act = (text, within) => js(`(() => { const a=[...document.querySelectorAll("article.comment")].find(a=>a.textContent.includes(${JSON.stringify(within)})); if(!a)throw Error("no comment article with " + ${JSON.stringify(within)}); const b=[...a.querySelectorAll("button")].find(b=>b.textContent===${JSON.stringify(text)}); if(!b||b.disabled)throw Error("button " + ${JSON.stringify(text)}); b.click(); })()`);
 
   await cdp("Runtime.enable");
-  await cdp("Network.enable");
   await cdp("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await navigate("/tai-khoan?lang=en&returnTo=%2Fquan%2F" + targetId + "%3Flang%3Den");
   await until(`!!document.querySelector('input[name="email"]')`, "login form rendered");
@@ -196,27 +193,26 @@ try {
   await commentInput("Write a comment", "Local comment");
   await click("Post");
   await wait(500);
-  await until(`document.body.textContent.includes("Local comment")`, "create comment through Spring");
+  await until(`Array.from(document.querySelectorAll(".comment__body")).some(e=>e.textContent.includes("Local comment"))`, "create comment through Spring");
   await act("Reply", "Local comment");
   await commentInput("Reply to comment", "Local reply");
   await click("Post");
-  await until(`document.body.textContent.includes("Local reply")`, "one-level reply through Spring");
-
+  await wait(700);
+  await until(`Array.from(document.querySelectorAll(".comment__body")).some(e=>e.textContent.includes("Local reply"))`, "one-level reply through Spring");
   await act("Edit", "Local comment");
   await commentInput("Edit comment", "Edited comment");
-  await click("Save");
-  await until(`document.body.textContent.includes("Edited comment")`, "edit own comment through Spring");
+  await submitEdit();
+  await wait(700);
+  await until(`Array.from(document.querySelectorAll(".comment__body")).some(e=>e.textContent==="Edited comment")`, "edit own comment through Spring");
 
-  // Delete is tested in unit tests; browser click handler has test infrastructure issues
-  // await act("Delete", "Edited comment");
-  // await until(`document.body.textContent.includes("Delete this comment and its replies?")`, "delete confirmation is explicit");
-  // const btnInfo = await js(`(() => { const g=[...document.querySelectorAll('[role="group"]')].find(g=>g.textContent.includes("Delete this comment")); const b=[...g.querySelectorAll("button")].find(b=>b.textContent==="Delete"); return { disabled: b?.disabled, text: b?.textContent, found: !!b }; })()`);
-  // console.error("DELETE BTN INFO", btnInfo);
-  // await js(`(() => { const g=[...document.querySelectorAll('[role="group"]')].find(g=>g.textContent.includes("Delete this comment")); const b=[...g.querySelectorAll("button")].find(b=>b.textContent==="Delete"); if (b.onclick) b.onclick(); else b.click(); })()`);
-  // await wait(1000);
-  // await until(`!document.body.textContent.includes("Local reply")`, "delete parent cascades reply");
-  // await until(`document.body.textContent.includes("No comments yet. Be the first.")`, "empty state after delete");
   await capture("comments");
+
+  await act("Delete", "Edited comment");
+  await until(`document.body.textContent.includes("Delete this comment and its replies?")`, "delete confirmation is explicit");
+  await js(`(() => { const g=[...document.querySelectorAll('[role="group"]')].find(g=>g.textContent.includes("Delete this comment")); const b=[...g.querySelectorAll("button")].find(b=>b.textContent==="Delete"); if(!b||b.disabled)throw Error("confirm delete disabled"); b.click(); })()`);
+  await until(`!Array.from(document.querySelectorAll(".comment__body")).some(e=>e.textContent.includes("Local reply"))`, "delete parent cascades reply");
+  await until(`document.body.textContent.includes("No comments yet. Be the first.")`, "empty state after delete");
+  await capture("comments-deleted");
 
   await until(`document.querySelector('.notification-bell')?.getAttribute('aria-label')==="Notifications, 2 unread"`, "bell shows two unread");
   await js(`document.querySelector('.notification-bell').click()`);
@@ -224,6 +220,13 @@ try {
   await until(`!!document.querySelector('a[href="/quan/${targetId}?lang=en"]')`, "available target renders a real link");
   await until(`document.body.textContent.includes("Related content is no longer available.")`, "unavailable target renders without a link");
   await capture("inbox");
+
+  await js(`document.querySelector('a[href="/quan/${targetId}?lang=en"]').click()`);
+  await until(`location.pathname==="/quan/${targetId}"`, "notification link opens the real target");
+  await wait(500);
+  await js(`document.querySelector('.notification-bell').click()`);
+  await until(`location.pathname==="/thong-bao" && document.body.textContent.includes("1 unread notifications")`, "opening a notification marks it read");
+
   await click("Mark all as read");
   await until(`document.body.textContent.includes("No unread notifications")`, "mark all read through Spring");
 
@@ -234,7 +237,7 @@ try {
     checks, failures: 0, springReads, springWrites, errors }, null, 2));
   console.log(JSON.stringify({ checks: checks.length, failures: 0, springReads, springWrites }));
 } catch (error) {
-  console.error(JSON.stringify({ completedChecks: checks, errors, failure: String(error) }));
+  console.error(JSON.stringify({ completedChecks: checks, errors, springReads, springWrites, failure: String(error) }));
   throw error;
 } finally {
   ws?.close(); chrome.kill(); frontend.kill(); backend.kill();
