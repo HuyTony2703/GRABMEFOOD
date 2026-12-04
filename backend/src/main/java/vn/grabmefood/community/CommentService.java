@@ -73,8 +73,11 @@ public final class CommentService {
         if (!author.equals(UUID.fromString((String) existing.getFirst().get("author_id")))) {
             throw new AccessDenied();
         }
-        return data.write(authorization, HttpMethod.PATCH, "comments",
+        var updated=data.write(authorization, HttpMethod.PATCH, "comments",
             Map.of("id", "eq." + commentId), Map.of("body", body.strip()));
+        if(updated.isEmpty()) throw new CommentNotFound();
+        if(updated.size()!=1) throw new SupabaseCaller.UpstreamFailure();
+        return updated;
     }
 
     public void delete(String authorization, UUID commentId) {
@@ -87,8 +90,10 @@ public final class CommentService {
             && !caller.isAdmin(authorization)) {
             throw new AccessDenied();
         }
-        data.write(authorization, HttpMethod.DELETE, "comments",
+        var deleted=data.write(authorization, HttpMethod.DELETE, "comments",
             Map.of("id", "eq." + commentId), null);
+        if(deleted.isEmpty()) throw new CommentNotFound();
+        if(deleted.size()!=1) throw new SupabaseCaller.UpstreamFailure();
     }
 
     public static final class CommentNotFound extends RuntimeException {}
