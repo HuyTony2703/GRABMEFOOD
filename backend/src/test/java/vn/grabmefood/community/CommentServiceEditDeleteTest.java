@@ -15,6 +15,7 @@ class CommentServiceEditDeleteTest {
     private final List<String> writes = new ArrayList<>();
     private volatile String commentAuthor = USER.toString();
     private volatile boolean admin;
+    private volatile boolean patchEmpty;
     private static final UUID USER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID OTHER = UUID.fromString("00000000-0000-0000-0000-000000000002");
     private static final UUID COMMENT = UUID.fromString("00000000-0000-0000-0000-000000000006");
@@ -37,7 +38,10 @@ class CommentServiceEditDeleteTest {
             } else if (path.startsWith("/rest/v1/comments") && (method.equals("PATCH") || method.equals("DELETE"))) {
                 String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                 writes.add(method + " " + fullPath + " " + body);
-                response = "[]";
+                if(method.equals("DELETE")) {
+                    assertEquals("return=representation",exchange.getRequestHeaders().getFirst("Prefer"));
+                    response = "[{\"id\":\""+COMMENT+"\"}]";
+                } else response = patchEmpty ? "[]" : "[{\"id\":\"" + COMMENT + "\"}]";
             }
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -67,6 +71,14 @@ class CommentServiceEditDeleteTest {
         assertThrows(IllegalArgumentException.class,
             () -> service.update("Bearer test-token", COMMENT, "a".repeat(2001)));
         assertTrue(writes.isEmpty());
+    }
+
+    @Test void emptyPatchAfterReadCannotReportSuccessfulUpdate() {
+        patchEmpty = true;
+        assertThrows(CommentService.CommentNotFound.class,
+            () -> service.update("Bearer test-token", COMMENT, "Updated body"));
+        assertEquals(1, writes.size());
+        assertTrue(writes.getFirst().contains("PATCH"));
     }
 
     @Test void deletesOwnComment() {

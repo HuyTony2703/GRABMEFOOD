@@ -14,6 +14,7 @@ class CommentServiceTest {
     private CommentService service;
     private final List<String> writes = new ArrayList<>();
     private boolean available = true;
+    private boolean existingComment = false;
     private static final UUID USER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID TARGET = UUID.fromString("00000000-0000-0000-0000-000000000003");
 
@@ -32,6 +33,8 @@ class CommentServiceTest {
                 writes.add(body);
                 response = "[" + body + "]";
             }
+            else if (path.equals("/rest/v1/comments") && method.equals("GET") && existingComment)
+                response = "[{\"id\":\""+TARGET+"\",\"author_id\":\""+USER+"\"}]";
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json");
             exchange.sendResponseHeaders(200, bytes.length);
@@ -65,5 +68,9 @@ class CommentServiceTest {
         assertThrows(CommentService.CommentNotFound.class,
             () -> service.create("Bearer test-token", "restaurant", TARGET, "No"));
         assertTrue(writes.isEmpty());
+    }
+    @Test void emptyDeleteAfterReadCannotReportSuccessfulRemoval() {
+        existingComment = true;
+        assertThrows(CommentService.CommentNotFound.class, () -> service.delete("Bearer test-token", TARGET));
     }
 }
