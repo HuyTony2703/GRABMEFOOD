@@ -136,9 +136,6 @@ try {
   const bReplies = await asB(`/notifications?select=id&kind=eq.comment_reply&target_id=eq.${replyId}`);
   check("B does not receive own reply notice", bReplies.status === 200 && bReplies.body?.length === 0, `rows ${bReplies.body?.length}`);
 
-  const bNotif = await asB(`/notifications?select=id,read_at&kind=eq.comment_reply&target_id=eq.${replyId}`);
-  const bNotifId = bNotif.body?.[0]?.id;
-
   const nonAdminBroadcast = await asB("/rpc/admin_send_broadcast", {
     method: "POST", body: JSON.stringify({ p_message_vi: "x", p_message_en: "y" }),
   });
@@ -156,8 +153,9 @@ try {
 
   const aBroadcast = await asA(`/notifications?select=id&kind=eq.admin_broadcast&created_at=gte.${startedAt}`);
   check("A sees broadcast and direct", aBroadcast.status === 200 && aBroadcast.body?.length === 2, `rows ${aBroadcast.body?.length}`);
-  const bBroadcast = await asB(`/notifications?select=id&kind=eq.admin_broadcast&created_at=gte.${startedAt}`);
+  const bBroadcast = await asB(`/notifications?select=id,read_at&kind=eq.admin_broadcast&created_at=gte.${startedAt}`);
   check("B sees broadcast only", bBroadcast.status === 200 && bBroadcast.body?.length === 1, `rows ${bBroadcast.body?.length}`);
+  const bNotifId = bBroadcast.body?.[0]?.id;
 
   if (bNotifId) {
     const crossRead = await asA(`/notifications?select=id&id=eq.${bNotifId}`);
@@ -183,6 +181,24 @@ try {
     body: JSON.stringify({ recipient_id: a.id, kind: "admin_broadcast", message_vi: "x", message_en: "y", dedup_key: "grab8-direct" }),
   });
   check("User cannot insert notification", directInsert.status === 401 || directInsert.status === 403, `${directInsert.status}`);
+
+  const bogusAuthor = await asA("/comments", {
+    method: "POST",
+    body: JSON.stringify({ author_id: b.id, target_kind: "restaurant", target_id: PUBLIC_RESTAURANT, body: `${PREFIX} forged author` }),
+  });
+  check("A cannot post as B", bogusAuthor.status === 401 || bogusAuthor.status === 403, `${bogusAuthor.status}`);
+
+  const bEdit = await asB(`/comments?id=eq.${rootId}`, {
+    method: "PATCH", body: JSON.stringify({ body: `${PREFIX} hijacked` }),
+  });
+  check("B PATCH on A comment is a no-op", bEdit.status === 204 || bEdit.status === 200, `${bEdit.status}`);
+  const rootAfterEdit = await asA(`/comments?select=body&id=eq.${rootId}`);
+  check("A comment body unchanged", rootAfterEdit.body?.[0]?.body === `${PREFIX} root A`, String(rootAfterEdit.body?.[0]?.body));
+
+  const bDelete = await asB(`/comments?id=eq.${rootId}`, { method: "DELETE" });
+  check("B DELETE on A comment is a no-op", bDelete.status === 204 || bDelete.status === 200, `${bDelete.status}`);
+  const rootAfterDelete = await asA(`/comments?select=id&id=eq.${rootId}`);
+  check("A comment still exists", rootAfterDelete.body?.length === 1, `rows ${rootAfterDelete.body?.length}`);
 
   const remove = await asAdmin(`/comments?id=eq.${rootId}`, { method: "DELETE" });
   check("Admin deletes A comment", remove.status === 204 || remove.status === 200, `${remove.status}`);
