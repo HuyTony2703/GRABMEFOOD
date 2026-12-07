@@ -15,6 +15,8 @@ class CommentServiceTest {
     private final List<String> writes = new ArrayList<>();
     private boolean available = true;
     private boolean existingComment = false;
+    private boolean admin = false;
+    private boolean hidden = false;
     private static final UUID USER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID TARGET = UUID.fromString("00000000-0000-0000-0000-000000000003");
 
@@ -26,8 +28,10 @@ class CommentServiceTest {
             String response = "[]";
             if (path.equals("/auth/v1/user")) response = "{\"id\":\"" + USER + "\"}";
             else if (path.equals("/rest/v1/rpc/is_active")) response = "true";
+            else if (path.equals("/rest/v1/rpc/is_admin")) response = Boolean.toString(admin);
             else if (path.equals("/rest/v1/restaurants"))
-                response = available ? "[{\"id\":\"" + TARGET + "\"}]" : "[]";
+                response = available && (!hidden || (admin && !exchange.getRequestURI().getQuery().contains("is_public")))
+                    ? "[{\"id\":\"" + TARGET + "\"}]" : "[]";
             else if (path.equals("/rest/v1/comments") && method.equals("POST")) {
                 String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                 writes.add(body);
@@ -72,5 +76,19 @@ class CommentServiceTest {
     @Test void emptyDeleteAfterReadCannotReportSuccessfulRemoval() {
         existingComment = true;
         assertThrows(CommentService.CommentNotFound.class, () -> service.delete("Bearer test-token", TARGET));
+    }
+    @Test void explicitModerationCanReadHiddenTargetForAdmin() {
+        admin = true; hidden = true; existingComment = true;
+        assertEquals(1, service.listForModeration("Bearer test-token", "restaurant", TARGET).size());
+    }
+    @Test void ordinaryListDoesNotReadHiddenTargetEvenForAdmin() {
+        admin = true; hidden = true; existingComment = true;
+        assertThrows(CommentService.CommentNotFound.class,
+            () -> service.list("Bearer test-token", "restaurant", TARGET));
+    }
+    @Test void nonAdminCannotUseModerationSurface() {
+        hidden = true; existingComment = true;
+        assertThrows(CommentService.AccessDenied.class,
+            () -> service.listForModeration("Bearer test-token", "restaurant", TARGET));
     }
 }

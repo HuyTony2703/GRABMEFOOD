@@ -1,0 +1,4698 @@
+{
+  "target": "Cloud public SSR (read-only)",
+  "checkedAt": "2026-12-07T02:54:21.605Z",
+  "checks": 632,
+  "failures": 0,
+  "failed": [],
+  "results": [
+    {
+      "name": "1280px discovery-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px discovery-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "1280px discovery-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px discovery-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px discovery-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px discovery-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tìm quán ăn theo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Một vòng quanh những hương vị thân quen"
+        },
+        {
+          "level": 2,
+          "text": "Quán quanh bạn"
+        },
+        {
+          "level": 3,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 3,
+          "text": "Quán Cơm B"
+        },
+        {
+          "level": 3,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "1280px discovery-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px discovery-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px discovery-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px discovery-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px discovery-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/"
+      }
+    },
+    {
+      "name": "1280px discovery-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px discovery-en-search: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Find your next place to eat"
+        },
+        {
+          "level": 2,
+          "text": "A tour of familiar flavors"
+        },
+        {
+          "level": 2,
+          "text": "Restaurants near you"
+        },
+        {
+          "level": 3,
+          "text": "Pho Place A"
+        }
+      ]
+    },
+    {
+      "name": "1280px discovery-en-search: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-en-search: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-en-search: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-en-search: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px discovery-en-search: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/?lang=en"
+      }
+    },
+    {
+      "name": "1280px discovery-en-search: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px restaurant-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Vị trí"
+        },
+        {
+          "level": 2,
+          "text": "Các món"
+        },
+        {
+          "level": 2,
+          "text": "Bình luận"
+        }
+      ]
+    },
+    {
+      "name": "1280px restaurant-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Quán Phở A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1280px restaurant-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1280px restaurant-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px restaurant-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1280px restaurant-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px restaurant-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px restaurant-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px restaurant-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Pho Place A"
+        },
+        {
+          "level": 2,
+          "text": "Location"
+        },
+        {
+          "level": 2,
+          "text": "Dishes"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "1280px restaurant-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px restaurant-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px restaurant-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px restaurant-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px restaurant-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Pho Place A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px restaurant-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "1280px restaurant-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px dish-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px dish-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "dish",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1280px dish-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px dish-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px dish-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px dish-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo beef pho"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "1280px dish-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px dish-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px dish-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px dish-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px dish-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px dish-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px dish-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px dish-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo beef pho · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px dish-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "1280px dish-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px article-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px article-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "article",
+        "status": 200,
+        "pathname": "/bai-viet/bai-demo"
+      }
+    },
+    {
+      "name": "1280px article-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px article-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px article-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px article-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo article"
+        }
+      ]
+    },
+    {
+      "name": "1280px article-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px article-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px article-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px article-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px article-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px article-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px article-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px article-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo article · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px article-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bai-viet/bai-demo?lang=en"
+      }
+    },
+    {
+      "name": "1280px article-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px selection-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px selection-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "selection",
+        "status": 200,
+        "pathname": "/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "1280px selection-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px selection-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px selection-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px selection-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tuyển chọn demo"
+        },
+        {
+          "level": 2,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Phở bò demo"
+        },
+        {
+          "level": 2,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "1280px selection-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px selection-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px selection-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px selection-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px selection-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px selection-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px selection-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px selection-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Tuyển chọn demo · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px selection-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "1280px selection-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1280px account-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px account-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "1280px account-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px account-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px account-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px account-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tài khoản"
+        }
+      ]
+    },
+    {
+      "name": "1280px account-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px account-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px account-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px account-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px account-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan"
+      }
+    },
+    {
+      "name": "1280px account-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1280px account-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px account-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "1280px account-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px account-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px account-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px account-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Account"
+        }
+      ]
+    },
+    {
+      "name": "1280px account-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px account-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px account-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px account-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px account-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px account-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan?lang=en"
+      }
+    },
+    {
+      "name": "1280px account-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px collections-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px collections-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/bo-suu-tap"
+      }
+    },
+    {
+      "name": "1280px collections-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px collections-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px collections-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px collections-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Collections"
+        }
+      ]
+    },
+    {
+      "name": "1280px collections-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px collections-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px collections-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px collections-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px collections-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px collections-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px collections-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px collections-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px collections-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bo-suu-tap?lang=en"
+      }
+    },
+    {
+      "name": "1280px collections-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px notifications-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px notifications-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/thong-bao"
+      }
+    },
+    {
+      "name": "1280px notifications-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px notifications-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px notifications-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px notifications-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Notifications"
+        }
+      ]
+    },
+    {
+      "name": "1280px notifications-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px notifications-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px notifications-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px notifications-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px notifications-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px notifications-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px notifications-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px notifications-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px notifications-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/thong-bao?lang=en"
+      }
+    },
+    {
+      "name": "1280px notifications-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1280px admin-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px admin-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/quan-tri"
+      }
+    },
+    {
+      "name": "1280px admin-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1280px admin-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px admin-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px admin-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quản trị nội dung"
+        }
+      ]
+    },
+    {
+      "name": "1280px admin-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px admin-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px admin-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px admin-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px admin-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px admin-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px admin-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px admin-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px admin-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan-tri"
+      }
+    },
+    {
+      "name": "1280px admin-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1280px missing-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1280px missing-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "missing",
+        "status": 404,
+        "pathname": "/khong-ton-tai"
+      }
+    },
+    {
+      "name": "1280px missing-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "1280px missing-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1280px missing-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1280px missing-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Không tìm thấy trang"
+        }
+      ]
+    },
+    {
+      "name": "1280px missing-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1280px missing-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px missing-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px missing-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px missing-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1280px missing-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px missing-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280px missing-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Không tìm thấy trang · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1280px missing-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": ""
+      }
+    },
+    {
+      "name": "1280px missing-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px discovery-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px discovery-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "1440px discovery-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px discovery-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px discovery-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px discovery-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tìm quán ăn theo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Một vòng quanh những hương vị thân quen"
+        },
+        {
+          "level": 2,
+          "text": "Quán quanh bạn"
+        },
+        {
+          "level": 3,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 3,
+          "text": "Quán Cơm B"
+        },
+        {
+          "level": 3,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "1440px discovery-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px discovery-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px discovery-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px discovery-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px discovery-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/"
+      }
+    },
+    {
+      "name": "1440px discovery-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px discovery-en-search: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Find your next place to eat"
+        },
+        {
+          "level": 2,
+          "text": "A tour of familiar flavors"
+        },
+        {
+          "level": 2,
+          "text": "Restaurants near you"
+        },
+        {
+          "level": 3,
+          "text": "Pho Place A"
+        }
+      ]
+    },
+    {
+      "name": "1440px discovery-en-search: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-en-search: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-en-search: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-en-search: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px discovery-en-search: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/?lang=en"
+      }
+    },
+    {
+      "name": "1440px discovery-en-search: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px restaurant-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Vị trí"
+        },
+        {
+          "level": 2,
+          "text": "Các món"
+        },
+        {
+          "level": 2,
+          "text": "Bình luận"
+        }
+      ]
+    },
+    {
+      "name": "1440px restaurant-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Quán Phở A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1440px restaurant-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px restaurant-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px restaurant-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1440px restaurant-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px restaurant-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px restaurant-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px restaurant-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Pho Place A"
+        },
+        {
+          "level": 2,
+          "text": "Location"
+        },
+        {
+          "level": 2,
+          "text": "Dishes"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "1440px restaurant-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px restaurant-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px restaurant-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px restaurant-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px restaurant-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Pho Place A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px restaurant-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "1440px restaurant-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px dish-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px dish-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "dish",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "1440px dish-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px dish-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px dish-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px dish-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo beef pho"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "1440px dish-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px dish-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px dish-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px dish-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px dish-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px dish-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px dish-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px dish-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo beef pho · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px dish-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "1440px dish-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px article-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px article-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "article",
+        "status": 200,
+        "pathname": "/bai-viet/bai-demo"
+      }
+    },
+    {
+      "name": "1440px article-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px article-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px article-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px article-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo article"
+        }
+      ]
+    },
+    {
+      "name": "1440px article-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px article-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px article-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px article-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px article-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px article-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px article-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px article-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo article · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px article-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bai-viet/bai-demo?lang=en"
+      }
+    },
+    {
+      "name": "1440px article-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px selection-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px selection-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "selection",
+        "status": 200,
+        "pathname": "/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "1440px selection-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px selection-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px selection-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px selection-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tuyển chọn demo"
+        },
+        {
+          "level": 2,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Phở bò demo"
+        },
+        {
+          "level": 2,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "1440px selection-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px selection-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px selection-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px selection-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px selection-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px selection-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px selection-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px selection-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Tuyển chọn demo · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px selection-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "1440px selection-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px account-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px account-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "1440px account-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px account-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px account-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px account-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tài khoản"
+        }
+      ]
+    },
+    {
+      "name": "1440px account-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px account-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px account-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px account-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px account-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan"
+      }
+    },
+    {
+      "name": "1440px account-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px account-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px account-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "1440px account-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px account-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px account-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px account-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Account"
+        }
+      ]
+    },
+    {
+      "name": "1440px account-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px account-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px account-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px account-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px account-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px account-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan?lang=en"
+      }
+    },
+    {
+      "name": "1440px account-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px collections-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px collections-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/bo-suu-tap"
+      }
+    },
+    {
+      "name": "1440px collections-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px collections-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px collections-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px collections-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Collections"
+        }
+      ]
+    },
+    {
+      "name": "1440px collections-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px collections-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px collections-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px collections-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px collections-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px collections-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px collections-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px collections-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px collections-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bo-suu-tap?lang=en"
+      }
+    },
+    {
+      "name": "1440px collections-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px notifications-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px notifications-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/thong-bao"
+      }
+    },
+    {
+      "name": "1440px notifications-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px notifications-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px notifications-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px notifications-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Notifications"
+        }
+      ]
+    },
+    {
+      "name": "1440px notifications-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px notifications-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px notifications-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px notifications-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px notifications-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px notifications-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px notifications-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px notifications-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px notifications-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/thong-bao?lang=en"
+      }
+    },
+    {
+      "name": "1440px notifications-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "1440px admin-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px admin-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/quan-tri"
+      }
+    },
+    {
+      "name": "1440px admin-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "1440px admin-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px admin-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px admin-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quản trị nội dung"
+        }
+      ]
+    },
+    {
+      "name": "1440px admin-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px admin-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px admin-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px admin-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px admin-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px admin-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px admin-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px admin-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px admin-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan-tri"
+      }
+    },
+    {
+      "name": "1440px admin-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "1440px missing-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "1440px missing-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "missing",
+        "status": 404,
+        "pathname": "/khong-ton-tai"
+      }
+    },
+    {
+      "name": "1440px missing-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "1440px missing-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "1440px missing-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "1440px missing-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Không tìm thấy trang"
+        }
+      ]
+    },
+    {
+      "name": "1440px missing-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "1440px missing-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px missing-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px missing-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px missing-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "1440px missing-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px missing-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440px missing-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Không tìm thấy trang · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "1440px missing-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": ""
+      }
+    },
+    {
+      "name": "1440px missing-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px discovery-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px discovery-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "390px discovery-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px discovery-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px discovery-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px discovery-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tìm quán ăn theo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Một vòng quanh những hương vị thân quen"
+        },
+        {
+          "level": 2,
+          "text": "Quán quanh bạn"
+        },
+        {
+          "level": 3,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 3,
+          "text": "Quán Cơm B"
+        },
+        {
+          "level": 3,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "390px discovery-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px discovery-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px discovery-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px discovery-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px discovery-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/"
+      }
+    },
+    {
+      "name": "390px discovery-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px discovery-en-search: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px discovery-en-search: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "discovery",
+        "status": 200,
+        "pathname": "/"
+      }
+    },
+    {
+      "name": "390px discovery-en-search: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px discovery-en-search: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px discovery-en-search: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px discovery-en-search: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Find your next place to eat"
+        },
+        {
+          "level": 2,
+          "text": "A tour of familiar flavors"
+        },
+        {
+          "level": 2,
+          "text": "Restaurants near you"
+        },
+        {
+          "level": 3,
+          "text": "Pho Place A"
+        }
+      ]
+    },
+    {
+      "name": "390px discovery-en-search: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px discovery-en-search: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-en-search: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-en-search: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px discovery-en-search: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px discovery-en-search: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-en-search: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px discovery-en-search: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px discovery-en-search: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/?lang=en"
+      }
+    },
+    {
+      "name": "390px discovery-en-search: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px restaurant-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px restaurant-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "390px restaurant-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px restaurant-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px restaurant-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px restaurant-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Vị trí"
+        },
+        {
+          "level": 2,
+          "text": "Các món"
+        },
+        {
+          "level": 2,
+          "text": "Bình luận"
+        }
+      ]
+    },
+    {
+      "name": "390px restaurant-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px restaurant-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px restaurant-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px restaurant-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Quán Phở A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px restaurant-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "390px restaurant-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px restaurant-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px restaurant-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "restaurant",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "390px restaurant-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px restaurant-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px restaurant-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px restaurant-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Pho Place A"
+        },
+        {
+          "level": 2,
+          "text": "Location"
+        },
+        {
+          "level": 2,
+          "text": "Dishes"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "390px restaurant-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px restaurant-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px restaurant-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px restaurant-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px restaurant-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Pho Place A · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px restaurant-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "390px restaurant-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px dish-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px dish-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "dish",
+        "status": 200,
+        "pathname": "/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "name": "390px dish-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px dish-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px dish-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px dish-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo beef pho"
+        },
+        {
+          "level": 2,
+          "text": "Comments"
+        }
+      ]
+    },
+    {
+      "name": "390px dish-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px dish-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px dish-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px dish-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px dish-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px dish-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px dish-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px dish-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo beef pho · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px dish-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan/20000000-0000-0000-0000-000000000001/mon/30000000-0000-0000-0000-000000000001?lang=en"
+      }
+    },
+    {
+      "name": "390px dish-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px article-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px article-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "article",
+        "status": 200,
+        "pathname": "/bai-viet/bai-demo"
+      }
+    },
+    {
+      "name": "390px article-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px article-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px article-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px article-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Demo article"
+        }
+      ]
+    },
+    {
+      "name": "390px article-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px article-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px article-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px article-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px article-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px article-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px article-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px article-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Demo article · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px article-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bai-viet/bai-demo?lang=en"
+      }
+    },
+    {
+      "name": "390px article-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px selection-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px selection-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "selection",
+        "status": 200,
+        "pathname": "/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "390px selection-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px selection-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px selection-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px selection-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tuyển chọn demo"
+        },
+        {
+          "level": 2,
+          "text": "Quán Phở A"
+        },
+        {
+          "level": 2,
+          "text": "Phở bò demo"
+        },
+        {
+          "level": 2,
+          "text": "Cơm tấm Ngô Quyền 3 — tham chiếu"
+        }
+      ]
+    },
+    {
+      "name": "390px selection-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 2,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px selection-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px selection-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px selection-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px selection-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px selection-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px selection-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px selection-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Tuyển chọn demo · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px selection-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tuyen-chon/tuyen-chon-demo"
+      }
+    },
+    {
+      "name": "390px selection-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px account-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px account-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "390px account-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px account-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px account-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px account-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Tài khoản"
+        }
+      ]
+    },
+    {
+      "name": "390px account-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px account-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px account-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px account-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px account-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan"
+      }
+    },
+    {
+      "name": "390px account-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px account-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px account-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/tai-khoan"
+      }
+    },
+    {
+      "name": "390px account-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px account-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px account-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px account-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Account"
+        }
+      ]
+    },
+    {
+      "name": "390px account-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px account-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px account-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px account-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px account-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px account-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/tai-khoan?lang=en"
+      }
+    },
+    {
+      "name": "390px account-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px collections-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px collections-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/bo-suu-tap"
+      }
+    },
+    {
+      "name": "390px collections-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px collections-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px collections-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px collections-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Collections"
+        }
+      ]
+    },
+    {
+      "name": "390px collections-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px collections-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px collections-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px collections-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px collections-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px collections-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px collections-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px collections-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px collections-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/bo-suu-tap?lang=en"
+      }
+    },
+    {
+      "name": "390px collections-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px notifications-en: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px notifications-en: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/thong-bao"
+      }
+    },
+    {
+      "name": "390px notifications-en: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px notifications-en: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px notifications-en: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px notifications-en: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Notifications"
+        }
+      ]
+    },
+    {
+      "name": "390px notifications-en: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px notifications-en: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px notifications-en: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px notifications-en: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px notifications-en: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px notifications-en: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px notifications-en: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px notifications-en: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Explore restaurants · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px notifications-en: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/thong-bao?lang=en"
+      }
+    },
+    {
+      "name": "390px notifications-en: document language",
+      "ok": true,
+      "detail": {
+        "lang": "en"
+      }
+    },
+    {
+      "name": "390px admin-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px admin-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "private",
+        "status": 200,
+        "pathname": "/quan-tri"
+      }
+    },
+    {
+      "name": "390px admin-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "390px admin-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px admin-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px admin-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Quản trị nội dung"
+        }
+      ]
+    },
+    {
+      "name": "390px admin-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px admin-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px admin-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px admin-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px admin-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px admin-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px admin-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px admin-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Khám phá quán ăn · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px admin-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": "http://127.0.0.1:4241/quan-tri"
+      }
+    },
+    {
+      "name": "390px admin-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "390px missing-vi: page rendered",
+      "ok": true
+    },
+    {
+      "name": "390px missing-vi: expected route state",
+      "ok": true,
+      "detail": {
+        "kind": "missing",
+        "status": 404,
+        "pathname": "/khong-ton-tai"
+      }
+    },
+    {
+      "name": "390px missing-vi: document HTTP status matches expected route",
+      "ok": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "390px missing-vi: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": false
+      }
+    },
+    {
+      "name": "390px missing-vi: exactly one h1",
+      "ok": true,
+      "detail": {
+        "h1": 1
+      }
+    },
+    {
+      "name": "390px missing-vi: heading order has no skipped level",
+      "ok": true,
+      "detail": [
+        {
+          "level": 1,
+          "text": "Không tìm thấy trang"
+        }
+      ]
+    },
+    {
+      "name": "390px missing-vi: has main landmark",
+      "ok": true,
+      "detail": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1
+      }
+    },
+    {
+      "name": "390px missing-vi: labelled form fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px missing-vi: no placeholder-only fields",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px missing-vi: images have alt",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px missing-vi: iframes have title",
+      "ok": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    {
+      "name": "390px missing-vi: controls have accessible names",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px missing-vi: scanned text contrast heuristic",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390px missing-vi: SEO title/description/og",
+      "ok": true,
+      "detail": {
+        "title": "Không tìm thấy trang · GrabMeFood",
+        "description": true,
+        "og": true
+      }
+    },
+    {
+      "name": "390px missing-vi: canonical URL",
+      "ok": true,
+      "detail": {
+        "canonical": ""
+      }
+    },
+    {
+      "name": "390px missing-vi: document language",
+      "ok": true,
+      "detail": {
+        "lang": "vi"
+      }
+    },
+    {
+      "name": "keyboard: Tab reaches focusable controls",
+      "ok": true,
+      "detail": {
+        "reached": 10
+      }
+    },
+    {
+      "name": "keyboard: focus has visible outline/shadow",
+      "ok": true,
+      "detail": [
+        {
+          "tag": "a",
+          "text": "GGrabMeFood",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Khám phá",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Câu chuyện",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Tuyển chọn",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Đã lưu",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Tài khoản",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "English",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "select",
+          "text": "Tất cả khu vựcQuanh KTX khu AQ",
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Tìm kiếm",
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "boxShadow": "none",
+          "covered": false,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "keyboard: focused controls not hidden under sticky header",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "zoom 200% proxy (640 CSS px): no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "reduced motion: preference honoured",
+      "ok": true,
+      "detail": {
+        "reduce": true,
+        "running": 0,
+        "duration": "0s"
+      }
+    },
+    {
+      "name": "reduced motion: no running CSS animation",
+      "ok": true,
+      "detail": {
+        "reduce": true,
+        "running": 0,
+        "duration": "0s"
+      }
+    },
+    {
+      "name": "reduced motion: form transition duration is zero",
+      "ok": true,
+      "detail": {
+        "reduce": true,
+        "running": 0,
+        "duration": "0s"
+      }
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

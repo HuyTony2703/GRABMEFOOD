@@ -1,0 +1,277 @@
+{
+  "scope": "Cloud through frontend proxy + Spring: guest, A/B save/random, comment/reply, Realtime, read, admin moderation",
+  "checkedAt": "2026-12-07T03:01:50.694Z",
+  "run": "b0c527b3-3e64-4abc-8d97-7279378cd465",
+  "cleaned": true,
+  "checks": 45,
+  "failures": 0,
+  "results": [
+    {
+      "name": "guest public frontend SSR available",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "guest /api/collections denied",
+      "ok": true,
+      "detail": 401
+    },
+    {
+      "name": "guest /api/comments denied",
+      "ok": true,
+      "detail": 401
+    },
+    {
+      "name": "guest /api/random denied",
+      "ok": true,
+      "detail": 401
+    },
+    {
+      "name": "A creates restaurant collection",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "B creates restaurant collection",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "A lists own collection",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "A list excludes B collection",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B lists own collection",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B list excludes A collection",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B cannot read A collection items",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A saves public restaurant",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "A duplicate save is a conflict",
+      "ok": true,
+      "detail": 409
+    },
+    {
+      "name": "A reads saved item with availability",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "items": [
+          {
+            "targetId": "20000000-0000-0000-0000-000000000001",
+            "kind": "restaurant",
+            "available": true,
+            "content": {
+              "name_vi": "Quán Phở A",
+              "id": "20000000-0000-0000-0000-000000000001",
+              "name_en": "Pho Place A"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "B→A cross-owner GET denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "B→A cross-owner PATCH denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "B→A cross-owner DELETE denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "B→A cross-owner POST denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A→B cross-owner GET denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A→B cross-owner PATCH denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A→B cross-owner DELETE denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A→B cross-owner POST denied",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "name": "A collection unchanged after denied mutations",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B collection unchanged after denied mutations",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "A random selected saved target",
+      "ok": true,
+      "detail": {
+        "item": {
+          "targetId": "20000000-0000-0000-0000-000000000001",
+          "kind": "restaurant",
+          "available": true,
+          "content": {
+            "name_vi": "Quán Phở A",
+            "id": "20000000-0000-0000-0000-000000000001",
+            "name_en": "Pho Place A"
+          }
+        },
+        "state": "result"
+      }
+    },
+    {
+      "name": "A random from all saved targets",
+      "ok": true,
+      "detail": {
+        "item": {
+          "targetId": "20000000-0000-0000-0000-000000000001",
+          "kind": "restaurant",
+          "available": true,
+          "content": {
+            "name_vi": "Quán Phở A",
+            "id": "20000000-0000-0000-0000-000000000001",
+            "name_en": "Pho Place A"
+          }
+        },
+        "state": "result"
+      }
+    },
+    {
+      "name": "A random empty selection is explicit",
+      "ok": true,
+      "detail": {
+        "state": "empty"
+      }
+    },
+    {
+      "name": "B random has no saved items",
+      "ok": true,
+      "detail": {
+        "state": "empty"
+      }
+    },
+    {
+      "name": "B cannot random an unsaved selected target",
+      "ok": true,
+      "detail": {
+        "state": "empty"
+      }
+    },
+    {
+      "name": "same-session A realtime subscribed",
+      "ok": true
+    },
+    {
+      "name": "same-session saved target receives A comment",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "same-session B replies",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "same-session A receives reply via Cloud Realtime",
+      "ok": true
+    },
+    {
+      "name": "same-session inbox resolves reply to saved restaurant",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "same-session A mark-read persists",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "same-session B cannot moderate A",
+      "ok": true,
+      "detail": 403
+    },
+    {
+      "name": "same-session admin moderates root",
+      "ok": true,
+      "detail": 204
+    },
+    {
+      "name": "same-session moderation cascades root and reply",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "same-session removal notice has no live target",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "cross-module cleanup exact-target notifications",
+      "ok": true,
+      "detail": 204
+    },
+    {
+      "name": "cross-module cleanup comments absent",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "cleanup fixture DELETE accepted",
+      "ok": true,
+      "detail": 204
+    },
+    {
+      "name": "cleanup fixture absent on read-back",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "cleanup fixture DELETE accepted",
+      "ok": true,
+      "detail": 204
+    },
+    {
+      "name": "cleanup fixture absent on read-back",
+      "ok": true,
+      "detail": 200
+    }
+  ]
+}

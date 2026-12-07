@@ -49,11 +49,21 @@ public final class CommentService {
     }
 
     public List<Map<String, Object>> list(String authorization, String kind, UUID targetId) {
+        return list(authorization, kind, targetId, false);
+    }
+
+    public List<Map<String, Object>> listForModeration(String authorization, String kind, UUID targetId) {
+        return list(authorization, kind, targetId, true);
+    }
+
+    private List<Map<String, Object>> list(String authorization, String kind, UUID targetId, boolean moderation) {
         caller.requireActiveUser(authorization);
+        if (moderation && !caller.isAdmin(authorization)) throw new AccessDenied();
         if (!"restaurant".equals(kind) && !"dish".equals(kind)) throw new IllegalArgumentException();
         if (targetId == null) throw new IllegalArgumentException();
         String table = "restaurant".equals(kind) ? "restaurants" : "dishes";
-        Map<String, String> filters = Map.of("id", "eq." + targetId, "is_public", "eq.true");
+        Map<String, String> filters = moderation ? Map.of("id", "eq." + targetId)
+            : Map.of("id", "eq." + targetId, "is_public", "eq.true");
         if (data.read(authorization, table, "id", filters, "id.asc").isEmpty()) {
             throw new CommentNotFound();
         }

@@ -1,0 +1,98 @@
+{
+  "scope": "real Chrome + Cloud Auth/RLS/Realtime + Spring through frontend",
+  "checks": [
+    {
+      "name": "login form rendered",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "signed in and bell rendered",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "login form rendered",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "signed in and bell rendered",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tab 1 starts with zero unread",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tab 2 starts with zero unread",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "Admin direct send 1 accepted",
+      "ok": true,
+      "detail": "200 1"
+    },
+    {
+      "name": "tab 1 shows the first notification without reload",
+      "ok": true,
+      "detail": "auto-refetched"
+    },
+    {
+      "name": "tab 2 shows the first notification without reload",
+      "ok": true,
+      "detail": "auto-refetched"
+    },
+    {
+      "name": "tab 1 count is one",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "bell opens the inbox route",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "inbox lists the real notification",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "inbox shows one unread",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "Admin direct send 2 accepted",
+      "ok": true,
+      "detail": "200 1"
+    },
+    {
+      "name": "online tab sees the second notification",
+      "ok": true,
+      "detail": "bell 1 -> 2"
+    },
+    {
+      "name": "offline tab did not receive while disconnected",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "reconnected tab catches up by refetching",
+      "ok": true,
+      "detail": "bell 1 -> 2 after reconnect"
+    },
+    {
+      "name": "tab 1 has no browser runtime errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": 0,
+  "startedAt": "2026-12-07T02:13:52.491Z",
+  "tab2Console": []
+}

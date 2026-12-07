@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-12-07T02:44:24.581Z",
+  "lockId": "fa8c1d03-c9a2-47e0-8638-d79a88bce95c",
+  "unlockId": "fa2aaec5-cc09-4dc9-8597-c2b4695e7a3d",
+  "lockAttempted": true,
+  "unlocked": true,
+  "checks": 17,
+  "failures": 0,
+  "results": [
+    {
+      "name": "B active collections baseline",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "lock receipt complete",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "stale locked JWT GET /api/collections denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "stale locked JWT POST /api/collections denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "stale locked JWT POST /api/random denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "stale locked JWT GET /api/notifications denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "stale locked JWT POST /api/notifications/read-all denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "stale locked JWT POST /api/comments denied",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "locked Data API collections empty",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "locked Data API notifications empty",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "locked Data API collections write denied",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "locked Data API comments write denied",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "locked JWT retains public catalog read",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "lock receipt readable",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "unlock receipt complete",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "old JWT usable after unlock",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Auth login restored",
+      "ok": true
+    }
+  ]
+}

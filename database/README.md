@@ -43,7 +43,8 @@ $files = @(
    '/db/migrations/20261203_11_storage_staging.sql',
    '/db/migrations/20261204_12_catalog_operations.sql',
    '/db/migrations/20261204_13_admin_recovery.sql',
-   '/db/migrations/20261204_14_catalog_recovery_and_events.sql',
+    '/db/migrations/20261204_14_catalog_recovery_and_events.sql',
+    '/db/migrations/20261206_16_admin_comment_read.sql',
   '/db/replay/10_checks.sql',
   '/db/replay/20_rls_checks.sql',
   '/db/replay/30_notification_events.sql',
@@ -54,7 +55,8 @@ $files = @(
    '/db/replay/71_catalog_delete_event.sql',
    '/db/replay/80_admin_recovery.sql',
    '/db/replay/85_catalog_failure_recovery.sql',
-   '/db/replay/86_parent_hide_notifications.sql'
+  '/db/replay/86_parent_hide_notifications.sql',
+  '/db/replay/90_admin_hidden_comments.sql'
 )
 foreach ($f in $files) {
   docker exec gmf-sqlcheck psql -U postgres -d gmfcheck -v ON_ERROR_STOP=1 -q -f $f
@@ -73,8 +75,11 @@ Có thể chạy cả11 nhóm từ DB rỗng bằng `.\database\checks\grab9-rep
 script chỉ tạo và dọn container test có tên theo PID, không chạm Cloud.
 Chạy trên DB local rỗng; harness có fixture không idempotent, không chạy lặp
 toàn bộ check trên cùng DB đã seed. Nếu lỗi, `ON_ERROR_STOP` dừng ngay.
-Migration `20261203_09`..`20261204_14` là nháp GRAB-9, chưa được phép áp
-Cloud. `20_rls_checks.sql` hiện dùng RPC reservation mới thay RPC state cũ
+Migration `20261203_09`..`20261204_14` đã được owner duyệt và áp Cloud;
+SQL16 `20261206_16_admin_comment_read.sql` được duyệt/áp 2026-12-06.
+Thêm SQL16 sau SQL14 trong danh sách thủ công bên trên; script replay tự
+chọn tất cả migration theo tên. Hiện có 12 nhóm check; SQL90 kiểm moderation
+hidden qua RLS. `20_rls_checks.sql` hiện dùng RPC reservation mới thay RPC state cũ
 đã thu hồi; evidence GRAB-5 lịch sử không bị viết lại.
 
 `01_storage_stub.sql` chỉ mô phỏng metadata/grants Storage cho test RLS;

@@ -99,7 +99,10 @@ Phân phối xác suất chính xác chưa chốt; không diễn giải “ngẫ
 - **BR-LIFE-03:** Xóa món xóa bình luận và trả lời liên quan.
 - **BR-LIFE-04:** Xóa quán xóa các món thuộc quán và toàn bộ bình luận/trả lời liên quan.
 - **BR-LIFE-05:** Không dùng marker làm lý do giữ nguyên nội dung đã xóa; trường dữ liệu tối thiểu cần giữ là TBD.
-- **BR-LIFE-06:** Hành vi công khai lại quán, quyền khả dụng của món từng bị ẩn riêng và thời hạn marker: TBD.
+- **BR-LIFE-06:** Owner chọn A ngày 2026-12-03: ẩn/công khai lại quán không
+  thay trạng thái public/ẩn riêng của từng món. Công khai lại quán chỉ làm
+  các món đang public khả dụng trở lại; món bị ẩn riêng vẫn ẩn. Thời hạn
+  marker vẫn TBD.
 - **BR-LIFE-07:** Quy trình xóa nhiều bước chặn hiển thị/sử dụng trước; UI hiện đang xử lý,
   chỉ báo hoàn tất khi đủ xác nhận cleanup, lỗi giữ chưa hoàn tất và retry an toàn.
 
@@ -119,7 +122,12 @@ Phân phối xác suất chính xác chưa chốt; không diễn giải “ngẫ
 - **BR-ACC-04:** Mở khóa cho sử dụng lại tài khoản; không tự phục hồi phiên đăng nhập cũ như một yêu cầu ngầm.
 - **BR-ACC-05:** Xóa user xóa bộ sưu tập, mục lưu và bình luận/trả lời của user, không giữ bình luận ẩn danh.
 - **BR-ACC-06:** Xóa tài khoản xóa bình luận của user cùng toàn bộ replies bên dưới, kể cả người khác;
-  retention của notification/receipts/tombstone còn cần chốt, không tự giữ dữ liệu cá nhân vô hạn.
+  xóa thông báo riêng của tài khoản bị xóa. Owner duyệt 2026-12-03:
+  thông báo đã gửi cho người khác giữ theo retention 90 ngày hiện hành,
+  đích đã xóa không còn điều hướng. Biên nhận tiến trình xóa chỉ giữ thông
+  tin tối thiểu phục vụ retry, không giữ email/nội dung bình luận, và dọn
+  sau 30 ngày kể từ khi hoàn tất. Thời hạn cho tiến trình chưa hoàn tất
+  và tombstone khác vẫn chưa chốt; không tự giữ dữ liệu cá nhân vô hạn.
 - **BR-ACC-07:** Admin không tự khóa/xóa chính mình.
 - **BR-ACC-08:** Không được khóa/xóa admin hoạt động cuối cùng; phải kiểm tra cả operation cạnh tranh.
 - **BR-ACC-09:** Admin đầu do chủ dự án chỉ định và cấp bằng thao tác được duyệt riêng; đăng ký không tự chọn role.

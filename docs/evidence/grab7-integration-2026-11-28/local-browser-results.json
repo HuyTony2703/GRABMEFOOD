@@ -1,0 +1,29 @@
+{
+  "scope": "local mocked Supabase upstream; actual Chrome and Spring",
+  "checks": [
+    "callback HTML no-store and no OAuth code in bootstrap",
+    "login form 1280",
+    "login form 390",
+    "SDK login and return to collections",
+    "collections loaded",
+    "create collection through Spring",
+    "public detail with authenticated save",
+    "load owned collections for save",
+    "save one selected collection through Spring",
+    "random page ready",
+    "random returns available saved target",
+    "hidden target excluded on next draw",
+    "collections reread",
+    "unavailable marker contains no target payload",
+    "rename through Spring",
+    "remove only selected saved entry",
+    "delete explains scope before confirm",
+    "delete collection through Spring",
+    "random ready before lock",
+    "locked session denied and private UI cleared"
+  ],
+  "failures": 0,
+  "springReads": 43,
+  "springWrites": 5,
+  "errors": []
+}

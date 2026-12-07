@@ -256,14 +256,16 @@ begin
   end;
 
   begin
-    perform public.admin_set_account_state(
-      'dddddddd-0000-0000-0000-000000000004', true, true);
+    perform public.begin_account_operation(
+      '96000000-0000-0000-0000-000000000001',
+      'dddddddd-0000-0000-0000-000000000004', 'lock');
     raise exception 'admin locked own account';
   exception when insufficient_privilege then null;
   end;
 
-  perform public.admin_set_account_state(
-    'aaaaaaaa-0000-0000-0000-000000000001', true, false);
+  perform public.begin_account_operation(
+    '96000000-0000-0000-0000-000000000002',
+    'aaaaaaaa-0000-0000-0000-000000000001', 'lock');
 end;
 $$;
 

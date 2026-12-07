@@ -1,0 +1,188 @@
+{
+  "run": "3a295dc4-6284-4c58-b4eb-64e808f8886c",
+  "checks": [
+    {
+      "name": "non-admin denied by proxy -> Spring",
+      "pass": true
+    },
+    {
+      "name": "missing caller denied",
+      "pass": true
+    },
+    {
+      "name": "browser config contains publishable key only",
+      "pass": true
+    },
+    {
+      "name": "real browser login form",
+      "pass": true
+    },
+    {
+      "name": "admin route after real Auth sign-in",
+      "pass": true
+    },
+    {
+      "name": "create hidden bilingual article through UI -> proxy -> Spring -> Cloud",
+      "pass": true
+    },
+    {
+      "name": "fixture remains hidden",
+      "pass": true
+    },
+    {
+      "name": "media panel bound to fixture",
+      "pass": true
+    },
+    {
+      "name": "post-commit injected denial is not a completion claim",
+      "pass": true
+    },
+    {
+      "name": "uncertain POST retains operation ID",
+      "pass": true
+    },
+    {
+      "name": "uncertain POST blocks a second command",
+      "pass": true
+    },
+    {
+      "name": "injected receipt denial remains unconfirmed",
+      "pass": true
+    },
+    {
+      "name": "denied read retains operation ID",
+      "pass": true
+    },
+    {
+      "name": "denied read cannot unlock another command",
+      "pass": true
+    },
+    {
+      "name": "real Cloud receipt confirms publish after response-fault recovery",
+      "pass": true
+    },
+    {
+      "name": "validated image attached in Cloud DB",
+      "pass": true
+    },
+    {
+      "name": "public image readable without login",
+      "pass": true
+    },
+    {
+      "name": "publish operation ID retained",
+      "pass": true
+    },
+    {
+      "name": "receipt refresh preserves completion",
+      "pass": true
+    },
+    {
+      "name": "session survives browser reload",
+      "pass": true
+    },
+    {
+      "name": "Cloud receipt persists across reload",
+      "pass": true
+    },
+    {
+      "name": "fixture available after reload",
+      "pass": true
+    },
+    {
+      "name": "mobile admin has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "destructive operation requires confirmation",
+      "pass": true
+    },
+    {
+      "name": "fixture still exists before confirmation",
+      "pass": true
+    },
+    {
+      "name": "Cloud deletion completes in browser",
+      "pass": true
+    },
+    {
+      "name": "fixture removed after confirmation",
+      "pass": true
+    },
+    {
+      "name": "create moderation-only synthetic restaurant",
+      "pass": true
+    },
+    {
+      "name": "ordinary author creates moderation parent fixture",
+      "pass": true
+    },
+    {
+      "name": "another author creates reply fixture",
+      "pass": true
+    },
+    {
+      "name": "hide moderation target",
+      "pass": true
+    },
+    {
+      "name": "ordinary public comment route still refuses hidden target",
+      "pass": true
+    },
+    {
+      "name": "non-admin cannot use explicit moderation surface",
+      "pass": true
+    },
+    {
+      "name": "non-author ordinary JWT gains no hidden comment SELECT",
+      "pass": true
+    },
+    {
+      "name": "admin still cannot edit another author's hidden comment",
+      "pass": true
+    },
+    {
+      "name": "hidden target listed for admin",
+      "pass": true
+    },
+    {
+      "name": "admin UI reads hidden parent and reply through Cloud RLS",
+      "pass": true
+    },
+    {
+      "name": "moderation does not offer a comment composer",
+      "pass": true
+    },
+    {
+      "name": "moderation never offers edit on other authors",
+      "pass": true
+    },
+    {
+      "name": "moderation requires delete confirmation",
+      "pass": true
+    },
+    {
+      "name": "admin deletes hidden parent with other-author reply cascade",
+      "pass": true
+    },
+    {
+      "name": "hidden parent and reply both absent after moderation",
+      "pass": true
+    },
+    {
+      "name": "moderation fixture cleanup receipt complete",
+      "pass": true
+    },
+    {
+      "name": "cleanup only fixture reply notifications",
+      "pass": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "failure": null,
+  "cleaned": true
+}

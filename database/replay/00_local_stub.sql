@@ -11,7 +11,8 @@ create role service_role nologin bypassrls;
 create schema auth;
 
 create table auth.users (
-  id uuid primary key
+  id uuid primary key,
+  banned_until timestamptz
 );
 
 -- Supabase Cloud creates this publication by default; the local harness needs

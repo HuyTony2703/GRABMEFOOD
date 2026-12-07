@@ -1,12 +1,10 @@
 package vn.grabmefood.admin;
 
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.time.Duration;
 import java.util.*;
 import org.springframework.http.*;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.*;
+import vn.grabmefood.collection.SupabaseHttpTransport;
 
 /**
  * Storage transport only, deliberately not auto-wired or exposed as a controller.
@@ -33,11 +31,8 @@ public final class SupabaseCatalogStorage implements AccountLifecycleService.Del
             throw new IllegalArgumentException("Invalid Storage configuration");
         this.publicKey = publicKey; this.serverKey = serverKey;
         this.stagingBucket = stagingBucket; this.publicBucket = publicBucket;
-        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
-        var factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(10));
-        client = RestClient.builder().baseUrl(url.replaceAll("/$", "")).requestFactory(factory).build();
+        client = RestClient.builder().baseUrl(url.replaceAll("/$", ""))
+            .requestFactory(SupabaseHttpTransport.requestFactory()).build();
     }
 
     /**

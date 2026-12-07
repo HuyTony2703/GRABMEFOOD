@@ -1,0 +1,1221 @@
+{
+  "scope": "Real Chrome CDP, real Auth, existing frontend4396 -> Spring4399 -> approved Supabase; GET-only application inspection",
+  "checks": [
+    {
+      "name": "a: real browser Auth login and private route",
+      "pass": true
+    },
+    {
+      "name": "a: session storage token retained",
+      "pass": true
+    },
+    {
+      "name": "collections-390: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "collections-390: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "collections-390: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "collections-390: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "collections-390: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "collections-390: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-390: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-1280: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "collections-1280: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "collections-1280: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "collections-1280: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "collections-1280: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "collections-1280: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-1280: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-1440: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "collections-1440: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "collections-1440: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "collections-1440: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "collections-1440: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "collections-1440: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-1440: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-640: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "collections-640: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "collections-640: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "collections-640: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "collections-640: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "collections-640: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "collections-640: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "a: real browser Auth login and private route",
+      "pass": true
+    },
+    {
+      "name": "a: session storage token retained",
+      "pass": true
+    },
+    {
+      "name": "random-390: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "random-390: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "random-390: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "random-390: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "random-390: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "random-390: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-390: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-1280: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "random-1280: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "random-1280: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "random-1280: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "random-1280: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "random-1280: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-1280: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-1440: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "random-1440: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "random-1440: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "random-1440: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "random-1440: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "random-1440: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-1440: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-640: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "random-640: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "random-640: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "random-640: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "random-640: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "random-640: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "random-640: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "a: real browser Auth login and private route",
+      "pass": true
+    },
+    {
+      "name": "a: session storage token retained",
+      "pass": true
+    },
+    {
+      "name": "notifications-390: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "notifications-390: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "notifications-390: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "notifications-390: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "notifications-390: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "notifications-390: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-390: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-1280: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "notifications-1280: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "notifications-1280: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "notifications-1280: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "notifications-1280: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "notifications-1280: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-1280: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-1440: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "notifications-1440: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "notifications-1440: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "notifications-1440: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "notifications-1440: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "notifications-1440: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-1440: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-640: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "notifications-640: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "notifications-640: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "notifications-640: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "notifications-640: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "notifications-640: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "notifications-640: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin: real browser Auth login and private route",
+      "pass": true
+    },
+    {
+      "name": "admin: session storage token retained",
+      "pass": true
+    },
+    {
+      "name": "admin-390: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "admin-390: admin content loaded, not only error shell",
+      "pass": true
+    },
+    {
+      "name": "admin-390: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "admin-390: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "admin-390: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "admin-390: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "admin-390: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-390: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-1280: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "admin-1280: admin content loaded, not only error shell",
+      "pass": true
+    },
+    {
+      "name": "admin-1280: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "admin-1280: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "admin-1280: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "admin-1280: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "admin-1280: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-1280: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-1440: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "admin-1440: admin content loaded, not only error shell",
+      "pass": true
+    },
+    {
+      "name": "admin-1440: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "admin-1440: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "admin-1440: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "admin-1440: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "admin-1440: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-1440: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-640: authenticated surface present",
+      "pass": true
+    },
+    {
+      "name": "admin-640: admin content loaded, not only error shell",
+      "pass": true
+    },
+    {
+      "name": "admin-640: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "admin-640: semantic heading/main",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "admin-640: labels and ARIA references",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0
+      }
+    },
+    {
+      "name": "admin-640: Tab/ShiftTab reaches controls",
+      "pass": true
+    },
+    {
+      "name": "admin-640: sampled focus visible and unobscured",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "admin-640: sampled focus indicator",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "pass": true
+    }
+  ],
+  "views": [
+    {
+      "name": "collections",
+      "width": 390,
+      "state": {
+        "width": 390,
+        "scrollWidth": 375,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": true,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "collections",
+      "width": 1280,
+      "state": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": true,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "collections",
+      "width": 1440,
+      "state": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": true,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "collections",
+      "width": 640,
+      "state": {
+        "width": 640,
+        "scrollWidth": 640,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": true,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "random",
+      "width": 390,
+      "state": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "random",
+      "width": 1280,
+      "state": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "random",
+      "width": 1440,
+      "state": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "random",
+      "width": 640,
+      "state": {
+        "width": 640,
+        "scrollWidth": 640,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "notifications",
+      "width": 390,
+      "state": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": true,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "notifications",
+      "width": 1280,
+      "state": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": true,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "notifications",
+      "width": 1440,
+      "state": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": true,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "notifications",
+      "width": 640,
+      "state": {
+        "width": 640,
+        "scrollWidth": 640,
+        "h1": 1,
+        "levels": [
+          1
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": true,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "admin",
+      "width": 390,
+      "state": {
+        "width": 390,
+        "scrollWidth": 375,
+        "h1": 1,
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "admin",
+      "width": 1280,
+      "state": {
+        "width": 1280,
+        "scrollWidth": 1265,
+        "h1": 1,
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "admin",
+      "width": 1440,
+      "state": {
+        "width": 1440,
+        "scrollWidth": 1425,
+        "h1": 1,
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    },
+    {
+      "name": "admin",
+      "width": 640,
+      "state": {
+        "width": 640,
+        "scrollWidth": 625,
+        "h1": 1,
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "main": 1,
+        "unlabelled": [],
+        "invalidReferences": [],
+        "unnamedButtons": 0,
+        "dialogs": 0,
+        "states": {
+          "emptyCollections": false,
+          "emptyNotifications": false,
+          "loading": false,
+          "alerts": 0,
+          "adminLoadError": false
+        }
+      }
+    }
+  ],
+  "failures": 0,
+  "failure": null,
+  "profileRemoved": true,
+  "networkStatuses": [
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/collections",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/collections",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/client-config",
+      "status": 200
+    },
+    {
+      "endpoint": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/notifications",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/admin/catalog/restaurant",
+      "status": 200
+    }
+  ],
+  "limitations": [
+    "640 CSS px is a reflow proxy, NOT true browser 200% zoom.",
+    "Keyboard samples: 28 Tab then 12 ShiftTab per route/viewport; not exhaustive assistive-technology testing.",
+    "No Cloud fixtures/mutations, error injection, random POST, or notification mark-read performed.",
+    "Only observed loading/empty/error states are recorded; no inferred state coverage. Loading was awaited, not captured.",
+    "Admin load errors are recorded as actual visible errors, not a successful loaded-admin acceptance.",
+    "CollectionDemoDialog is unmounted on these production routes. Native Escape, modal trap/restore not applicable here; no unused demo was mounted; unit close is not Escape proof.",
+    "No full WCAG, contrast, screen-reader, real-device or cross-browser conformance claim."
+  ]
+}

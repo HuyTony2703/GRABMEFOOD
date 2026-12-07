@@ -1,0 +1,179 @@
+{
+  "run": "af9a5d8d-493d-4436-bf2e-b9b93f4b00a9",
+  "checks": [
+    {
+      "name": "self-lock denied before reservation",
+      "pass": true
+    },
+    {
+      "name": "create public synthetic restaurant",
+      "pass": true
+    },
+    {
+      "name": "create public fixture dish",
+      "pass": true
+    },
+    {
+      "name": "create hidden fixture dish",
+      "pass": true
+    },
+    {
+      "name": "create private restaurant fixture collection",
+      "pass": true
+    },
+    {
+      "name": "save restaurant fixture",
+      "pass": true
+    },
+    {
+      "name": "create private dish fixture collection",
+      "pass": true
+    },
+    {
+      "name": "save dish fixture",
+      "pass": true
+    },
+    {
+      "name": "B cannot read A private collection",
+      "pass": true
+    },
+    {
+      "name": "B cannot modify A private collection",
+      "pass": true
+    },
+    {
+      "name": "hide restaurant through Spring",
+      "pass": true
+    },
+    {
+      "name": "hide retains saved marker but removes availability",
+      "pass": true
+    },
+    {
+      "name": "hide retains saved marker but removes availability",
+      "pass": true
+    },
+    {
+      "name": "republish restaurant through Spring",
+      "pass": true
+    },
+    {
+      "name": "republish keeps public dish public",
+      "pass": true
+    },
+    {
+      "name": "republish does not enable separately hidden dish",
+      "pass": true
+    },
+    {
+      "name": "saved public dish available again",
+      "pass": true
+    },
+    {
+      "name": "create approved disposable Auth fixture without sending email",
+      "pass": true
+    },
+    {
+      "name": "delete target is not an existing test user",
+      "pass": true
+    },
+    {
+      "name": "disposable account has private data",
+      "pass": true
+    },
+    {
+      "name": "fixture saves target",
+      "pass": true
+    },
+    {
+      "name": "fixture owns parent comment",
+      "pass": true
+    },
+    {
+      "name": "other user reply belongs under disposable parent",
+      "pass": true
+    },
+    {
+      "name": "admin cannot edit another author's comment",
+      "pass": true
+    },
+    {
+      "name": "disposable user has reply notification before delete",
+      "pass": true
+    },
+    {
+      "name": "create approved staging cleanup fixture",
+      "pass": true
+    },
+    {
+      "name": "Spring hard-delete receipt complete",
+      "pass": true
+    },
+    {
+      "name": "Auth identity absent after deletion",
+      "pass": true
+    },
+    {
+      "name": "collections cleanup verified server-side",
+      "pass": true
+    },
+    {
+      "name": "comments cleanup verified server-side",
+      "pass": true
+    },
+    {
+      "name": "notifications cleanup verified server-side",
+      "pass": true
+    },
+    {
+      "name": "deleted identity never active for stale JWT subject",
+      "pass": true
+    },
+    {
+      "name": "stale JWT cannot use private Spring API after delete",
+      "pass": true
+    },
+    {
+      "name": "same completed delete request returns complete receipt",
+      "pass": true
+    },
+    {
+      "name": "non-admin cannot read account receipt",
+      "pass": true
+    },
+    {
+      "name": "account staging prefix drained",
+      "pass": true
+    },
+    {
+      "name": "restaurant delete receipt complete",
+      "pass": true
+    },
+    {
+      "name": "restaurant deletion cascades both dishes",
+      "pass": true
+    },
+    {
+      "name": "deletion preserves unavailable saved marker",
+      "pass": true
+    },
+    {
+      "name": "cleanup only A fixture collection",
+      "pass": true
+    },
+    {
+      "name": "deletion preserves unavailable saved marker",
+      "pass": true
+    },
+    {
+      "name": "cleanup only A fixture collection",
+      "pass": true
+    },
+    {
+      "name": "cleanup notifications generated only by fixture targets",
+      "pass": true
+    }
+  ],
+  "failure": null,
+  "cleaned": true
+}

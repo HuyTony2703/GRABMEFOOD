@@ -91,6 +91,30 @@ comment của user, kéo theo replies của người khác (BR-ACC-05/06).
 
 ### Account Administration
 
+**GRAB-9 draft, chưa áp Cloud:** migration
+`database/migrations/20261203_09_account_presence.sql` thay thân `is_active`
+để yêu cầu id còn tồn tại trong `auth.users`, ngoài việc không bị khóa.
+Lý do: cascade xóa `account_states` khi hard-delete Auth user trước đây khiến
+claim cũ bị coi active ở Data API. Không đổi signature/grants/RLS/bảng; user
+Auth đang tồn tại nhưng chưa có state vẫn active. Regression local:
+`database/replay/40_deleted_account.sql`; đây không phải JWT Cloud proof.
+Không rollback về thân hàm cũ khi bật luồng xóa tài khoản vì sẽ mở lại lỗi;
+recovery phải khóa luồng liên quan và được owner duyệt riêng.
+
+**Nháp lifecycle quyền GRAB-9, owner duyệt local:** migration
+`20261203_10_account_operations.sql` tạo `account_operations` có RLS, không
+grant table CRUD cho anon/authenticated/service_role. UUID actor/target không
+FK Auth để receipt tồn tại sau hard delete. Index unique target đang
+pending/partial và index completed_at phục vụ retention 30 ngày sau complete.
+RPC reserve/read cấp authenticated với guard caller; complete/fail/purge chỉ
+service_role. Thu hồi authenticated gọi `admin_set_account_state` cũ.
+Không có mutation Auth/Storage trong SQL và chưa áp Cloud.
+
+Receipt có execution_token nội bộ, claim chỉ server và không tự hết hạn.
+Public reserve/read trả `account_operation_view` không chứa token.
+Complete/fail phải mang token executor; partial giữ claim để ngăn Auth cũ
+chạy trễ đè lên thao tác mới. Chưa có endpoint reclaim/reconciliation tự động.
+
 | Bảng | Cột chính và constraint |
 | --- | --- |
 | `account_states` | `user_id` PK/FK → `auth.users` cascade, `is_admin`, `is_locked`, `locked_at`, timestamps |
@@ -276,14 +300,69 @@ riêng, user bị khóa và direct insert bị chặn. Data API với publishabl
 [evidence Cloud](evidence/grab8-cloud-2026-12-02/README.md). Sau chạy đã kiểm
 0 notification/comment/collection/fixture và 0 user bị khóa.
 
-**Chưa chứng minh:** JWT/Auth/PostgREST thật cho A/B/admin (secret file GRAB-5
-đã xóa), `target_path` qua Spring trên Cloud, token cũ của user bị khóa,
-Realtime hai tab/reconnect, event Catalog từ GRAB-9.
+**Đã chứng minh trên Cloud bằng JWT/Auth thật (2026-12-03):** password grant
+cho 3 tài khoản GRAB-5 (owner giữ file secret ngoài repo) rồi gọi PostgREST:
+26/26 ca Auth/Data API đạt (reply, ownership comment, RLS đọc riêng, mark-read,
+admin broadcast/direct, direct insert bị chặn, admin xóa comment). Spring Boot thật
+trỏ Cloud: 16/16 (`target_path` thật và null sau khi đích bị xóa, mark-one/
+mark-all, guard 401/403). Locked token: 8/8 (token cũ bị từ chối, mở khóa
+hoạt động lại). Chrome thật hai tab: 18/18 (tăng chưa đọc không reload, tab
+offline không nhận, reconnect refetch đủ). Fixture đã dọn: 0
+notification/comment/collection/saved_item. Chi tiết và lệnh:
+[evidence Cloud](evidence/grab8-cloud-2026-12-02/README.md).
 
-**Cần owner cung cấp để đóng GRAB-8:** 2 user test active + 1 admin qua kênh
-secret ngoài chat (không gửi mật khẩu trong chat), hoặc xác nhận dùng lại 3
-tài khoản GRAB-5 và đặt lại mật khẩu qua Dashboard. Sau đó chạy acceptance
-Auth/Data API/Spring/Realtime rồi mới cập nhật Jira.
+**Chưa chứng minh:** event Catalog từ GRAB-9 (ẩn/xóa quán-món, thêm món
+end-to-end) và job purge retention 90 ngày. Đây là phần mở, không phải
+end-to-end đã đạt; không thuộc phần đóng GRAB-8 đã được owner nghiệm thu.
+
+**Nghiệm thu:** owner duyệt evidence và yêu cầu hoàn tất ngày 2026-12-03;
+Jira GRAB-8 đã Done, comment evidence `10161`. Không nghiệm thu thay GRAB-9
+hoặc job purge; không có quyền thay Cloud mới từ việc đóng task.
 
 Owner đã duyệt đóng GRAB-5 dựa trên evidence hiện tại; Jira đã chuyển **Done**.
 Các giới hạn mục 7 vẫn là nợ kiểm chứng, không phải acceptance đã đạt.
+
+### 7.2 GRAB-9 — bản nháp local 2026-12-04, chưa áp Cloud
+
+Owner duyệt local registry/receipts publish, receipt/freeze xóa Catalog và
+recovery server-only. Migration09–14 không được suy ra là quyền Cloud:
+
+- SQL09 kiểm Auth user còn tồn tại trong `is_active`.
+- SQL10 receipt account + executor claim bền vững, đóng RPC state cũ.
+- SQL11 JWT staging active/admin/ownership, không upsert/public write.
+- SQL12 `catalog_assets` không FK uploader; `catalog_operations` binding
+  actor/target/action/upload và executor token. RLS không có client CRUD;
+  JWT reserve/read và service_role claim/apply/fail/finish tách riêng.
+  Trigger serialize writes, chặn sửa/republish target đang xóa; DELETE DML
+  client bị thu hồi. Constraint key mới chỉ có hiệu lực với guard/RPC,
+  không cấp browser quyền đánh dấu ảnh valid.
+- SQL13 `reconciled_at`, inspect/recover chỉ service_role; quiescence là
+  operator attestation, không tự nhả claim hoặc phát lại lệnh Auth.
+- SQL14 trạng thái `cancelled`, cancellation sau quiescence không xóa asset
+  đã attach; fan-out notification khi ẩn quán cho người chỉ lưu món, giữ cờ
+  món riêng. `lock_catalog_lifecycle()` cập nhật một row mutex để giao dịch
+  REPEATABLE READ chồng lấn fail-closed; catalog race 1 commit/1 fail-closed.
+
+Local replay nguồn rỗng đã qua11 nhóm SQL
+(10/20/30/40/50/60/70/71/80/85/86), có test metadata Storage giả lập,
+shared-reference cleanup và event dedup khác transaction. Không chứng minh
+Storage HTTP, schema cache/PostgREST hay grants/RLS Cloud thực. Không tạo
+bucket, object hay user Cloud trong lượt này.
+
+### 7.3 Cập nhật GRAB-9 trên Cloud — 2026-12-06
+
+Mục 7.2 là lịch sử gói local trước duyệt Cloud. Owner sau đó duyệt SQL09–14;
+đã áp lên `bdhavbwmxbttymerizvx`, tạo `gmf-staging` private và `gmf-public`
+public (JPEG/PNG, 5 MiB). Cấu hình bucket được lưu trong migration ledger
+Cloud `grab9_15_storage_buckets`; không có bucket thật trong replay local.
+
+Owner duyệt thêm SQL16 ngày 2026-12-06:
+`database/migrations/20261206_16_admin_comment_read.sql`, policy
+`comments_admin_read` cho SELECT authenticated khi `public.is_admin()`.
+Không đổi grant/author-update hoặc quyền public/ordinary đọc hidden.
+Đã apply `grab9_16_admin_comment_read` và kiểm browser/JWT thật.
+Replay mới có thêm `90_admin_hidden_comments.sql` (admin active đọc/xóa
+hidden; non-author ordinary và admin locked không đọc được).
+
+Evidence hiện hành và hậu kiểm cleanup:
+[GRAB-9](evidence/grab9-local-2026-12-03/README.md).

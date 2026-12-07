@@ -1,13 +1,12 @@
 package vn.grabmefood.admin;
 
 import java.net.URI;
-import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.*;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.*;
+import vn.grabmefood.collection.SupabaseHttpTransport;
 
 /**
  * Server-only Auth Admin transport. Not a controller or an authorization guard.
@@ -29,12 +28,8 @@ public final class SupabaseAuthAdmin {
             || !("https".equals(origin.getScheme()) || (local && "http".equals(origin.getScheme())))
             || serverKey == null || serverKey.isBlank())
             throw new IllegalArgumentException("Invalid Auth Admin configuration");
-        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
-        var factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(10));
         client = RestClient.builder().baseUrl(url.replaceAll("/$", ""))
-            .requestFactory(factory).defaultHeader("apikey", serverKey)
+            .requestFactory(SupabaseHttpTransport.requestFactory()).defaultHeader("apikey", serverKey)
             .defaultHeader("Authorization", "Bearer " + serverKey).build();
     }
 

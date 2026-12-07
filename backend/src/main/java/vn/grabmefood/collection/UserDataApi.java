@@ -1,11 +1,8 @@
 package vn.grabmefood.collection;
 
-import java.net.http.HttpClient;
-import java.time.Duration;
 import java.util.*;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.*;
 
 /** All requests retain the caller JWT: no elevated credential and no user data cache. */
@@ -16,11 +13,7 @@ public final class UserDataApi {
     private final RestClient client;
 
     public UserDataApi(String url, String key) {
-        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
-        var factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(10));
-        client = RestClient.builder().baseUrl(url + "/rest/v1").requestFactory(factory)
+        client = RestClient.builder().baseUrl(url + "/rest/v1").requestFactory(SupabaseHttpTransport.requestFactory())
             .defaultHeader("apikey", key).build();
     }
 

@@ -174,6 +174,11 @@ Owner duyệt hướng thông báo đồng bộ và plan
 - `GET /api/comments?kind=restaurant|dish&targetId=<uuid>` đọc thread của
   target public; trả cả comment gốc và reply một cấp (`parent_id`) để client
   nhóm; không trả nội dung target ẩn/xóa.
+- `GET /api/comments?kind=restaurant|dish&targetId=<uuid>&moderation=true`
+  là surface admin active (owner duyệt 2026-12-06): đọc cả thread trên target
+  đang ẩn qua JWT + RLS; non-admin 403. Không đổi public read, quyền tạo/reply
+  trên nội dung ẩn hoặc quyền sửa lời người khác. UI moderation chỉ đọc/xóa,
+  không có composer/reply. DELETE parent vẫn cascade replies.
 - `POST /api/comments` tạo comment chữ; `POST /api/comments/{id}/replies`
   reply một cấp. `PATCH /api/comments/{id}` sửa body của chính tác giả;
   `DELETE /api/comments/{id}` tác giả hoặc admin xóa, cascade replies khi
@@ -210,5 +215,294 @@ channel riêng để chuông và trang inbox không tái sử dụng channel đ�
 Migration `database/migrations/20261129_07_notification_events.sql` và replay
 `database/replay/30_notification_events.sql` đã replay pass trên PostgreSQL 17
 Docker local (ba nhóm check), browser check Chrome thật + Spring JAR + fixture
-pass 16 bước. Chưa kiểm Data API/Auth/RLS/Realtime Cloud; không coi là
-acceptance GRAB-8.
+pass 16 bước. Sau đó đã kiểm Auth/PostgREST 26/26, Spring trỏ Cloud 16/16,
+locked-token 8/8 và Chrome hai tab/reconnect 18/18 ngày 2026-12-03; owner
+đã duyệt evidence. Chi tiết và giới hạn ở
+[evidence Cloud](evidence/grab8-cloud-2026-12-02/README.md).
+
+## Catalog Administration — slice local GRAB-9
+
+- `GET /api/admin/catalog/{kind}`: list theo quyền admin, newest-first.
+- `POST /api/admin/catalog/{kind}`: tạo nội dung, trả `201` và mảng một row
+  Data API đã xác nhận. Bắt buộc boolean `is_public` (false là ẩn, không phải
+  trạng thái nháp); `published_at` do server đặt khi tạo public.
+- `PATCH /api/admin/catalog/{kind}/{id}`: sửa một phần nội dung, trả `200`
+  với row xác nhận; không đổi visibility qua endpoint này.
+- `PATCH /api/admin/catalog/{kind}/{id}/visibility`: body
+  `{"visible":true|false}` bắt buộc có boolean, trả row đã được Data API
+  xác nhận. Kind whitelist: `restaurant`, `dish`, `article`,
+  `editorial_selection`. Không cho chọn bảng/cột tùy ý từ client.
+- Caller phải Auth active + admin; request Data API giữ JWT caller để DB
+  kiểm lại RLS. Không có secret admin trong hai endpoint này.
+- Khi public: giữ `published_at` hiện có, chỉ khởi tạo khi null. Theo
+  BR-LIFE-06, không PATCH các món khi đổi visibility quán.
+- `401` thiếu/không có phiên active; `403` không phải admin; `400` input
+  sai; `404` không có row hoặc PATCH không trả row; `503` lỗi upstream.
+  Response no-store; không trả body lỗi upstream.
+- `409` xung đột dữ liệu từ Data API (ví dụ slug trùng/FK); không trả lỗi
+  chi tiết của database. Không tự retry POST khi timeout vì có thể đã ghi.
+- Trường nội dung whitelist theo schema:
+
+| Kind | Bắt buộc khi tạo (ngoài `is_public`) | Trường tùy chọn/sửa |
+| --- | --- | --- |
+| restaurant | `slug`, `name_vi`, `name_en`, `address` | các trường trên, `description_vi/en`, `image_key`, `map_url`, `latitude`, `longitude` |
+| dish | `restaurant_id` UUID, `name_vi`, `name_en` | các trường trên, `description_vi/en`, `price_vnd`, `image_key` |
+| article | `slug`, `title_vi`, `title_en` | các trường trên, `body_vi/en`, `image_key` |
+| editorial_selection | `slug`, `title_vi`, `title_en` | các trường trên, `description_vi/en`, `sort_order`, `image_key` |
+
+Tên/tiêu đề 1..200 Unicode code points, địa chỉ 1..500 sau trim, slug theo
+regex schema; price null hoặc integer 0..2147483647, sort_order int32.
+`image_key` hiện chỉ null/pho/rice theo constraint đã có, chưa là upload
+Storage. Description/body là plain text, giữ nguyên whitespace; không nhận
+null cho cột NOT NULL. PATCH không rỗng; trường ngoài whitelist bị 400,
+không âm thầm bỏ qua. Không nhận `id`, actor, timestamps hoặc quyền từ body.
+
+Tọa độ null hoặc số hữu hạn: latitude [-90,90], longitude [-180,180].
+Map URL null hoặc link Google Maps HTTPS trực tiếp theo allowlist frontend
+hiện hành (google.com/www.google.com đường dẫn `/maps`, hoặc maps.google.com),
+không userinfo/port ngoài HTTPS chuẩn; không theo short link/redirect hay
+gọi provider mới. Tọa độ chưa đủ hợp lệ thì frontend giữ fallback hiện hành.
+
+### Khu vực và membership tuyển chọn — slice local
+
+| Route dưới `/api/admin/catalog` | Thao tác |
+| --- | --- |
+| `GET /areas` | Các khu vực hiện có, sort_order rồi id |
+| `GET /restaurant/{id}/areas` | Các liên kết khu vực của quán |
+| `POST /restaurant/{id}/areas` | Body `{"areaId":"<uuid>"}`, trả 201 + row |
+| `DELETE /restaurant/{id}/areas/{areaId}` | Xóa đúng liên kết, trả 204 |
+| `GET /editorial_selection/{id}/items` | Membership theo position, kind, id |
+| `POST /editorial_selection/{id}/items` | Body `{"itemKind":"restaurant|dish","itemId":"<uuid>","position":0}`, trả 201 |
+| `DELETE /editorial_selection/{id}/items/{kind}/{itemId}` | Xóa đúng membership, trả 204 |
+
+Mọi route kiểm active/admin, no-store, chuyển JWT người gọi qua Data API.
+Parent/target phải đọc được khi thêm; admin có thể chọn nội dung ẩn nhưng
+public projection vẫn lọc khả dụng. Position mặc định 0 theo schema, int32;
+chưa có endpoint reorder. Không thay toàn bộ liên kết bằng DELETE rồi INSERT
+vì không có transaction chung. Trùng liên kết trả 409; thiếu parent/link trả
+404; insert không trả đúng một row là 503. Lỗi network không báo thành công
+và không tự retry POST. DELETE chỉ báo 204 khi Data API trả row đã xóa.
+Selection target đa hình được kiểm trước write; chưa chứng minh race xóa
+target đồng thời qua Cloud và chưa có migration tăng bảo vệ cho race đó.
+
+Service/controller + same-origin proxy mới kiểm local bằng fixture,
+chưa có trang admin/Cloud acceptance. Delete lifecycle, reorder membership,
+CRUD khu vực và upload chưa nằm trong slice này; chưa phải toàn bộ
+quản trị Catalog đã hoàn tất.
+
+## Account Administration — hướng Auth Admin được duyệt
+
+**Transport local (2026-12-03):** `SupabaseAuthAdmin` được orchestration
+điều phối, không expose trực tiếp. Constructor nhận origin/key server do caller cấu hình,
+HTTPS bắt buộc ngoài loopback test, không redirect. `ban(UUID, Duration)` gửi
+PUT `ban_duration` theo giây nguyên; `unban(UUID)` gửi `"none"`; `delete(UUID)`
+gửi DELETE `should_soft_delete:false`. Duration ở đây là tham số transport,
+chưa quyết định thời hạn khóa sản phẩm. Không tự retry request destructive.
+404 là UserNotFound, không tự coi complete; lỗi khác là Unavailable không
+có body/cause upstream. PUT phải trả id đúng; transport chưa xác nhận trạng
+thái ban thực tế bằng GET hậu kiểm.
+
+Hợp đồng đối chiếu `@supabase/auth-js` **2.119.2** cài trong frontend
+(`GoTrueAdminApi.updateUserById/deleteUser`), và OpenAPI của supabase/auth:
+DELETE mới trả `{}`, không dựa vào user object để chứng minh cleanup.
+Chưa dùng credential thật, chưa xác nhận server-key compatibility Cloud.
+
+**Owner duyệt triển khai/kiểm local; chưa áp Cloud:**
+thu hồi EXECUTE trực tiếp của authenticated trên RPC
+`admin_set_account_state(uuid,boolean,boolean)` cũ; thay bằng đường reserve
+operation kiểm `auth.uid()`/active/admin, self/last-admin dưới lock và ghi
+receipt. Hoàn tất step Auth/cleanup chỉ qua RPC server hẹp, không client tự
+đánh dấu complete hoặc mở khóa DB. Cần diff migration/grants/rollback,
+đối chiếu test GRAB-5/locked scripts dùng RPC cũ, trước implementation quyền.
+Không thêm quyền đổi role vào web chỉ vì RPC cũ có tham số make_admin.
+
+Migration nguồn và replay mới đã triển khai local sau phê duyệt; trước
+Cloud vẫn phải review diff/grants và chuyển các live scripts dùng RPC cũ.
+Rollback vận hành phải dừng endpoint lifecycle, giữ khóa/receipt chưa hoàn
+tất và phục hồi có kiểm soát; không tự xóa receipt pending hoặc mở lại RPC
+client cũ để “sửa” test mất quyền.
+
+**RPC nguồn nháp `20261203_10_account_operations.sql`:**
+
+- `begin_account_operation(p_request_id,p_target,p_action)` dành cho JWT
+  authenticated: lấy actor từ auth.uid(), kiểm admin/active, cấm tự tác động;
+  giữ cờ is_admin hiện có khi đóng băng target. Advisory lock dùng chung
+  với guard admin cuối; khóa cả row actor để snapshot cũ không vượt guard.
+- Request UUID được buộc actor/target/action, cùng ID được retry; đổi nghĩa
+  là conflict. Một target chỉ có một pending/partial operation.
+- `get_account_operation(p_request_id)` chỉ admin khởi tạo được đọc qua RPC;
+  không có grant CRUD trực tiếp bảng receipt.
+- `claim_account_operation(p_request_id)` chỉ service_role: một executor
+  bền vững trong DB; receipt đã complete không cho chạy lại Auth. Claim
+  đang chưa xác định không tự hết hạn hoặc cấp lại cho executor khác.
+- `complete_account_operation(p_request_id,p_execution_token)` chỉ service_role: lock chỉ
+  complete khi Auth banned_until ở tương lai; unlock chỉ bỏ khóa ứng dụng
+  sau khi Auth xác nhận không còn ban. Delete chỉ complete khi Auth và dữ
+  liệu riêng/comments/notification đã không còn. Storage vẫn phải được
+  Spring xử lý trước Auth delete; RPC này không chứng minh Storage cleanup.
+- `fail_account_operation(p_request_id,p_execution_token)` chỉ server: giữ
+  trạng thái chặn và execution claim, đổi receipt sang partial; không hạ
+  complete thành partial. Token phải khớp; public reserve/get dùng projection
+  riêng không chứa execution_token.
+- `purge_completed_account_operations()` chỉ server: dọn complete quá 30
+  ngày; không dọn pending/partial và chưa có Cron được bật.
+- Receipt có UUID actor/target/request, action/status/timestamps; không FK
+  vào Auth để còn retry sau khi xóa. Không email, nội dung bình luận hay
+  body lỗi upstream. Complete idempotent; không tự hoàn tất chỉ vì HTTP timeout.
+
+SQL này chưa áp Cloud; Spring orchestration/controller đã được nối bằng
+fixture local. Các script test
+GRAB-5 gọi RPC cũ cần chuyển sang reservation hoặc giữ làm evidence lịch sử;
+không chạy chúng trên Cloud rồi coi việc mất grant là lỗi để mở quyền lại.
+
+Owner duyệt 2026-12-03: Spring điều phối Auth Admin API cho ban/unban và xóa
+user, kết hợp trạng thái/RLS chặn phiên cũ; không dùng SQL trực tiếp sửa
+schema `auth`. Hướng này thuộc GRAB-9, không thêm phạm vi vào GRAB-8.
+
+Contract local chi tiết nằm dưới đây; thời hạn ban vận hành và cleanup
+Storage thật vẫn cần chốt trước khi bật tích hợp. Không tự thêm khóa có thời
+hạn vào UI. Không nhận
+actor/admin từ body; không cho client gọi Admin API với secret. Giữ luật
+admin cuối và không tự khóa/xóa theo DOMAIN. Không cấp credential Cloud
+hoặc coi endpoint local là acceptance Cloud.
+
+Nguồn API nền tảng đã đối chiếu:
+[updateUserById](https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid)
+(`ban_duration`) và
+[deleteUser](https://supabase.com/docs/reference/javascript/auth-admin-deleteuser)
+(server-only; soft delete không đảo ngược được).
+
+### Spring Account lifecycle — local GRAB-9
+
+- `POST /api/admin/accounts/{targetId}/operations` body
+  `{"requestId":"<uuid>","action":"lock|unlock|delete"}`. Giữ UUID khi retry
+  cùng thao tác; đổi target/action với UUID cũ là conflict.
+- `GET /api/admin/account-operations/{requestId}` đọc receipt bằng JWT của
+  admin khởi tạo. Response chỉ có `id,targetId,action,status,completedAt`.
+- POST complete trả 200, pending/partial trả 202, không hiểu là đã làm xong.
+  GET trả 200 với status từ DB. Không expose endpoint complete/fail cho client.
+- Spring kiểm Auth active/admin trước reserve và trước tác dụng phụ Auth.
+  Reserve/read dùng JWT user; complete/fail dùng client server riêng.
+  Receipt phải khớp request/actor/target/action trước Auth Admin; sau recheck,
+  server claim executor trước Auth, không dùng mutex chỉ trong một JVM.
+- Auth hoặc completion lỗi: RPC fail xác nhận trạng thái DB. Nếu fail cũng
+  lỗi, 503 `operation_unconfirmed`; không tự tạo receipt partial trong RAM.
+- Claim không tự nhả khi lỗi/timeout. Retry receipt đã complete không chạy
+  Auth lại; pending/partial đã claim không được tạo executor mới. Cần
+  reconciliation vận hành có kiểm chứng khi Auth outcome chưa rõ; chưa có
+  endpoint reclaim, không cam kết mọi partial tự retry ngay từ UI.
+- Delete 404 sau retry vẫn cần DB completion; cleanup retry-safe phải hoàn
+  tất trước Auth delete. Wiring Storage chỉ bật khi có cả
+  `GMF_STORAGE_STAGING_BUCKET` và `GMF_STORAGE_PUBLIC_BUCKET` (hai tên khác
+  nhau); không mặc định tên bucket. Nếu thiếu, delete vẫn 503 trước reserve.
+  Cleanup list/delete/list bằng server credential chỉ trong prefix staging
+  của target đã freeze; không xóa ảnh public theo uploader. Đã kiểm HTTP
+  fixture, chưa xác nhận Storage Cloud hoặc quyền cấu hình Cloud.
+- Lifecycle không bật nếu thiếu URL, publishable key,
+  `GMF_SUPABASE_SECRET_KEY`, `GMF_ACCOUNT_BAN_DURATION` (ISO-8601 Duration
+  số giây nguyên dương). Không đặt ban-duration mặc định, không đổi `.env`;
+  cần owner duyệt config/secret trước Cloud.
+- Thiếu config/upstream lỗi 503; thiếu active Auth 401; non-admin/self 403;
+  input sai 400; conflict 409; mọi response no-store.
+
+Hiện mới có HTTP fixture service, MockMvc controller và proxy tests. Chưa
+kiểm frontend → Spring → Auth/RPC Cloud, credential compatibility hoặc
+Storage cleanup thật; chưa đủ GRAB-9 Done.
+
+## Storage — owner chọn A, 2026-12-03
+
+Hướng staging riêng tư → Spring validate → bản public vẫn giữ nguyên.
+Signed upload từng được ưu tiên, nhưng SDK storage-js 2.119.2 ghi token dùng
+không cần xác thực thêm trong 2 giờ; không mặc định lock/unban/Auth/RLS
+thu hồi được capability đã cấp. Source đã đọc, chưa thử Cloud.
+
+- **A (đã chọn):** browser upload bằng JWT qua Supabase Storage vào private
+  staging; policy kiểm active/admin/ownership. Spring kiểm ảnh và publish.
+- **B (không chọn):** giữ signed upload; staging có thể còn ghi bằng
+  link cũ đến khi hết hạn sau khóa, dù Spring sẽ chặn publish.
+
+Endpoint/lifecycle đã có local; bucket/policy Cloud vẫn chưa tạo và chờ duyệt.
+Owner đã duyệt JPEG/PNG tối đa 5 MiB (5.242.880 byte), 20.000.000 pixels,
+áp cả đầu vào và bản sạch đầu ra. Ảnh public thuộc Catalog, không xóa khi
+xóa tài khoản uploader; chỉ dọn staging riêng của tài khoản. Lifecycle
+publish/attach/recovery và cleanup nhiều bước đã kiểm local; không coi
+quota Free là business rule.
+
+Local đã có `CatalogImageValidator(maxBytes,maxPixels)` và policy nháp
+`20261203_11_storage_staging.sql`. Validator hỗ trợ JPEG/PNG, đối chiếu MIME
+với decoder, đọc stream tối đa maxBytes+1, kiểm pixels trước decode, loại
+warning và re-encode bytes sạch. Giới hạn đầu vào/đầu ra cùng maxBytes;
+không resize/crop, không gọi dịch vụ ảnh. Constructor cap tối đa 50.000.000 byte là
+guard kỹ thuật dưới trần Free, không chọn limit file sản phẩm.
+
+Nháp path staging: `<auth.uid>/<upload-uuid>.png|jpg|jpeg`, owner_id khớp
+caller, active/admin; không upsert. Public chỉ được nhận bytes sạch do server
+ghi, không copy lại raw object staging có thể thay đổi sau validate. Tên
+bucket là đề xuất trong source, chưa tạo tài nguyên Cloud. Upload/publish
+HTTP đã có local; Cloud acceptance còn mở; `image_key` chỉ nhận key
+`catalog/<uuid>` đã đăng ký qua lifecycle.
+
+`SupabaseCatalogStorage` được `CatalogLifecycleService` gọi: GET private
+staging dùng caller JWT + publishable key; validate snapshot 5 MiB/20MP;
+POST chỉ bytes đã sanitize bằng server key, `x-upsert:false`, key
+`catalog/<asset-uuid>.png|jpg` không gắn ownership uploader. Transport không
+tự retry mutation hoặc follow redirect.
+
+### Catalog lifecycle HTTP — local
+
+| Method / path | Việc |
+| --- | --- |
+| `POST /api/admin/catalog/{kind}/{id}/operations` | Command `{requestId, action, uploadId?, extension?}`; `action` là `publish` hoặc `delete`; JWT admin reserve rồi Spring chạy Storage/Auth/DB |
+| `GET /api/admin/catalog-operations/{id}` | Đọc receipt theo ID, không phát lại command |
+| `GET /api/admin/catalog/areas` | Danh sách khu vực cho chọn |
+| `GET/POST/DELETE /api/admin/catalog/restaurant/{id}/areas[/{areaId}]` | Membership quán–khu vực |
+| `GET/POST/DELETE /api/admin/catalog/editorial_selection/{id}/items[/{kind}/{itemId}]` | Mục tuyển chọn |
+| `PATCH /api/admin/catalog/editorial_selection/{id}/items/{kind}/{itemId}` | Đổi thứ tự mục tuyển chọn |
+
+Trạng thái receipt: `pending`, `partial`, `complete`, `cancelled`. HTTP 200
+khi `complete`/`cancelled`, 202 khi còn `pending`/`partial`, 503 khi outcome
+chưa xác nhận. Publish: reserve asset ID, upload bản sạch, attach key vào
+target, complete chỉ sau xác nhận. Delete: freeze target/relations, DB xóa
+theo rules, cleanup đúng asset staging/public còn tham chiếu, complete sau
+xác nhận. `cancelled` chỉ sau human attestation executor cũ đã quiescent;
+không xóa ảnh đã attach và không phát lại lệnh Auth.
+
+Cleanup staging có batch100, luôn list offset0 sau delete để không bỏ sót
+trong tập đang thu nhỏ, xác nhận rỗng trước return. Provider lỗi/404 bucket,
+path lạ/folder, duplicate hoặc object còn lại không được xem là complete.
+Giới hạn1000 batch là guard công việc mỗi lần, chạm guard trả unconfirmed,
+không xóa public Catalog. Chưa bật job dọn upload dở/mồ côi.
+
+### Gói thiết kế còn lại — OWNER ĐÃ DUYỆT LOCAL, 2026-12-04
+
+Owner đã duyệt gói ba phần bên dưới để triển khai/test local.
+Không áp migration, tạo bucket hoặc cấp quyền Cloud từ đề xuất này.
+
+1. **Registry ảnh và biên nhận publish:** thêm registry asset Catalog và
+   receipt bền vững, key mới không thuộc tài khoản uploader. Mỗi request gắn
+   actor/target/asset/action, không nhận key tùy ý qua PATCH nội dung.
+   Admin active dùng JWT reserve/read; client không trực tiếp ghi registry,
+   đánh dấu ảnh valid hoặc complete. Spring-only completion kiểm receipt,
+   quyền caller và trạng thái target trước attach key. Mở constraint image_key
+   có kiểm soát cho asset đã đăng ký, giữ pho/rice/null hiện có. Không publish
+   bằng copy raw staging hoặc lấy user-supplied URL từ server.
+2. **Xóa Catalog nhiều bước:** receipt + trạng thái đang xóa được DB bảo vệ
+   khỏi sửa/công khai lại/attach trong lúc cleanup. RPC JWT reserve làm đích
+   không khả dụng, ghi snapshot quán/món và asset liên quan; transaction DB
+   xóa quan hệ/comments/replies theo rules, giữ saved marker và recipient
+   notification đúng một lần. Spring chỉ xóa asset upload đã hết mọi tham
+   chiếu Catalog, không xóa minh họa local pho/rice dùng chung. Server-only
+   completion chỉ báo complete sau xác nhận DB và Storage; partial giữ receipt
+   và trạng thái không khả dụng. Client không có quyền gọi completion/cleanup.
+3. **Recovery có kiểm soát:** giữ nguyên không auto-reclaim claim Auth bất
+   định. Bổ sung thao tác vận hành server-only để đối soát receipt/Auth/data/
+   Storage sau khi đã dừng hoặc xác nhận executor cũ không còn có thể gửi
+   request trễ; không dựa vào lease hết hạn hoặc một lần đọc Auth. Dry-run
+   trước confirm, không public endpoint để mở khóa hay phát lại lệnh. Nếu
+   chưa chứng minh executor cũ đã yên thì tiếp tục partial, không giả complete.
+
+Các phương án không chọn trong đề xuất: ghi key ảnh trực tiếp từ browser
+(không chứng minh validation); chỉ giữ tiến trình trong RAM (mất retry sau
+restart); auto-expire claim Auth (race đã có regression). Đề nghị duyệt
+gói trên đã được duyệt để viết migration/RPC/implementation và test local; diff Cloud
+cuối, bucket/config/credential, dữ liệu test và cleanup vẫn trình riêng.

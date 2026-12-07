@@ -1,0 +1,25 @@
+{
+  "scope": "local in-memory Supabase fixture; actual Chrome + Spring; not Cloud Auth/RLS/Realtime",
+  "checks": [
+    "login form rendered",
+    "SDK login returns to detail",
+    "empty comments state",
+    "create comment through Spring",
+    "one-level reply through Spring",
+    "edit own comment through Spring",
+    "delete confirmation is explicit",
+    "delete parent cascades reply",
+    "empty state after delete",
+    "bell shows two unread",
+    "inbox route and unread count",
+    "available target renders a real link",
+    "unavailable target renders without a link",
+    "notification link opens the real target",
+    "opening a notification marks it read",
+    "mark all read through Spring"
+  ],
+  "failures": 0,
+  "springReads": 50,
+  "springWrites": 6,
+  "errors": []
+}

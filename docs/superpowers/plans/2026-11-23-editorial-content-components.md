@@ -1,5 +1,9 @@
 # Editorial Content Components Implementation Plan
 
+> Bổ sung quản trị 2026-11-28: áp dụng [phân vai skills](../../../AGENTS.md#skill-workflow)
+> khi tiếp tục/sửa công việc. Không đổi phạm vi/kết quả lịch sử và không xác nhận
+> hồi tố CLI, detector hoặc Spec Kit đã chạy thành công.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add standalone, SSR-friendly article and curated-selection presentation components.

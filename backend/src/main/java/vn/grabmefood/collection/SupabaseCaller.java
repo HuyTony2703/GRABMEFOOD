@@ -1,11 +1,8 @@
 package vn.grabmefood.collection;
 
-import java.net.http.HttpClient;
-import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
@@ -15,13 +12,8 @@ public final class SupabaseCaller {
     private final RestClient client;
 
     public SupabaseCaller(String url, String publishableKey) {
-        var http = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.NEVER).build();
-        var factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(10));
         client = RestClient.builder().baseUrl(url)
-            .requestFactory(factory).defaultHeader("apikey", publishableKey).build();
+            .requestFactory(SupabaseHttpTransport.requestFactory()).defaultHeader("apikey", publishableKey).build();
     }
 
     public UUID requireActiveUser(String authorization) {

@@ -39,6 +39,15 @@ public final class CommentController {
             .body(service.list(authorization, kind, targetId));
     }
 
+    @GetMapping(params = "moderation=true")
+    public ResponseEntity<?> listForModeration(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                               @RequestParam String kind, @RequestParam UUID targetId) {
+        if (authorization == null) throw new SupabaseCaller.AccessDenied();
+        if (service == null) throw new SupabaseCaller.UpstreamFailure();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+            .body(service.listForModeration(authorization, kind, targetId));
+    }
+
     @PostMapping
     public ResponseEntity<?> create(@RequestHeader(value = "Authorization", required = false) String authorization,
                                     @RequestBody NewComment input) {

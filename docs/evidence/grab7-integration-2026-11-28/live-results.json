@@ -1,0 +1,65 @@
+{
+  "scope": "Real Supabase Auth session, frontend proxy, Spring, Data API; own private fixtures only",
+  "checks": [
+    {
+      "check": "A Auth session verified (not Google proof)",
+      "passed": true
+    },
+    {
+      "check": "Create two private collections through frontend and Spring",
+      "passed": true
+    },
+    {
+      "check": "Save the same target in two collections",
+      "passed": true
+    },
+    {
+      "check": "Duplicate save has explicit conflict",
+      "passed": true
+    },
+    {
+      "check": "Wrong collection kind rejected",
+      "passed": true
+    },
+    {
+      "check": "Read owned saved items from real Data API",
+      "passed": true
+    },
+    {
+      "check": "Random selected saved target through real Spring and Data API",
+      "passed": true
+    },
+    {
+      "check": "Explicit empty selection does not fall back to all",
+      "passed": true
+    },
+    {
+      "check": "Unsaved target is excluded",
+      "passed": true
+    },
+    {
+      "check": "Rename owned collection",
+      "passed": true
+    },
+    {
+      "check": "Unsave only affects the selected collection",
+      "passed": true
+    },
+    {
+      "check": "A/B cannot list, rename, delete or read each other's collection",
+      "passed": true
+    },
+    {
+      "check": "Direct Data API RLS also hides A collection from B",
+      "passed": true
+    }
+  ],
+  "cleanupFailures": 0,
+  "status": "partial",
+  "notCovered": [
+    "email verification delivery",
+    "Google consent/callback browser trace",
+    "recovery email/link",
+    "locked user on Cloud"
+  ]
+}
