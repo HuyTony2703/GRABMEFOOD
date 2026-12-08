@@ -116,6 +116,12 @@ export function resolveCatalogPage(pathname: string, search: string, records: Ca
       introduction: locale === "en" ? selected.description_en : selected.description_vi, items,
     } } as const;
   }
+  if (path === "/quan") return { kind: "restaurants", locale, path, status: 200, catalog } as const;
+  if (path === "/mon-an") return { kind: "dishes", locale, path, status: 200,
+    dishes: catalog.flatMap(r => r.dishes.map(d => ({
+      id: d.id, name: d.name, price: d.price, restaurantName: r.name, restaurantHref: r.href,
+      href: d.href, media: d.media ?? r.media,
+    }))) } as const;
   if (path === "/") {
     const params = new URLSearchParams(search);
     const q = (params.get("q") ?? "").trim().slice(0, 200).toLocaleLowerCase(locale);
@@ -124,12 +130,12 @@ export function resolveCatalogPage(pathname: string, search: string, records: Ca
       && (!q || r.name.toLocaleLowerCase(locale).includes(q)
         || r.dishes.some(d => d.name.toLocaleLowerCase(locale).includes(q))));
     return { kind: "discovery", locale, path, search, catalog: filtered, status: 200,
-      articles: articles.slice(0, 12).map(articleCard),
-      selections: selections.slice(0, 12).map(selectionCard),
+      articles: articles.map(articleCard),
+      selections: selections.map(selectionCard),
       featuredDishes: selections.length || articles.length ? catalog.flatMap(r => r.dishes.map(d => ({
         id: d.id, name: d.name, price: d.price, restaurantName: r.name, restaurantHref: r.href,
         href: d.href, media: d.media ?? r.media,
-      }))).slice(0, 12) : [],
+      }))) : [],
       filters: { query: params.get("q")?.slice(0, 200) ?? "", area: area ?? "",
         areas: publicAreas.map(a => ({ id: a.id, name: locale === "en" ? a.name_en : a.name_vi })) } } as const;
   }

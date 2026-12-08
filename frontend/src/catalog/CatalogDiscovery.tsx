@@ -17,7 +17,7 @@ export interface CatalogRestaurant {
 
 type Media = NonNullable<CatalogRestaurant["media"]>;
 interface EditorialItem { title: string; href: string; media?: Media; summary?: string; description?: string }
-interface FeaturedDish { id: string; name: string; price: string; restaurantName: string; restaurantHref: string; href: string; media?: Media }
+export interface FeaturedDish { id: string; name: string; price: string; restaurantName: string; restaurantHref: string; href: string; media?: Media }
 
 interface CatalogDiscoveryProps {
   restaurants: CatalogRestaurant[];
@@ -59,13 +59,10 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
   locale = "vi", serverFilters }: CatalogDiscoveryProps) {
   const text = (vi: string, en: string) => locale === "en" ? en : vi;
   const areas = locale === "en" ? Array.from(new Set(restaurants.map(({ area }) => area))) : AREAS;
-  const { userMeta } = useAccount();
+  const { status, isAdmin, userMeta } = useAccount();
+  const visibleShortcuts = SHORTCUTS.filter(([path]) => path !== "/quan-tri" || (status === "signed-in" && Boolean(isAdmin)));
   const [query, setQuery] = useState(serverFilters?.query ?? "");
   const [area, setArea] = useState(serverFilters?.area ?? "");
-  const [visibleSelections, setVisibleSelections] = useState(INITIAL_CARDS);
-  const [visibleDishes, setVisibleDishes] = useState(INITIAL_CARDS);
-  const [visibleRestaurants, setVisibleRestaurants] = useState(INITIAL_CARDS);
-  const [visibleArticles, setVisibleArticles] = useState(INITIAL_CARDS);
   const normalizedQuery = query.trim();
   const browsing = !normalizedQuery && !area;
   const chipAreas = serverFilters?.areas ?? areas.map(name => ({ id: name, name }));
@@ -155,37 +152,25 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
                  <h2 id="discovery-selections-title">{text("Tuyển chọn nổi bật", "Curated Selections")}</h2>
                  <a href={catalogHref("/tuyen-chon", locale)}>{text("Xem tất cả tuyển chọn", "View all selections")}</a>
                </div>
-               <EditorialCardGrid items={selections.slice(0, visibleSelections)} category={text("Tuyển chọn", "Selection")}
+               <EditorialCardGrid items={selections.slice(0, INITIAL_CARDS)} category={text("Tuyển chọn", "Selection")}
                  id="featured-selections" />
-               {selections.length > visibleSelections && <div className="section-more-wrap">
-                 <button type="button" aria-controls="featured-selections" onClick={() => setVisibleSelections(count => count + 3)}>
-                   {text("Xem thêm tuyển chọn", "Show more selections")}
-                 </button>
+               {selections.length > INITIAL_CARDS && <div className="section-more-wrap">
+                 <a href={catalogHref("/tuyen-chon", locale)}>
+                   {text(`Xem thêm tuyển chọn (còn ${selections.length - INITIAL_CARDS})`,
+                     `View more selections (${selections.length - INITIAL_CARDS} more)`)}
+                 </a>
                </div>}
              </section>
            )}
            {browsing && featuredDishes.length > 0 && (
              <section className="discovery-dishes" aria-labelledby="discovery-dishes-title">
                <h2 id="discovery-dishes-title">{text("Món ngon nên thử", "Featured Dishes")}</h2>
-               <div className="editorial-card-grid" id="featured-dishes">
-                 {featuredDishes.slice(0, visibleDishes).map(dish => <article className="dish-card" key={dish.id}>
-                   <div className="dish-card__media-box">
-                     {dish.media && <CardMedia className="dish-card__media" media={dish.media} href={dish.href} />}
-                     <div className="dish-card__save-wrap">
-                       <SaveButton kind="dish" targetId={dish.id} locale={locale} previewMedia={dish.media} />
-                     </div>
-                   </div>
-                   <div className="dish-card__body">
-                     <h3><a href={dish.href}>{dish.name}</a></h3>
-                     <a href={dish.restaurantHref}>{dish.restaurantName}</a>
-                     {dish.price && <span className="kind-badge dish-card__price">{dish.price}</span>}
-                   </div>
-                 </article>)}
-               </div>
-               {featuredDishes.length > visibleDishes && <div className="section-more-wrap">
-                 <button type="button" aria-controls="featured-dishes" onClick={() => setVisibleDishes(count => count + 6)}>
-                   {text(`Xem thêm món (còn ${featuredDishes.length - visibleDishes})`, "Show more dishes")}
-                 </button>
+               <DishCardGrid dishes={featuredDishes.slice(0, INITIAL_CARDS)} id="featured-dishes" locale={locale} />
+               {featuredDishes.length > INITIAL_CARDS && <div className="section-more-wrap">
+                 <a href={catalogHref("/mon-an", locale)}>
+                   {text(`Xem thêm món (còn ${featuredDishes.length - INITIAL_CARDS})`,
+                     `View more dishes (${featuredDishes.length - INITIAL_CARDS} more)`)}
+                 </a>
                </div>}
              </section>
            )}
@@ -198,36 +183,8 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
             </div>
 
             {results.length > 0 ? (
-              <div className="restaurant-list" id="discovery-restaurants">
-                {(browsing ? results.slice(0, visibleRestaurants) : results).map((restaurant) => (
-                  <article
-                    aria-labelledby={`restaurant-${restaurant.id}`}
-                    className="restaurant"
-                    key={restaurant.id}
-                   >
-                    <div className="restaurant__media-box">
-                      {restaurant.media && <CardMedia className="restaurant__media" media={restaurant.media}
-                        href={restaurant.href ?? catalogHref(`/quan/${restaurant.id}`, locale)} />}
-                      <div className="restaurant__save-wrap">
-                        <SaveButton kind="restaurant" targetId={restaurant.id} locale={locale} previewMedia={restaurant.media} />
-                      </div>
-                    </div>
-                    <div className="restaurant__topline">
-                      <span>{restaurant.area}</span>
-                      <span aria-hidden="true" className="restaurant__rule" />
-                    </div>
-                    <h3 id={`restaurant-${restaurant.id}`}>
-                      {restaurant.href ? <a href={restaurant.href}>{restaurant.name}</a> : restaurant.name}
-                    </h3>
-                    {restaurant.matchingDishes.length > 0 && (
-                      <p className="restaurant__matches">
-                        {text("Có món khớp:", "Matching dishes:")}{" "}
-                        <span>{restaurant.matchingDishes.join(", ")}</span>
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <RestaurantCardGrid restaurants={browsing ? results.slice(0, INITIAL_CARDS) : results}
+                id="discovery-restaurants" locale={locale} />
             ) : (
               <div className="empty-state">
                 <p className="empty-state__title">{text("Chưa tìm thấy quán phù hợp.", "No matching restaurants.")}</p>
@@ -235,14 +192,10 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
               </div>
             )}
             {browsing && results.length > INITIAL_CARDS && <div className="section-more-wrap">
-              {results.length > visibleRestaurants && <button type="button" aria-controls="discovery-restaurants"
-                onClick={() => setVisibleRestaurants(count => count + 6)}>
-                {text(`Xem thêm quán (còn ${results.length - visibleRestaurants})`, "Show more restaurants")}
-              </button>}
-              {visibleRestaurants > INITIAL_CARDS && <button type="button" aria-controls="discovery-restaurants"
-                onClick={() => setVisibleRestaurants(INITIAL_CARDS)}>
-                {text("Thu gọn", "Show fewer restaurants")}
-              </button>}
+              <a href={catalogHref("/quan", locale)}>
+                {text(`Xem thêm quán (còn ${results.length - INITIAL_CARDS})`,
+                  `View more restaurants (${results.length - INITIAL_CARDS} more)`)}
+              </a>
             </div>}
            </section>
            {articles.length > 0 && browsing && (
@@ -254,12 +207,13 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
                  </div>
                  <a href={catalogHref("/bai-viet", locale)}>{text("Xem tất cả bài viết", "Explore all stories")} <span aria-hidden="true">↗</span></a>
                </div>
-               <EditorialCardGrid items={articles.slice(0, visibleArticles)} id="featured-stories"
+               <EditorialCardGrid items={articles.slice(0, INITIAL_CARDS)} id="featured-stories"
                  category={text("Bài viết", "Story")} stories />
-               {articles.length > visibleArticles && <div className="section-more-wrap">
-                 <button type="button" aria-controls="featured-stories" onClick={() => setVisibleArticles(articles.length)}>
-                   {text("Xem thêm bài viết", "Show more stories")}
-                 </button>
+               {articles.length > INITIAL_CARDS && <div className="section-more-wrap">
+                 <a href={catalogHref("/bai-viet", locale)}>
+                   {text(`Xem thêm bài viết (còn ${articles.length - INITIAL_CARDS})`,
+                     `View more stories (${articles.length - INITIAL_CARDS} more)`)}
+                 </a>
                </div>}
              </section>
            )}
@@ -290,7 +244,7 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
           <div className="sidebar-card">
             <p className="sidebar-card__title">{text("Lối tắt cá nhân", "Your shortcuts")}</p>
             <ul className="sidebar-card__shortcuts">
-              {SHORTCUTS.map(([path, icon, vi, en]) => <li key={path}>
+              {visibleShortcuts.map(([path, icon, vi, en]) => <li key={path}>
                 <a href={catalogHref(path, locale)}><SiteIcon name={icon} /> {text(vi, en)}</a>
               </li>)}
             </ul>
@@ -299,6 +253,63 @@ export function CatalogDiscovery({ restaurants, articles = [], selections = [], 
       </div>
     </main>
   );
+}
+
+export function RestaurantCardGrid({ restaurants, locale = "vi", id, heading: Heading = "h3" }: {
+  restaurants: (CatalogRestaurant & { matchingDishes?: string[] })[];
+  locale?: Locale; id?: string; heading?: "h2" | "h3";
+}) {
+  const text = (vi: string, en: string) => locale === "en" ? en : vi;
+  return <div className="restaurant-list" id={id}>
+    {restaurants.map(restaurant => (
+      <article
+        aria-labelledby={`restaurant-${restaurant.id}`}
+        className="restaurant"
+        key={restaurant.id}
+      >
+        <div className="restaurant__media-box">
+          {restaurant.media && <CardMedia className="restaurant__media" media={restaurant.media}
+            href={restaurant.href ?? catalogHref(`/quan/${restaurant.id}`, locale)} />}
+          <div className="restaurant__save-wrap">
+            <SaveButton kind="restaurant" targetId={restaurant.id} locale={locale} previewMedia={restaurant.media} />
+          </div>
+        </div>
+        <div className="restaurant__topline">
+          <span>{restaurant.area}</span>
+          <span aria-hidden="true" className="restaurant__rule" />
+        </div>
+        <Heading id={`restaurant-${restaurant.id}`}>
+          {restaurant.href ? <a href={restaurant.href}>{restaurant.name}</a> : restaurant.name}
+        </Heading>
+        {restaurant.matchingDishes && restaurant.matchingDishes.length > 0 && (
+          <p className="restaurant__matches">
+            {text("Có món khớp:", "Matching dishes:")}{" "}
+            <span>{restaurant.matchingDishes.join(", ")}</span>
+          </p>
+        )}
+      </article>
+    ))}
+  </div>;
+}
+
+export function DishCardGrid({ dishes, locale = "vi", id, heading: Heading = "h3" }: {
+  dishes: FeaturedDish[]; locale?: Locale; id?: string; heading?: "h2" | "h3";
+}) {
+  return <div className="editorial-card-grid" id={id}>
+    {dishes.map(dish => <article className="dish-card" key={dish.id}>
+      <div className="dish-card__media-box">
+        {dish.media && <CardMedia className="dish-card__media" media={dish.media} href={dish.href} />}
+        <div className="dish-card__save-wrap">
+          <SaveButton kind="dish" targetId={dish.id} locale={locale} previewMedia={dish.media} />
+        </div>
+      </div>
+      <div className="dish-card__body">
+        <Heading><a href={dish.href}>{dish.name}</a></Heading>
+        <a href={dish.restaurantHref}>{dish.restaurantName}</a>
+        {dish.price && <span className="kind-badge dish-card__price">{dish.price}</span>}
+      </div>
+    </article>)}
+  </div>;
 }
 
 export function EditorialCardGrid({ items, category, id, stories = false, heading: Heading = "h3" }: {

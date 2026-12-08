@@ -16,7 +16,8 @@ export async function load(pathname: string, search: string,
   const {path, id} = catalogRoute(pathname, search);
   const editorial = path === "/bai-viet" || /^\/bai-viet\/[a-z0-9-]+$/.test(path);
   const selection = path === "/tuyen-chon" || /^\/tuyen-chon\/[a-z0-9-]+$/.test(path);
-  if (path !== "/" && !id && !editorial && !selection) return finish([]);
+  const catalogIndex = path === "/quan" || path === "/mon-an";
+  if (path !== "/" && !id && !editorial && !selection && !catalogIndex) return finish([]);
   try {
     if (!config) throw new Error("Missing public Data API configuration");
     if (editorial) {
@@ -69,6 +70,8 @@ export function render(pathname: string, search: string, records: CatalogRecord[
     : page.kind === "selection" ? page.selection.title
     : page.kind === "article" ? page.article.title
     : page.kind === "articles" ? (en ? "Food stories" : "Bài viết ẩm thực")
+    : page.kind === "restaurants" ? (en ? "All restaurants" : "Tất cả quán ăn")
+    : page.kind === "dishes" ? (en ? "All dishes" : "Tất cả món ăn")
     : page.kind === "restaurant" ? page.restaurant.name
     : page.kind === "dish" ? page.restaurant.dish.name
     : page.kind === "missing" ? (en ? "Page not found" : "Không tìm thấy trang")

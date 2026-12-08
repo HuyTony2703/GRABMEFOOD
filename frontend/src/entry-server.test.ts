@@ -135,3 +135,35 @@ it("does not keep a deleted restaurant payload between SSR requests", async () =
   expect(result.status).toBe(404);
   expect(result.markup).not.toContain("Fixture đã xóa");
 });
+
+it("loads /quan and /mon-an SSR pages with localized titles, canonical links, and 503 on upstream failure", async () => {
+  const request: typeof fetch = async input => {
+    const table = new URL(String(input)).pathname.split("/").at(-1);
+    return Response.json(table === "restaurants" ? [{
+      id: "r1", name_vi: "Quán Một", name_en: "Place One",
+      description_vi: "", description_en: "", address: "Demo",
+    }] : table === "dishes" ? [{
+      id: "d1", restaurant_id: "r1", name_vi: "Món Một", name_en: "Dish One",
+      description_vi: "", description_en: "", price_vnd: 20000,
+    }] : []);
+  };
+  const restaurantsPage = await load("/quan", "?lang=en", {
+    url: "https://example.supabase.co", key: "publishable", request, siteOrigin: "https://guide.example",
+  });
+  expect(restaurantsPage.status).toBe(200);
+  expect(restaurantsPage.head).toContain("<title>All restaurants · GrabMeFood</title>");
+  expect(restaurantsPage.head).toContain('href="https://guide.example/quan?lang=en"');
+  expect(restaurantsPage.markup).toContain("Place One");
+
+  const dishesPage = await load("/mon-an", "?lang=en", {
+    url: "https://example.supabase.co", key: "publishable", request, siteOrigin: "https://guide.example",
+  });
+  expect(dishesPage.status).toBe(200);
+  expect(dishesPage.head).toContain("<title>All dishes · GrabMeFood</title>");
+  expect(dishesPage.head).toContain('href="https://guide.example/mon-an?lang=en"');
+  expect(dishesPage.markup).toContain("Dish One");
+
+  const failRequest: typeof fetch = async () => new Response(null, { status: 503 });
+  expect((await load("/quan", "", { url: "https://example.supabase.co", key: "publishable", request: failRequest })).status).toBe(503);
+  expect((await load("/mon-an", "", { url: "https://example.supabase.co", key: "publishable", request: failRequest })).status).toBe(503);
+});

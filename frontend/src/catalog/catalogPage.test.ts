@@ -36,3 +36,18 @@ it("returns empty results for literal filter syntax and rejects a dish under the
   if (page.kind === "discovery") expect(page.catalog).toEqual([]);
   expect(resolveCatalogPage("/quan/r2/mon/d1", "", records).status).toBe(404);
 });
+
+it("resolves /quan and /mon-an full-listing pages in the active locale", () => {
+  const allRestaurants = resolveCatalogPage("/quan", "?lang=en", records);
+  expect(allRestaurants.kind).toBe("restaurants");
+  if (allRestaurants.kind === "restaurants") {
+    expect(allRestaurants.catalog.map(r => r.name)).toEqual(["Place A", "Place B"]);
+  }
+
+  const allDishes = resolveCatalogPage("/mon-an", "?lang=en", records);
+  expect(allDishes.kind).toBe("dishes");
+  if (allDishes.kind === "dishes") {
+    expect(allDishes.dishes.map(d => d.name)).toEqual(["Pho", "Rice"]);
+    expect(allDishes.dishes[0].restaurantName).toBe("Place A");
+  }
+});

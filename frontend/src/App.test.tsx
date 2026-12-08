@@ -2,10 +2,27 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./App";
+import { AccountContext, type AccountState } from "./account/AccountProvider";
 import { render as renderPage } from "./entry-server";
 import { resolveCatalogPage } from "./catalog/catalogPage";
 import { restaurants } from "./catalog/catalog.test-data";
 const discovery = resolveCatalogPage("/", "", restaurants);
+
+function renderWithAccount(ui: React.ReactElement, account: Partial<AccountState>) {
+  return render(
+    <AccountContext.Provider
+      value={{
+        status: "anonymous",
+        client: null,
+        request: async () => null,
+        logout: async () => {},
+        ...account,
+      }}
+    >
+      {ui}
+    </AccountContext.Provider>,
+  );
+}
 
 afterEach(cleanup);
 
@@ -65,4 +82,61 @@ describe("App server rendering", () => {
       expect(page.markup).not.toContain("Bún nấm");
     },
   );
+
+  it("hides admin links from SSR/anonymous and signed-in ordinary users", () => {
+    const ssrHtml = renderToStaticMarkup(<App page={discovery} />);
+    expect(ssrHtml).not.toContain('href="/quan-tri"');
+    expect(ssrHtml).not.toContain("Quản trị");
+
+    renderWithAccount(<App page={discovery} />, {
+      status: "signed-in",
+      userId: "user-1",
+      isAdmin: false,
+    });
+    expect(screen.queryAllByRole("link", { name: "Quản trị" })).toHaveLength(0);
+    expect(document.querySelector('a[href^="/quan-tri"]')).toBeNull();
+  });
+
+  it("shows admin links when signed in as an administrator", () => {
+    renderWithAccount(<App page={discovery} />, {
+      status: "signed-in",
+      userId: "admin-1",
+      isAdmin: true,
+    });
+    const adminLinks = screen.getAllByRole("link", { name: "Quản trị" });
+    expect(adminLinks.length).toBeGreaterThanOrEqual(3);
+    expect(adminLinks.every(link => link.getAttribute("href") === "/quan-tri")).toBe(true);
+  });
+
+  it("renders all restaurants on /quan and all dishes on /mon-an with ordered headings and no collapse button", () => {
+    const fourRestaurants = [
+      ...restaurants,
+      {
+        id: "quan-3",
+        name: "Quán Ba",
+        area: { vi: "Khu A", en: "Area A" },
+        description: { vi: "", en: "" },
+        dish: { id: "mon-3", name: { vi: "Món Ba", en: "Dish Three" }, description: { vi: "", en: "" }, price: 25000 },
+      },
+      {
+        id: "quan-4",
+        name: "Quán Bốn",
+        area: { vi: "Khu B", en: "Area B" },
+        description: { vi: "", en: "" },
+        dish: { id: "mon-4", name: { vi: "Món Bốn", en: "Dish Four" }, description: { vi: "", en: "" }, price: 30000 },
+      },
+    ];
+
+    render(<App page={resolveCatalogPage("/quan", "", fourRestaurants)} />);
+    expect(screen.getAllByRole("heading").map(h => h.tagName)).toEqual(["H1", "H2", "H2", "H2", "H2"]);
+    expect(screen.getAllByRole("article")).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: /thu gọn/i })).toBeNull();
+
+    cleanup();
+
+    render(<App page={resolveCatalogPage("/mon-an", "", fourRestaurants)} />);
+    expect(screen.getAllByRole("heading").map(h => h.tagName)).toEqual(["H1", "H2", "H2", "H2", "H2"]);
+    expect(screen.getAllByRole("article")).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: /thu gọn/i })).toBeNull();
+  });
 });

@@ -129,7 +129,7 @@ function AuthForm({ locale, path, search }: { locale: Locale; path: string; sear
     <p>{text("Bạn đã đăng nhập. Hãy xác nhận lại thao tác lưu nếu cần.", "You are signed in. Confirm your save action again if needed.")}</p>
     <div className="account-actions profile-hub__actions">
       <a href={returnTo}>{text("Quay lại trang trước", "Return to previous page")}</a>
-      <a href={catalogHref("/quan-tri", locale)}>{text("Khu quản trị (cần quyền admin)", "Administration (admin access required)")}</a>
+      {account.isAdmin && <a href={catalogHref("/quan-tri", locale)}>{text("Khu quản trị (cần quyền admin)", "Administration (admin access required)")}</a>}
       <button type="button" disabled={busy} aria-expanded={confirmSignOut}
         onClick={() => setConfirmSignOut(true)}>{text("Đăng xuất", "Sign out")}</button>
     </div>

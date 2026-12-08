@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { AccountContext, type AccountState } from "../account/AccountProvider";
 import { CatalogDiscovery } from "./CatalogDiscovery";
 import "../styles.css";
 
@@ -124,5 +125,79 @@ describe("CatalogDiscovery", () => {
     const borderColor = getComputedStyle(search).borderTopColor;
 
     expect(contrastRatio(borderColor, "rgb(255, 255, 255)")).toBeGreaterThanOrEqual(3);
+  });
+
+  it("links Xem thêm controls to full-listing pages without a collapse button", () => {
+    const manyRestaurants = Array.from({ length: 5 }, (_, i) => ({
+      id: `r-${i + 1}`,
+      name: `Quán ${i + 1}`,
+      area: "Quanh KTX khu A",
+      dishes: [`Món ${i + 1}`],
+    }));
+    const manyDishes = Array.from({ length: 5 }, (_, i) => ({
+      id: `d-${i + 1}`,
+      name: `Món ngon ${i + 1}`,
+      price: "30.000 ₫",
+      restaurantName: `Quán ${i + 1}`,
+      restaurantHref: `/quan/r-${i + 1}`,
+      href: `/quan/r-${i + 1}/mon/d-${i + 1}`,
+    }));
+    const manySelections = Array.from({ length: 4 }, (_, i) => ({
+      title: `Tuyển chọn ${i + 1}`,
+      href: `/tuyen-chon/tc-${i + 1}`,
+    }));
+    const manyArticles = Array.from({ length: 4 }, (_, i) => ({
+      title: `Bài viết ${i + 1}`,
+      href: `/bai-viet/bv-${i + 1}`,
+    }));
+
+    render(
+      <CatalogDiscovery
+        locale="en"
+        restaurants={manyRestaurants}
+        featuredDishes={manyDishes}
+        selections={manySelections}
+        articles={manyArticles}
+      />,
+    );
+
+    expect(within(document.getElementById("discovery-restaurants")!).getAllByRole("article")).toHaveLength(3);
+    expect(within(document.getElementById("featured-dishes")!).getAllByRole("article")).toHaveLength(3);
+    expect(within(document.getElementById("featured-selections")!).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(document.getElementById("featured-stories")!).getAllByRole("listitem")).toHaveLength(3);
+
+    expect(screen.getByRole("link", { name: /View more restaurants \(2 more\)/i }).getAttribute("href")).toBe("/quan?lang=en");
+    expect(screen.getByRole("link", { name: /View more dishes \(2 more\)/i }).getAttribute("href")).toBe("/mon-an?lang=en");
+    expect(screen.getByRole("link", { name: /View more selections \(1 more\)/i }).getAttribute("href")).toBe("/tuyen-chon?lang=en");
+    expect(screen.getByRole("link", { name: /View more stories \(1 more\)/i }).getAttribute("href")).toBe("/bai-viet?lang=en");
+
+    expect(screen.queryByRole("button", { name: /show fewer|thu gọn/i })).toBeNull();
+  });
+
+  it("shows the admin shortcut only for signed-in admins", () => {
+    const baseAccount: AccountState = {
+      status: "signed-in",
+      client: null,
+      userId: "u-1",
+      isAdmin: false,
+      request: async () => null,
+      logout: async () => {},
+    };
+
+    render(
+      <AccountContext.Provider value={baseAccount}>
+        <CatalogDiscovery restaurants={[]} />
+      </AccountContext.Provider>,
+    );
+    expect(screen.queryByRole("link", { name: "Quản trị" })).toBeNull();
+
+    cleanup();
+
+    render(
+      <AccountContext.Provider value={{ ...baseAccount, isAdmin: true }}>
+        <CatalogDiscovery restaurants={[]} />
+      </AccountContext.Provider>,
+    );
+    expect(screen.getByRole("link", { name: "Quản trị" }).getAttribute("href")).toBe("/quan-tri");
   });
 });

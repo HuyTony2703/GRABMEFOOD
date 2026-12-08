@@ -1,12 +1,13 @@
 import type { MouseEvent } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { CatalogDiscovery, EditorialCardGrid } from "./catalog/CatalogDiscovery";
+import { CatalogDiscovery, DishCardGrid, EditorialCardGrid, RestaurantCardGrid } from "./catalog/CatalogDiscovery";
 import { DishDetail, RestaurantDetail, type EditorialReviewData } from "./catalog/CatalogDetails";
 import { SaveButton } from "./account/SaveButton";
 import { ArticleDetail, EditorialSelection, termsParagraphs } from "./catalog/EditorialContent";
 import { catalogHref, type Locale, type resolveCatalogPage } from "./catalog/catalogPage";
 import { AccountPages } from "./account/AccountPages";
 import { AccountHeaderButton } from "./account/AccountHeaderButton";
+import { useAccount } from "./account/AccountProvider";
 import { NotificationBell } from "./community/NotificationBell";
 import { CommentsSection } from "./community/CommentsSection";
 import { AdminPage } from "./admin/AdminPage";
@@ -15,6 +16,8 @@ import { SiteIcon } from "./SiteIcon";
 type CatalogPage = ReturnType<typeof resolveCatalogPage>;
 
 const pageTitles: Record<string, [string, string]> = {
+  "/quan": ["Tất cả quán ăn", "All restaurants"],
+  "/mon-an": ["Tất cả món ăn", "All dishes"],
   "/bai-viet": ["Bài viết ẩm thực", "Food stories"],
   "/tuyen-chon": ["Danh sách tuyển chọn", "Editorial selections"],
   "/bo-suu-tap": ["Bộ sưu tập", "Collections"],
@@ -35,7 +38,7 @@ function Breadcrumb({ page }: { page: Exclude<CatalogPage, { kind: "discovery" }
 
   if (kind === "restaurant" || kind === "dish") {
     const { restaurant } = page;
-    links.push({ label: en ? "Restaurants" : "Quán ăn", href: home });
+    links.push({ label: en ? "Restaurants" : "Quán ăn", href: catalogHref("/quan", locale) });
     if (kind === "restaurant") {
       const [areaId] = restaurant.areaIds;
       if (restaurant.area) links.push({ label: restaurant.area,
@@ -134,6 +137,8 @@ function scrollCurrentPageToTop(event: MouseEvent<HTMLAnchorElement>) {
 
 export function App({ page }: { page: CatalogPage }) {
   const { locale } = page;
+  const account = useAccount();
+  const isAdmin = account.status === "signed-in" && Boolean(account.isAdmin);
   const en = locale === "en";
   const text = (vi: string, english: string) => en ? english : vi;
   const home = catalogHref("/", locale);
@@ -156,7 +161,7 @@ export function App({ page }: { page: CatalogPage }) {
             {text("ĐH Công nghệ Thông tin (UIT) · Cẩm nang ẩm thực TP.HCM", "UIT Campus · Ho Chi Minh City Food Guide")}
           </a>
           <div className="site-topbar__links">
-            <a href={catalogHref("/quan-tri", locale)} aria-current={current(page.path === "/quan-tri")}>{text("Quản trị", "Admin")}</a>
+            {isAdmin && <a href={catalogHref("/quan-tri", locale)} aria-current={current(page.path === "/quan-tri")}>{text("Quản trị", "Admin")}</a>}
             <a href={catalogHref("/cai-dat", locale)} aria-current={current(page.path === "/cai-dat")}>{text("Cài đặt", "Settings")}</a>
             {language("site-topbar__language")}
           </div>
@@ -166,7 +171,7 @@ export function App({ page }: { page: CatalogPage }) {
         <header className="site-header">
           <Wordmark locale={locale} />
           <nav aria-label={en ? "Main navigation" : "Điều hướng chính"} className="site-nav">
-            <a href={home} onClick={scrollCurrentPageToTop} aria-current={current(page.kind === "discovery" || detail)}>{text("Khám phá", "Explore")}</a>
+            <a href={home} onClick={scrollCurrentPageToTop} aria-current={current(page.kind === "discovery" || page.kind === "restaurants" || page.kind === "dishes" || detail)}>{text("Khám phá", "Explore")}</a>
             <a href={catalogHref("/bai-viet", locale)} onClick={scrollCurrentPageToTop} aria-current={current(page.kind === "article" || page.kind === "articles")}>{text("Câu chuyện", "Story")}</a>
             <a href={catalogHref("/tuyen-chon", locale)} onClick={scrollCurrentPageToTop} aria-current={current(page.kind === "selection" || page.kind === "selections")}>{text("Tuyển chọn", "Selections")}</a>
             <a href={catalogHref("/bo-suu-tap", locale)} onClick={scrollCurrentPageToTop} aria-current={current(page.path === "/bo-suu-tap")}>{text("Đã lưu", "Saved")}</a>
@@ -196,6 +201,27 @@ export function App({ page }: { page: CatalogPage }) {
             ? (en ? "No public selections yet." : "Chưa có tuyển chọn công khai.")
             : (en ? "No public stories yet." : "Chưa có bài viết công khai.")}</p>}
       </main>}
+      {page.kind === "restaurants" && <main className="catalog-detail editorial-index">
+        <header className="page-banner">
+          <h1>{pageTitles[page.path][en ? 1 : 0]}</h1>
+          <p className="results__count">
+            {page.catalog.length} {text("quán ăn", page.catalog.length === 1 ? "restaurant" : "restaurants")}
+          </p>
+        </header>
+        {page.catalog.length ? <RestaurantCardGrid heading="h2" id="all-restaurants" locale={locale}
+          restaurants={page.catalog.map(restaurant => ({ ...restaurant, dishes: restaurant.dishes.map(d => d.name) }))} />
+          : <p className="empty-state">{text("Chưa có quán công khai.", "No public restaurants yet.")}</p>}
+      </main>}
+      {page.kind === "dishes" && <main className="catalog-detail editorial-index">
+        <header className="page-banner">
+          <h1>{pageTitles[page.path][en ? 1 : 0]}</h1>
+          <p className="results__count">
+            {page.dishes.length} {text("món ăn", page.dishes.length === 1 ? "dish" : "dishes")}
+          </p>
+        </header>
+        {page.dishes.length ? <DishCardGrid heading="h2" id="all-dishes" locale={locale} dishes={page.dishes} />
+          : <p className="empty-state">{text("Chưa có món công khai.", "No public dishes yet.")}</p>}
+      </main>}
        {page.kind === "discovery" && <CatalogDiscovery locale={locale} serverFilters={page.filters} articles={page.articles}
          selections={page.selections} featuredDishes={page.featuredDishes} restaurants={page.catalog.map(
          (restaurant) => ({ ...restaurant, dishes: restaurant.dishes.map(d => d.name) }),
@@ -205,7 +231,7 @@ export function App({ page }: { page: CatalogPage }) {
          review: restaurantReview(page),
          nearbyRestaurants: page.nearbyRestaurants,
          nearbyHeading: en ? "Nearby Restaurants" : "Quán gần đó",
-         seeMoreHref: home,
+         seeMoreHref: catalogHref("/quan", locale),
          seeMoreLabel: en ? "See more restaurants" : "Xem thêm quán",
          map: page.restaurant.mapEmbed && page.restaurant.mapUrl ? {
            embedUrl: page.restaurant.mapEmbed, mapsUrl: page.restaurant.mapUrl,
@@ -269,7 +295,7 @@ export function App({ page }: { page: CatalogPage }) {
                 <li><a href={catalogHref("/bo-suu-tap", locale)}>{text("Đã lưu", "Saved")}</a></li>
                 <li><a href={catalogHref("/tai-khoan", locale)}>{text("Tài khoản", "Account")}</a></li>
                 <li><a href={catalogHref("/cai-dat", locale)}>{text("Cài đặt", "Settings")}</a></li>
-                <li><a href={catalogHref("/quan-tri", locale)}>{text("Quản trị", "Admin")}</a></li>
+                {isAdmin && <li><a href={catalogHref("/quan-tri", locale)}>{text("Quản trị", "Admin")}</a></li>}
               </ul>
             </div>
             <div>
