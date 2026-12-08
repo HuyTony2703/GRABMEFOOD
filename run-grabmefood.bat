@@ -13,22 +13,50 @@ echo ==================================================
 echo   GrabMeFood - Starting Backend + Frontend
 echo ==================================================
 
-rem --- 1. Kiem tra Node / npm / Java ---
-where node >nul 2>nul
+rem --- 1. Kiem tra Node / Java, thieu thi tu cai bang winget ---
+set "NEED_NODE=0"
+set "NEED_JAVA=0"
+set "NODEMAJOR=0"
+set "JAVAMAJOR=0"
+where node >nul 2>nul || set "NEED_NODE=1"
+where npm >nul 2>nul || set "NEED_NODE=1"
+if "%NEED_NODE%"=="0" for /f "tokens=1 delims=." %%V in ('node -v') do set "NODEMAJOR=%%V"
+set "NODEMAJOR=%NODEMAJOR:v=%"
+if "%NEED_NODE%"=="0" if %NODEMAJOR% LSS 20 set "NEED_NODE=1"
+where java >nul 2>nul || set "NEED_JAVA=1"
+if "%NEED_JAVA%"=="0" for /f "tokens=2 delims==" %%M in ('java -XshowSettings:properties -version 2^>^&1 ^| findstr /C:"java.specification.version"') do set "JAVAMAJOR=%%M"
+set "JAVAMAJOR=%JAVAMAJOR: =%"
+if "%NEED_JAVA%"=="0" if %JAVAMAJOR% LSS 21 set "NEED_JAVA=1"
+
+if "%NEED_NODE%%NEED_JAVA%"=="00" goto envok
+
+where winget >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Chua cai Node.js ^(can v20 tro len^). Tai tai https://nodejs.org roi chay lai.
+  echo [LOI] May thieu Node.js ^(v20+^) hoac Java 21 va khong co winget de tu cai.
+  echo       Cai thu cong: https://nodejs.org  va  https://adoptium.net  roi chay lai.
   pause & exit /b 1
 )
-where npm >nul 2>nul
+if "%NEED_NODE%"=="1" (
+  echo Dang cai Node.js LTS ^(co the hien hop thoai xin quyen, hay chon Yes^)...
+  winget install -e --id OpenJS.NodeJS.LTS --silent --accept-package-agreements --accept-source-agreements
+)
+if "%NEED_JAVA%"=="1" (
+  echo Dang cai Java JDK 21...
+  winget install -e --id EclipseAdoptium.Temurin.21.JDK --silent --accept-package-agreements --accept-source-agreements
+)
+rem Nap lai PATH de dung ngay, khong can mo lai cua so
+for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')"`) do set "PATH=%%A"
+where node >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Khong tim thay npm. Cai lai Node.js roi chay lai.
+  echo [LOI] Cai Node.js chua thanh cong. Cai thu cong tai https://nodejs.org roi chay lai.
   pause & exit /b 1
 )
 where java >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Chua cai Java 21. Cai JDK 21 va dat vao PATH roi chay lai.
+  echo [LOI] Cai Java chua thanh cong. Cai thu cong tai https://adoptium.net roi chay lai.
   pause & exit /b 1
 )
+:envok
 
 rem --- 2. Giai phong cong 4173 / 8080 neu co tien trinh cu bi ket ---
 for %%P in (4173 8080) do (
