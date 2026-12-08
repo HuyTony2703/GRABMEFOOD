@@ -7,7 +7,7 @@ Website khám phá ẩm thực dân dã dành cho sinh viên quanh Làng Đại 
 > frontend public SSR hiện đọc Supabase Data API thật; backend monolith đã có API GRAB-7 local,
 > schema sản phẩm đã có. Các tài liệu lịch sử có thể còn nhắc hướng cũ, không phải
 > chỉ dẫn triển khai hiện hành.
-> GRAB-2 đã Done ở phạm vi thiết kế; các proof backend cũ không nghiệm thu kiến trúc mới.
+> GRAB-2 đã Done ở phạm vi thiết kế, các proof backend cũ không nghiệm thu kiến trúc mới.
 
 ## Mục tiêu
 
