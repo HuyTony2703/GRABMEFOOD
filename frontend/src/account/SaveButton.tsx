@@ -1,55 +1,139 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { SiteIcon } from "../SiteIcon";
 import { useAccount } from "./AccountProvider";
 import type { Collection, Kind } from "./AccountPages";
 import { catalogHref, type Locale } from "../catalog/catalogPage";
 
-export function SaveButton({ kind, targetId, locale }: { kind: Kind; targetId: string; locale: Locale }) {
+type SaveProps = { kind: Kind; targetId: string; locale: Locale; previewMedia?: { src: string; alt: string } };
+
+export function SaveButton({ kind, targetId, locale, previewMedia }: SaveProps) {
   const account = useAccount();
   const text = (vi: string, en: string) => locale === "en" ? en : vi;
   if (account.status === "loading") return <button disabled>{text("Đang tải…", "Loading…")}</button>;
-  if (account.status !== "signed-in") return <a href={catalogHref("/tai-khoan", locale,
+  if (account.status !== "signed-in") return <a className="save-guest-link" href={catalogHref("/tai-khoan", locale,
     typeof location === "undefined" ? "" : `returnTo=${encodeURIComponent(location.pathname + location.search)}`)}>
-    {text("Đăng nhập để lưu", "Sign in to save")}</a>;
-  return <SaveChooser key={account.userId} kind={kind} targetId={targetId} locale={locale} />;
+    <SiteIcon name="bookmark" />
+    <span>{text("Đăng nhập để lưu", "Sign in to save")}</span></a>;
+  return <SaveChooser key={account.userId} kind={kind} targetId={targetId} locale={locale} previewMedia={previewMedia} />;
 }
-function SaveChooser({ kind, targetId, locale }: { kind: Kind; targetId: string; locale: Locale }) {
-    const account = useAccount();
-    const text = (vi: string, en: string) => locale === "en" ? en : vi;
-    const [open, setOpen] = useState(false);
-    const [rows, setRows] = useState<Collection[]>([]);
-    const [selected, setSelected] = useState("");
-    const [busy, setBusy] = useState(false);
-    const [message, setMessage] = useState("");
-    return <div className="save-chooser">
-      <button disabled={busy} aria-expanded={open} onClick={async () => {
-        setOpen(!open); setMessage(""); setSelected("");
-        if (open) return;
-        setBusy(true);
-        try { setRows((await account.request<Collection[]>("/api/collections") ?? []).filter(c => c.kind === kind)); }
-        catch { setMessage(text("Không tải được bộ sưu tập. Thử lại.", "Unable to load collections. Retry.")); }
-        finally { setBusy(false); }
-      }}>{text("Lưu", "Save")}</button>
-      {open && <section aria-label={text("Chọn một bộ sưu tập", "Choose one collection")}>
-        <fieldset disabled={busy}><legend>{text("Chọn một bộ phù hợp loại", "Choose one matching collection")}</legend>
-          {rows.map(row => <label key={row.id}><input type="radio" name={`save-${targetId}`} checked={selected === row.id}
-            onChange={() => setSelected(row.id)} />{row.name}</label>)}
+function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
+  const { request } = useAccount();
+  const text = (vi: string, en: string) => locale === "en" ? en : vi;
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState<Collection[]>([]);
+  const [selected, setSelected] = useState("");
+  const [phase, setPhase] = useState<"idle" | "loading" | "saving">("idle");
+  const busy = phase !== "idle";
+  const [message, setMessage] = useState("");
+  const id = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  const loadingRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => loadingRequest.current?.abort(), []);
+
+  useEffect(() => {
+    const panel = dialog.current;
+    if (panel) {
+      if (typeof panel.showModal === "function") {
+        if (!panel.open) panel.showModal();
+      } else panel.open = true;
+      title.current?.focus();
+    } else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      trigger.current?.focus();
+    }
+  }, [open]);
+
+  function close(feedback = "") {
+    loadingRequest.current?.abort();
+    restoreFocus.current = true;
+    dialog.current?.close?.();
+    setOpen(false);
+    setPhase("idle");
+    setMessage(feedback);
+  }
+
+  async function load() {
+    const pending = new AbortController();
+    loadingRequest.current = pending;
+    setRows([]); setSelected(""); setMessage(""); setPhase("loading");
+    try {
+      const collections = await request<Collection[]>("/api/collections", {
+        signal: AbortSignal.any([pending.signal, AbortSignal.timeout(15000)]),
+      });
+      if (!pending.signal.aborted) setRows((collections ?? []).filter(c => c.kind === kind));
+    } catch {
+      if (!pending.signal.aborted) setMessage(text("Không tải được bộ sưu tập. Mở lại để thử lại.", "Unable to load collections. Reopen to retry."));
+    } finally {
+      if (loadingRequest.current === pending) loadingRequest.current = null;
+      if (!pending.signal.aborted) setPhase("idle");
+    }
+  }
+
+  async function save() {
+    setPhase("saving"); setMessage("");
+    try {
+      await request(`/api/collections/${selected}/items`, { method: "POST", body: JSON.stringify({ kind, targetId }) });
+      close(text("Đã lưu vào bộ đã chọn.", "Saved to the selected collection."));
+    } catch (e) { setMessage(e instanceof Error && e.message === "already_saved"
+      ? text("Mục đã có trong bộ này.", "Already saved in this collection.")
+      : text("Chưa lưu được. Thử lại hoặc đăng nhập lại.", "Not saved. Retry or sign in again.")); }
+    finally { setPhase("idle"); }
+  }
+
+  return <div className="save-chooser">
+    <button ref={trigger} type="button" className="save-trigger" disabled={busy} aria-expanded={open}
+      aria-haspopup="dialog" aria-controls={open ? id : undefined} onClick={() => {
+        if (open) close();
+        else { setOpen(true); void load(); }
+      }}>
+      <SiteIcon name="bookmark" /><span>{text("Lưu", "Save")}</span>
+    </button>
+    {open && <dialog id={id} ref={dialog} className="save-chooser__dialog" aria-labelledby={`${id}-title`}
+      onCancel={event => { event.preventDefault(); if (phase !== "saving") close(); }}>
+      <section className="save-chooser__panel" aria-label={text("Chọn một bộ sưu tập", "Choose one collection")}>
+        <header className="save-chooser__header">
+          <h2 id={`${id}-title`} ref={title} tabIndex={-1}>{text("Lưu vào...", "Save to...")}</h2>
+          <button type="button" disabled={phase === "saving"} onClick={() => close()} aria-label={text("Đóng", "Close")}><SiteIcon name="close" /></button>
+        </header>
+        <fieldset disabled={busy}>
+          <legend className="sr-only">{text("Chọn một bộ phù hợp loại", "Choose one matching collection")}</legend>
+          {rows.length > 0 && <div className="yt-save-list">
+            {rows.map((row, index) => <label className="yt-save-row" key={row.id}>
+              <input className="sr-only" type="radio" name={`${id}-selection`} checked={selected === row.id}
+                aria-labelledby={`${id}-name-${index}`} aria-describedby={`${id}-kind-${index}`}
+                onChange={() => setSelected(row.id)} />
+              <span className="yt-save-row__thumb" aria-hidden="true">
+                {previewMedia ? <img src={previewMedia.src} alt={previewMedia.alt} /> : <SiteIcon name="utensils" />}
+              </span>
+              <span className="yt-save-row__copy">
+                <strong id={`${id}-name-${index}`}>{row.name}</strong>
+                <small id={`${id}-kind-${index}`}>{row.kind === "restaurant"
+                  ? text("Riêng tư · Quán", "Private · Restaurants") : text("Riêng tư · Món", "Private · Dishes")}</small>
+              </span>
+              <span className="yt-save-row__bookmark" aria-hidden="true"><SiteIcon name="bookmark" /></span>
+            </label>)}
+          </div>}
         </fieldset>
-        {!busy && !rows.length && <p>{text("Chưa có bộ phù hợp.", "No matching collection yet.")}</p>}
-        <a href={catalogHref("/bo-suu-tap", locale)}>{text("Tạo hoặc quản lý bộ sưu tập", "Create or manage collections")}</a>
-        <div className="account-actions">
-          <button disabled={!selected || busy} onClick={async () => {
-            setBusy(true); setMessage("");
-            try {
-              await account.request(`/api/collections/${selected}/items`, { method: "POST", body: JSON.stringify({ kind, targetId }) });
-              setOpen(false); setMessage(text("Đã lưu vào bộ đã chọn.", "Saved to the selected collection."));
-            } catch (e) { setMessage(e instanceof Error && e.message === "already_saved"
-              ? text("Mục đã có trong bộ này.", "Already saved in this collection.")
-              : text("Chưa lưu được. Thử lại hoặc đăng nhập lại.", "Not saved. Retry or sign in again.")); }
-            finally { setBusy(false); }
-          }}>{text("Lưu vào bộ", "Save to collection")}</button>
-          <button disabled={busy} onClick={() => setOpen(false)}>{text("Hủy", "Cancel")}</button>
-        </div>
-      </section>}
-      {message && <p role="status">{message}</p>}
-    </div>;
+        {busy && <p role="status">{text("Đang xử lý…", "Working…")}</p>}
+        {message && <p role="status">{message}</p>}
+        {!busy && !message && !rows.length && <p>{text("Chưa có bộ phù hợp.", "No matching collection yet.")}</p>}
+        <footer className="save-chooser__footer">
+          <a className="save-chooser__new" href={catalogHref("/bo-suu-tap", locale)}>
+            <SiteIcon name="plus" />{text("Bộ sưu tập mới", "New collection")}
+          </a>
+          <div className="save-chooser__actions">
+            <button type="button" disabled={phase === "saving"} onClick={() => close()}>{text("Hủy", "Cancel")}</button>
+            <button type="button" className="save-chooser__submit" disabled={!selected || busy} onClick={() => void save()}>
+              {text("Lưu vào bộ", "Save to collection")}
+            </button>
+          </div>
+        </footer>
+      </section>
+    </dialog>}
+    {!open && message && <p className="save-chooser__feedback" role="status">{message}</p>}
+  </div>;
 }

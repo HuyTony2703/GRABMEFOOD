@@ -1,13 +1,11 @@
 # GrabMeFood — hướng thiết kế
 
-> Bản render tĩnh editorial sáng đã được chủ dự án duyệt làm visual baseline GRAB-2.
-> Progress xóa, SSR, public ảnh và private upload staging đã chọn; copy cuối và chi tiết ngoài bản render vẫn mở.
+> Bản thiết kế **Editorial Guide** lấy cảm hứng từ cấu trúc và ngôn ngữ thị giác của trang web Michelin Guide (đỏ editorial `#BD242A`, nền trắng/kem ấm `#FFFFFF`/`#FAF9F6`, chữ than `#1D1D1B`, typography serif + sans) đã được chủ dự án xác nhận cập nhật ngày 2026-12-07.
+> Progress xóa, SSR, public ảnh và private upload staging giữ nguyên theo nghiệm thu GRAB-6..10; không sao chép logo, huy hiệu sao, bài viết hoặc ảnh bản quyền Michelin.
 
-**Trạng thái:** Visual baseline đã duyệt cho phạm vi thể hiện trong [atlas tĩnh GRAB-2](docs/evidence/grab2-wireframe-render-2026-11-23/README.md).
-Có screenshot và kiểm tra Chrome cho atlas; chưa nghiệm thu UI sản phẩm hay bộ asset thật.
+**Trạng thái:** Visual direction cập nhật ngày 2026-12-07 (thay thế palette xanh lá GRAB-2 trước đây).
 Nguồn nghiệp vụ: [PRD](docs/PRD.md), [APP-FLOWS](docs/APP-FLOWS.md).
-Quyết định chuyển sang một backend không đổi visual direction hoặc các luồng
-người dùng; trạng thái lỗi/pending vẫn cần thể hiện trung thực.
+Quyết định chuyển sang một backend không đổi các luồng người dùng; trạng thái lỗi/pending vẫn cần thể hiện trung thực.
 
 ## 1. Brief và mức độ tham chiếu
 
@@ -31,25 +29,24 @@ palette sáng và system sans trong bản render được duyệt theo DEC-082.
 
 ## 2. Hướng thị giác đề xuất
 
-- Nền sáng: sinh viên thường duyệt thông tin/ảnh đồ ăn trên laptop và điện thoại trong điều kiện sáng;
-  dùng nền trung tính, chữ đậm rõ, không dùng dark mode như một tính năng chưa được yêu cầu.
-- Brand accent xanh lá đậm, khác đỏ thương hiệu Michelin; chấm thông báo vẫn đỏ theo quyết định user.
-- Tên GrabMeFood là wordmark chữ tạm; chưa tạo logo hoặc mượn nhận diện Grab/Michelin.
-- Ảnh quyết định nhịp trang; không dùng gradient/glass/animation phức tạp để thay ảnh thật.
-- Controls và admin dùng chuẩn web quen thuộc, không “trang trí” làm khó nhận biết trạng thái.
+- Nền sáng editorial: kết hợp trắng thuần `#FFFFFF` cho bề mặt thẻ/thanh tìm kiếm và kem ấm `#FAF9F6` / `#F6F4EF` cho nền trang & khối biên tập, tạo cảm giác tạp chí ẩm thực rõ ràng trên laptop và điện thoại.
+- Brand accent đỏ editorial `#BD242A` (hover `#9E1C21`), đồng bộ phong cách thị giác Michelin Guide nhưng giữ wordmark **GrabMeFood** và nhận diện riêng, không dùng huy hiệu sao hay mascot Michelin.
+- Typography: cặp **Spectral** (serif editorial cho tiêu đề quán, bài viết, câu chuyện) + **Be Vietnam Pro** (sans-serif hình học hỗ trợ đầy đủ dấu tiếng Việt cho UI, điều hướng, mô tả và bảng quản trị).
+- Ảnh quyết định nhịp trang (tỉ lệ 4:3 cho card quán, 16:9 cho trang chi tiết, 16:10 cho bài viết); không dùng gradient/glass/animation phức tạp để thay ảnh thật.
+- Controls và khu vực riêng tư/quản trị dùng chuẩn web quen thuộc trong cùng hệ token, không “trang trí” làm khó nhận biết trạng thái.
 
 ## 3. Tokens khởi điểm và phạm vi kiểm chứng
 
-Ba lớp primitive → semantic → component; CSS variables sẽ tạo trong task implementation đã duyệt.
+Ba lớp primitive → semantic → component qua CSS variables trong `frontend/src/styles.css`:
 
 | Lớp | Token | Giá trị / sử dụng |
 | --- | --- | --- |
-| Primitive | neutral-0 / neutral-50 / neutral-900 | #FFFFFF / #F6F7F5 / #18231C |
-| Primitive | green-700 / green-800 | #256044 / #194A33 |
-| Primitive | red-700 | #B42318 |
-| Semantic | surface / canvas / text-primary | neutral-0 / neutral-50 / neutral-900 |
-| Semantic | action / action-hover | green-700 / green-800 |
-| Semantic | unread / destructive | red-700; phân biệt bằng chữ/ngữ cảnh, không chỉ màu |
+| Primitive | neutral-0 / neutral-50 / neutral-100 / neutral-900 | #FFFFFF / #FAF9F6 / #F4F1EA / #1D1D1B |
+| Primitive | crimson-700 / crimson-800 / crimson-50 | #BD242A / #9E1C21 / #FDF2F2 |
+| Primitive | border-subtle / border-control | #E2E0DC / #706E6A (contrast >= 3:1 trên trắng) |
+| Semantic | surface / canvas / text-primary / text-muted | #FFFFFF / #FAF9F6 / #1D1D1B / #595959 |
+| Semantic | action / action-hover | #BD242A / #9E1C21 |
+| Semantic | unread / destructive | #BD242A; phân biệt bằng chữ/ngữ cảnh, không chỉ màu |
 | Component | button-primary-bg / notification-dot-bg | action / unread |
 | Component | card-image-ratio / card-radius | 4:3 / 8px |
 

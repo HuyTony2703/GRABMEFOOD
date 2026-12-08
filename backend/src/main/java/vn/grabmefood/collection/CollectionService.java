@@ -94,12 +94,17 @@ public final class CollectionService {
 
     private Map<String, Object> content(String token, String kind, UUID id) {
         var rows = api.read(token, kind.equals("restaurant") ? "restaurants" : "dishes",
-            kind.equals("restaurant") ? "id,name_vi,name_en" : "id,restaurant_id,name_vi,name_en,restaurants!inner(is_public)",
+            kind.equals("restaurant") ? "id,name_vi,name_en,image_key"
+                : "id,restaurant_id,name_vi,name_en,image_key,restaurants!inner(is_public,image_key)",
             kind.equals("restaurant") ? Map.of("id", "eq." + id, "is_public", "eq.true")
                 : Map.of("id", "eq." + id, "is_public", "eq.true", "restaurants.is_public", "eq.true"), "id.asc");
         var row = rows.stream().filter(r -> id.toString().equals(r.get("id"))).findFirst();
         if (row.isEmpty()) return Map.of();
         var result = new HashMap<>(row.get());
+        if (kind.equals("dish") && result.get("image_key") == null
+            && result.get("restaurants") instanceof Map<?, ?> restaurant) {
+            result.put("image_key", restaurant.get("image_key"));
+        }
         result.remove("restaurants");
         return result;
     }

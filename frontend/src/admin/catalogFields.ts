@@ -29,7 +29,7 @@ export function catalogFields(kind: CatalogKind): Field[] {
       { key: "longitude", vi: "Kinh độ", en: "Longitude", number: true, nullable: true }];
     case "dish": return [
       { key: "restaurant_id", vi: "ID quán", en: "Restaurant ID", required: true }, ...names, ...descriptions,
-      { key: "price_vnd", vi: "Giá minh họa (VND)", en: "Demo price (VND)", number: true, nullable: true }];
+      { key: "price_vnd", vi: "Giá (VND)", en: "Price (VND)", number: true, nullable: true }];
     case "article": return [slug, ...titles,
       { key: "body_vi", vi: "Nội dung (VI)", en: "Body (VI)", multiline: true },
       { key: "body_en", vi: "Nội dung (EN)", en: "Body (EN)", multiline: true }];

@@ -24,6 +24,7 @@ class CollectionServiceTest {
     private int savedReads;
     private boolean removedBeforeResult;
     private int collectionPages;
+    private String dishImage;
 
     @BeforeEach void start() throws Exception {
         active = true;
@@ -51,7 +52,13 @@ class CollectionServiceTest {
                 response = removedBeforeResult && savedReads > 1 ? "[]" :
                     "[{\"collection_id\":\"" + COLLECTION + "\",\"target_kind\":\"restaurant\",\"target_id\":\"" + TARGET + "\"}]";
             } else if (path.equals("/rest/v1/restaurants") && method.equals("GET")) {
-                response = available ? "[{\"id\":\"" + TARGET + "\",\"name_vi\":\"Quán thử\",\"name_en\":\"Test restaurant\"}]" : "[]";
+                response = available ? """
+                    [{"id":"%s","name_vi":"Quán thử","name_en":"Test restaurant","image_key":"pho"}]
+                    """.formatted(TARGET) : "[]";
+            } else if (path.equals("/rest/v1/dishes") && method.equals("GET")) {
+                response = """
+                    [{"id":"%s","restaurant_id":"%s","image_key":%s,"restaurants":{"is_public":true,"image_key":"pho"}}]
+                    """.formatted(TARGET, USER, dishImage == null ? "null" : "\"" + dishImage + "\"");
             } else if (!method.equals("GET")) {
                 writes.add(method + " " + body);
                 response = method.equals("DELETE") ? "[]" : collections;
@@ -138,7 +145,21 @@ class CollectionServiceTest {
     @Test void randomReturnsAvailableSavedTarget() {
         var result = service.random("Bearer test-token", "restaurant", null);
         assertEquals(TARGET, result.orElseThrow().targetId());
+        assertEquals("pho", result.orElseThrow().content().get("image_key"));
+        assertTrue(requests.stream().anyMatch(r -> r.contains("select=id,name_vi,name_en,image_key&")));
         assertTrue(savedReads >= 2, "Recheck saved membership before returning result");
+    }
+
+    @Test void savedDishUsesItsImageOrFallsBackToThePublicRestaurantImage() {
+        collections = collections.replace("restaurant", "dish");
+        var inherited = service.items("Bearer test-token", COLLECTION).getFirst().content();
+        assertEquals("pho", inherited.get("image_key"));
+        assertFalse(inherited.containsKey("restaurants"));
+        assertTrue(requests.stream().anyMatch(r ->
+            r.contains("select=id,restaurant_id,name_vi,name_en,image_key,restaurants!inner(is_public,image_key)&")
+                && r.contains("restaurants.is_public=eq.true")));
+        dishImage = "rice";
+        assertEquals("rice", service.items("Bearer test-token", COLLECTION).getFirst().content().get("image_key"));
     }
 
     @Test void concurrentlyRemovedSavedTargetIsNotReturned() {

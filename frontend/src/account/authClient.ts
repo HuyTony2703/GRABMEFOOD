@@ -50,15 +50,15 @@ function sessionKeys(storage: Storage) {
     .filter((key): key is string => Boolean(key));
 }
 
-export function safeReturnPath(value: string | null | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
+export function safeReturnPath(value: string | null | undefined, fallback = "/"): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return fallback;
   try {
     const decoded = decodeURIComponent(value);
-    if (/[\\\u0000-\u001f\u007f]/.test(decoded) || decoded.startsWith("//")) return "/";
+    if (/[\\\u0000-\u001f\u007f]/.test(decoded) || decoded.startsWith("//")) return fallback;
     const url = new URL(value, "https://grabmefood.invalid");
-    if (url.origin !== "https://grabmefood.invalid" || url.pathname.startsWith("/tai-khoan")) return "/";
-    return url.pathname + url.search;
-  } catch { return "/"; }
+    if (url.origin !== "https://grabmefood.invalid" || decodeURIComponent(url.pathname).startsWith("/tai-khoan")) return fallback;
+    return url.pathname + url.search + url.hash;
+  } catch { return fallback; }
 }
 
 export async function finishAuthCallback(client: SupabaseClient, search: string) {

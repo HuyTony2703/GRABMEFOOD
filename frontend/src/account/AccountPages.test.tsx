@@ -56,6 +56,100 @@ it("asks Google to show the account chooser on each sign in", async () => {
   }));
 });
 
+it.each([["Facebook", "facebook"], ["GitHub", "github"]])(
+  "continues with %s from the sign-up card using the localized callback", async (name, provider) => {
+    const signInWithOAuth = vi.fn(async () => ({ error: null }));
+    const client = { auth: { signInWithOAuth } };
+    render(<AccountContext.Provider value={{ status: "anonymous", client } as unknown as AccountState}>
+      <AccountPages path="/tai-khoan" locale="en" search="" />
+    </AccountContext.Provider>);
+    fireEvent.click(screen.getByRole("button", { name: "Sign up" }));
+    fireEvent.click(screen.getByRole("button", { name: `Continue with ${name}` }));
+    await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledWith({
+      provider, options: { redirectTo: `${location.origin}/tai-khoan/callback?lang=en` },
+    }));
+  },
+);
+
+it("shows and hides the labeled password without changing its value", () => {
+  render(<AccountContext.Provider value={{ status: "anonymous", client: { auth: {} } } as unknown as AccountState}>
+    <AccountPages path="/tai-khoan" locale="en" search="" />
+  </AccountContext.Provider>);
+  const password = screen.getByLabelText<HTMLInputElement>("Password");
+  fireEvent.change(password, { target: { value: "test-password" } });
+  fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+  expect(password.type).toBe("text");
+  fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+  expect(password.type).toBe("password");
+  expect(password.value).toBe("test-password");
+});
+
+it("applies the theme and restores browser preferences when settings reopen", () => {
+  const view = <AccountPages path="/cai-dat" locale="en" search="" />;
+  try {
+    const first = render(view);
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Realtime notifications" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Saved item change alerts" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("gmf-theme")).toBe("dark");
+    first.unmount();
+    render(view);
+    expect(screen.getByRole("button", { name: "Dark" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("switch", { name: "Realtime notifications" }).getAttribute("aria-checked")).toBe("false");
+    expect(screen.getByRole("switch", { name: "Saved item change alerts" }).getAttribute("aria-checked")).toBe("false");
+  } finally {
+    cleanup();
+    for (const key of ["gmf-theme", "gmf-notify-realtime", "gmf-notify-digest"]) localStorage.removeItem(key);
+    delete document.documentElement.dataset.theme;
+  }
+});
+
+it("keeps signed-in settings connected to the profile, areas and account actions", async () => {
+  const updateUser = vi.fn(async () => ({ error: null }));
+  const signInWithPassword = vi.fn()
+    .mockResolvedValueOnce({ error: new Error("invalid_credentials") })
+    .mockResolvedValueOnce({ error: null });
+  const logout = vi.fn(async () => {});
+  const order = vi.fn(async () => ({ data: [{ id: "uit", name_vi: "UIT", name_en: "UIT" }], error: null }));
+  const client = { from: vi.fn(() => ({ select: () => ({ order }) })), auth: { updateUser, signInWithPassword } };
+  try {
+    render(<AccountContext.Provider value={{
+      status: "signed-in", userId: "a", userEmail: "settings@example.test", client, logout,
+    } as unknown as AccountState}>
+      <AccountPages path="/cai-dat" locale="en" search="" />
+    </AccountContext.Provider>);
+    expect(screen.getByRole("link", { name: "Profile & avatar" }).getAttribute("href")).toBe("/tai-khoan?lang=en");
+    await screen.findByRole("option", { name: "UIT" });
+    expect(client.from).toHaveBeenCalledWith("areas");
+    fireEvent.change(screen.getByLabelText("Default area"), { target: { value: "uit" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save area" }));
+    await screen.findByText("Default area saved.");
+    expect(updateUser).toHaveBeenCalledWith({ data: { default_area: "uit" } });
+    expect(screen.queryByLabelText("New password")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Change password" }));
+    fireEvent.change(screen.getByLabelText("Current password"), { target: { value: "wrong-password" } });
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "test-password" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    await screen.findByText("Current password is incorrect.");
+    expect(updateUser).not.toHaveBeenCalledWith({ password: "test-password" });
+
+    fireEvent.change(screen.getByLabelText("Current password"), { target: { value: "current-password" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save new password" }));
+    await screen.findByText("Password changed.");
+    expect(signInWithPassword).toHaveBeenLastCalledWith({ email: "settings@example.test", password: "current-password" });
+    expect(updateUser).toHaveBeenCalledWith({ password: "test-password" });
+    expect(screen.queryByLabelText("New password")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(logout).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm sign out" }));
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1));
+  } finally {
+    cleanup();
+    localStorage.removeItem("gmf-default-area");
+  }
+});
+
 it("explains a cancelled OAuth callback without claiming login", () => {
   const client = { auth: {} };
   render(<AccountContext.Provider value={{ status: "anonymous", client } as unknown as AccountState}>

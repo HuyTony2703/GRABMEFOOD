@@ -35,11 +35,24 @@ export function catalogRoute(pathname: string, search: string) {
   const match = /^\/quan\/([a-z0-9-]+)(?:\/mon\/([a-z0-9-]+))?$/.exec(path);
   return { locale, path, id: match?.[1], dishId: match?.[2] };
 }
+
+function normalizeBody(raw: string) {
+  return raw.replace(/\\n/g, "\n");
+}
+
+function excerpt(raw: string, max = 145) {
+  const paragraph = normalizeBody(raw).split(/\r?\n/).map(line => line.trim()).find(Boolean) ?? "";
+  const summary = paragraph.replace(/\s+/g, " ");
+  if (summary.length <= max) return summary;
+  return summary.slice(0, Math.max(0, summary.lastIndexOf(" ", max))) + "…";
+}
+
 export function resolveCatalogPage(pathname: string, search: string, records: CatalogRecord[] | null,
   articles: PublicArticle[] = [], selections: PublicSelection[] = [], selectionItems: PublicSelectionItem[] = [],
   publicAreas: { id: string; name_vi: string; name_en: string }[] = [], storageOrigin?: string) {
   const { locale, path, id, dishId } = catalogRoute(pathname, search);
-  if (["/tai-khoan", "/tai-khoan/callback", "/tai-khoan/khoi-phuc", "/bo-suu-tap", "/random", "/thong-bao", "/quan-tri"].includes(path)) {
+  if (path === "/dieu-khoan") return { kind: "terms", locale, path, status: 200 } as const;
+  if (["/tai-khoan", "/tai-khoan/callback", "/tai-khoan/khoi-phuc", "/cai-dat", "/bo-suu-tap", "/random", "/thong-bao", "/quan-tri"].includes(path)) {
     const original = new URLSearchParams(search);
     const safe = new URLSearchParams({ lang: locale });
     const returnTo = original.get("returnTo");
@@ -48,18 +61,28 @@ export function resolveCatalogPage(pathname: string, search: string, records: Ca
     return { kind: "private", locale, path, search: `?${safe}`, status: 200 } as const;
   }
   if (!records) return { kind: "unavailable", locale, path, status: 503 } as const;
+  const articleCard = (a: PublicArticle) => ({
+    title: locale === "en" ? a.title_en : a.title_vi,
+    href: catalogHref(`/bai-viet/${a.slug}`, locale),
+    media: publicMedia(a.image_key, locale, storageOrigin),
+    summary: excerpt(locale === "en" ? a.body_en : a.body_vi),
+  });
+  const selectionCard = (s: PublicSelection) => ({
+    title: locale === "en" ? s.title_en : s.title_vi,
+    description: locale === "en" ? s.description_en : s.description_vi,
+    href: catalogHref(`/tuyen-chon/${s.slug}`, locale),
+    media: publicMedia(s.image_key, locale, storageOrigin),
+  });
   if (path === "/bai-viet") return { kind: "articles", locale, path, status: 200,
-    articles: articles.map(a => ({ title: locale === "en" ? a.title_en : a.title_vi,
-      href: catalogHref(`/bai-viet/${a.slug}`, locale) })) } as const;
+    articles: articles.map(articleCard) } as const;
   if (path === "/tuyen-chon") return { kind: "selections", locale, path, status: 200,
-    selections: selections.map(s => ({ title: locale === "en" ? s.title_en : s.title_vi,
-      href: catalogHref(`/tuyen-chon/${s.slug}`, locale) })) } as const;
+    selections: selections.map(selectionCard) } as const;
   const articleSlug = /^\/bai-viet\/([a-z0-9-]+)$/.exec(path)?.[1];
   const article = articles.find(a => a.slug === articleSlug);
   if (article) return { kind: "article", locale, path, status: 200,
     article: { title: locale === "en" ? article.title_en : article.title_vi,
       media: publicMedia(article.image_key, locale, storageOrigin),
-      paragraphs: (locale === "en" ? article.body_en : article.body_vi).split(/\n+/) } } as const;
+      paragraphs: normalizeBody(locale === "en" ? article.body_en : article.body_vi).split(/\r?\n+/) } } as const;
   const catalog = records.map(r => {
     const dishes = (r.dishes ?? (r.dish ? [r.dish] : [])).map(d => ({
       id: d.id, name: d.name[locale], description: d.description[locale],
@@ -101,16 +124,31 @@ export function resolveCatalogPage(pathname: string, search: string, records: Ca
       && (!q || r.name.toLocaleLowerCase(locale).includes(q)
         || r.dishes.some(d => d.name.toLocaleLowerCase(locale).includes(q))));
     return { kind: "discovery", locale, path, search, catalog: filtered, status: 200,
-      articles: articles.slice(0, 3).map(a => ({
-        title: locale === "en" ? a.title_en : a.title_vi,
-        href: catalogHref(`/bai-viet/${a.slug}`, locale),
-        media: publicMedia(a.image_key, locale, storageOrigin),
-      })),
+      articles: articles.slice(0, 12).map(articleCard),
+      selections: selections.slice(0, 12).map(selectionCard),
+      featuredDishes: selections.length || articles.length ? catalog.flatMap(r => r.dishes.map(d => ({
+        id: d.id, name: d.name, price: d.price, restaurantName: r.name, restaurantHref: r.href,
+        href: d.href, media: d.media ?? r.media,
+      }))).slice(0, 12) : [],
       filters: { query: params.get("q")?.slice(0, 200) ?? "", area: area ?? "",
         areas: publicAreas.map(a => ({ id: a.id, name: locale === "en" ? a.name_en : a.name_vi })) } } as const;
   }
   const restaurant = catalog.find(r => r.id === id);
-  if (restaurant && !dishId) return { kind: "restaurant", locale, path, restaurant, status: 200 } as const;
+  if (restaurant && !dishId) {
+    type NearbyCard = Pick<typeof restaurant, "id" | "name" | "area" | "href" | "media">;
+    const sameArea: NearbyCard[] = [];
+    const otherAreas: NearbyCard[] = [];
+    for (const candidate of catalog) {
+      if (candidate.id === restaurant.id) continue;
+      const { id, name, area, href, media, areaIds } = candidate;
+      const matches = restaurant.areaIds.length && areaIds.length
+        ? areaIds.some(areaId => restaurant.areaIds.includes(areaId))
+        : Boolean(area) && area === restaurant.area;
+      (matches ? sameArea : otherAreas).push({ id, name, area, href, media });
+    }
+    const nearbyRestaurants = [...sameArea, ...otherAreas].slice(0, 3);
+    return { kind: "restaurant", locale, path, restaurant, nearbyRestaurants, status: 200 } as const;
+  }
   const dish = restaurant?.dishes.find(d => d.id === dishId);
   if (restaurant && dish) return { kind: "dish", locale, path, restaurant: { ...restaurant, dish }, status: 200 } as const;
   return { kind: "missing", locale, path: "/", status: 404 } as const;

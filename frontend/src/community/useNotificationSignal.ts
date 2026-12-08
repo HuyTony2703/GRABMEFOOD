@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { AccountState } from "../account/AccountProvider";
 import type { RealtimeChannel } from "@supabase/supabase-js";
+import { notifyRealtimeKey, useNotificationPreference } from "../account/displayPreferences";
 
 let subscriptionSeq = 0;
 
@@ -16,13 +17,14 @@ let subscriptionSeq = 0;
  * a per-subscription suffix.
  */
 export function useNotificationSignal(account: AccountState, onChange: () => void) {
+  const realtime = useNotificationPreference(notifyRealtimeKey);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
   useEffect(() => {
     const client = account.client;
     const userId = account.userId;
-    if (account.status !== "signed-in" || !client || !userId) return;
+    if (!realtime || account.status !== "signed-in" || !client || !userId) return;
     const channel: RealtimeChannel = client
       .channel(`gmf-notifications-${userId}-${++subscriptionSeq}`)
       .on("postgres_changes", {
@@ -38,5 +40,5 @@ export function useNotificationSignal(account: AccountState, onChange: () => voi
     return () => {
       void client.removeChannel(channel);
     };
-  }, [account.status, account.client, account.userId]);
+  }, [realtime, account.status, account.client, account.userId]);
 }

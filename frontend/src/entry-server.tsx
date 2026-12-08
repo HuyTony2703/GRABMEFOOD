@@ -27,11 +27,16 @@ export async function load(pathname: string, search: string,
     const read = <K extends keyof PublicCatalogTables>(
       table: string, columns: string, order = "id.asc",
     ) => readPublicTable<PublicCatalogTables[K][number]>({ ...config, table, columns, order });
-    const [restaurants, dishes, areas, restaurantAreas] = await Promise.all([
+    const [restaurants, dishes, areas, restaurantAreas, articles, featuredSelections] = await Promise.all([
       read<"restaurants">("restaurants", "id,name_vi,name_en,description_vi,description_en,address,map_url,latitude,longitude,image_key"),
       read<"dishes">("dishes", "id,restaurant_id,name_vi,name_en,description_vi,description_en,price_vnd,image_key"),
       read<"areas">("areas", "id,name_vi,name_en"),
       read<"restaurantAreas">("restaurant_areas", "restaurant_id,area_id", "restaurant_id.asc,area_id.asc"),
+      path === "/" ? readPublicTable<PublicArticle>({ ...config, table: "articles",
+        columns: "id,slug,title_vi,title_en,body_vi,body_en,image_key" }).catch(() => []) : [],
+      path === "/" ? readPublicTable<PublicSelection>({ ...config, table: "editorial_selections",
+        columns: "id,slug,title_vi,title_en,description_vi,description_en,image_key",
+        order: "sort_order.asc,id.asc" }).catch(() => []) : [],
     ]);
     const records = adaptPublicCatalog({ restaurants, dishes, areas, restaurantAreas });
     if (selection) {
@@ -43,7 +48,7 @@ export async function load(pathname: string, search: string,
       ]);
       return finish(records, [], selections, items);
     }
-    return finish(records, [], [], [], areas);
+    return finish(records, articles, featuredSelections, [], areas);
   } catch {
     return finish(null);
   }
@@ -58,7 +63,9 @@ export function render(pathname: string, search: string, records: CatalogRecord[
     </StrictMode>,
   );
   const en = page.locale === "en";
-  const title = page.kind === "selections" ? (en ? "Editorial selections" : "Danh sách tuyển chọn")
+  const title = page.kind === "private" && page.path === "/cai-dat" ? (en ? "Settings" : "Cài đặt")
+    : page.kind === "terms" ? (en ? "Terms of Use" : "Điều khoản sử dụng")
+    : page.kind === "selections" ? (en ? "Editorial selections" : "Danh sách tuyển chọn")
     : page.kind === "selection" ? page.selection.title
     : page.kind === "article" ? page.article.title
     : page.kind === "articles" ? (en ? "Food stories" : "Bài viết ẩm thực")
