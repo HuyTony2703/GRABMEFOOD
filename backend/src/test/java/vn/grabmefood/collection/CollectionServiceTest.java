@@ -18,7 +18,9 @@ class CollectionServiceTest {
     private static final UUID USER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID COLLECTION = UUID.fromString("00000000-0000-0000-0000-000000000002");
     private static final UUID TARGET = UUID.fromString("00000000-0000-0000-0000-000000000003");
+    private static final UUID LATEST_TARGET = UUID.fromString("00000000-0000-0000-0000-000000000004");
     private String collections;
+    private String savedItems;
     private boolean active;
     private boolean available;
     private int savedReads;
@@ -30,6 +32,9 @@ class CollectionServiceTest {
         active = true;
         available = true;
         collections = "[{\"id\":\"" + COLLECTION + "\",\"kind\":\"restaurant\",\"name\":\"Lunch\"}]";
+        savedItems = """
+            [{"collection_id":"%s","target_kind":"restaurant","target_id":"%s","saved_at":"2026-12-08T10:00:00Z"}]
+            """.formatted(COLLECTION, TARGET);
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", exchange -> {
             String path = exchange.getRequestURI().getPath();
@@ -49,8 +54,7 @@ class CollectionServiceTest {
                 if (query.contains("offset=200")) response = "[]";
             } else if (path.equals("/rest/v1/saved_items") && method.equals("GET")) {
                 savedReads++;
-                response = removedBeforeResult && savedReads > 1 ? "[]" :
-                    "[{\"collection_id\":\"" + COLLECTION + "\",\"target_kind\":\"restaurant\",\"target_id\":\"" + TARGET + "\"}]";
+                response = removedBeforeResult && savedReads > 1 ? "[]" : savedItems;
             } else if (path.equals("/rest/v1/restaurants") && method.equals("GET")) {
                 response = available ? """
                     [{"id":"%s","name_vi":"Quán thử","name_en":"Test restaurant","image_key":"pho"}]
@@ -134,6 +138,23 @@ class CollectionServiceTest {
         assertEquals(1, rows.size());
         assertFalse(rows.getFirst().available());
         assertEquals(Map.of(), rows.getFirst().content());
+    }
+
+    @Test void listsMostRecentlySavedItemFirst() {
+        savedItems = """
+            [
+              {"collection_id":"%s","target_kind":"restaurant","target_id":"%s","saved_at":"2026-12-09T10:00:00Z"},
+              {"collection_id":"%s","target_kind":"restaurant","target_id":"%s","saved_at":"2026-12-08T10:00:00Z"}
+            ]
+            """.formatted(COLLECTION, LATEST_TARGET, COLLECTION, TARGET);
+
+        var rows = service.items("Bearer test-token", COLLECTION);
+
+        assertTrue(requests.stream().anyMatch(r -> r.startsWith("GET /rest/v1/saved_items?")
+            && r.contains("select=collection_id,target_kind,target_id,saved_at&")
+            && r.contains("order=saved_at.desc,collection_id.asc,target_kind.asc,target_id.asc&")
+            && r.contains("collection_id=eq." + COLLECTION)));
+        assertEquals(List.of(LATEST_TARGET, TARGET), rows.stream().map(CollectionService.SavedItem::targetId).toList());
     }
 
     @Test void randomCannotIntroduceUnsavedId() {

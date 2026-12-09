@@ -22,13 +22,17 @@ function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Collection[]>([]);
   const [selected, setSelected] = useState("");
-  const [phase, setPhase] = useState<"idle" | "loading" | "saving">("idle");
+  const [phase, setPhase] = useState<"idle" | "loading" | "creating" | "saving">("idle");
+  const [creating, setCreating] = useState(false);
+  const [newName, setNewName] = useState("");
   const busy = phase !== "idle";
+  const writing = phase === "creating" || phase === "saving";
   const [message, setMessage] = useState("");
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const newNameInput = useRef<HTMLInputElement>(null);
   const restoreFocus = useRef(false);
   const loadingRequest = useRef<AbortController | null>(null);
 
@@ -47,12 +51,18 @@ function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
     }
   }, [open]);
 
+  useEffect(() => {
+    if (creating) newNameInput.current?.focus();
+  }, [creating]);
+
   function close(feedback = "") {
     loadingRequest.current?.abort();
     restoreFocus.current = true;
     dialog.current?.close?.();
     setOpen(false);
     setPhase("idle");
+    setCreating(false);
+    setNewName("");
     setMessage(feedback);
   }
 
@@ -70,6 +80,39 @@ function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
     } finally {
       if (loadingRequest.current === pending) loadingRequest.current = null;
       if (!pending.signal.aborted) setPhase("idle");
+    }
+  }
+
+  async function createCollection() {
+    const trimmed = newName.trim();
+    if (!trimmed || busy) return;
+    setPhase("creating");
+    setMessage("");
+    try {
+      const res = await request<Collection | Collection[]>("/api/collections", {
+        method: "POST", body: JSON.stringify({ name: trimmed, kind }),
+      });
+      const created = Array.isArray(res) ? res[0] : res;
+      if (created?.id) {
+        setRows(current => current.some(row => row.id === created.id)
+          ? current.map(row => row.id === created.id ? created : row)
+          : [...current, created]);
+        setSelected(created.id);
+      } else {
+        const collections = await request<Collection[]>("/api/collections");
+        const matching = (collections ?? []).filter(row => row.kind === kind);
+        const existingIds = new Set(rows.map(row => row.id));
+        const added = matching.find(row => row.name === trimmed && !existingIds.has(row.id));
+        setRows(matching);
+        if (added) setSelected(added.id);
+      }
+      setCreating(false);
+      setNewName("");
+      setMessage(text("Đã tạo bộ sưu tập mới.", "Collection created."));
+    } catch {
+      setMessage(text("Chưa tạo được bộ sưu tập. Thử lại.", "Unable to create collection. Retry."));
+    } finally {
+      setPhase("idle");
     }
   }
 
@@ -93,11 +136,11 @@ function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
       <SiteIcon name="bookmark" /><span>{text("Lưu", "Save")}</span>
     </button>
     {open && <dialog id={id} ref={dialog} className="save-chooser__dialog" aria-labelledby={`${id}-title`}
-      onCancel={event => { event.preventDefault(); if (phase !== "saving") close(); }}>
+      onCancel={event => { event.preventDefault(); if (!writing) close(); }}>
       <section className="save-chooser__panel" aria-label={text("Chọn một bộ sưu tập", "Choose one collection")}>
         <header className="save-chooser__header">
           <h2 id={`${id}-title`} ref={title} tabIndex={-1}>{text("Lưu vào...", "Save to...")}</h2>
-          <button type="button" disabled={phase === "saving"} onClick={() => close()} aria-label={text("Đóng", "Close")}><SiteIcon name="close" /></button>
+          <button type="button" disabled={writing} onClick={() => close()} aria-label={text("Đóng", "Close")}><SiteIcon name="close" /></button>
         </header>
         <fieldset disabled={busy}>
           <legend className="sr-only">{text("Chọn một bộ phù hợp loại", "Choose one matching collection")}</legend>
@@ -122,11 +165,24 @@ function SaveChooser({ kind, targetId, locale, previewMedia }: SaveProps) {
         {message && <p role="status">{message}</p>}
         {!busy && !message && !rows.length && <p>{text("Chưa có bộ phù hợp.", "No matching collection yet.")}</p>}
         <footer className="save-chooser__footer">
-          <a className="save-chooser__new" href={catalogHref("/bo-suu-tap", locale)}>
+          {!creating ? <button type="button" className="save-chooser__new" disabled={busy}
+            onClick={() => { setCreating(true); setMessage(""); }}>
             <SiteIcon name="plus" />{text("Bộ sưu tập mới", "New collection")}
-          </a>
+          </button> : <form className="save-chooser__create" onSubmit={event => {
+            event.preventDefault();
+            void createCollection();
+          }}>
+            <label className="sr-only" htmlFor={`${id}-new-name`}>{text("Tên bộ sưu tập mới", "New collection name")}</label>
+            <input id={`${id}-new-name`} ref={newNameInput} type="text" maxLength={80} required disabled={busy}
+              value={newName} placeholder={text("Nhập tên bộ sưu tập mới…", "New collection name…")}
+              onChange={event => setNewName(event.target.value)} />
+            <div className="save-chooser__create-actions">
+              <button type="submit" className="save-chooser__submit" disabled={busy || !newName.trim()}>{text("Tạo bộ", "Create")}</button>
+              <button type="button" disabled={busy} onClick={() => { setCreating(false); setNewName(""); }}>{text("Hủy", "Cancel")}</button>
+            </div>
+          </form>}
           <div className="save-chooser__actions">
-            <button type="button" disabled={phase === "saving"} onClick={() => close()}>{text("Hủy", "Cancel")}</button>
+            {!creating && <button type="button" disabled={writing} onClick={() => close()}>{text("Hủy", "Cancel")}</button>}
             <button type="button" className="save-chooser__submit" disabled={!selected || busy} onClick={() => void save()}>
               {text("Lưu vào bộ", "Save to collection")}
             </button>

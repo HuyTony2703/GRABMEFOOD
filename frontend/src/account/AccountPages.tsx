@@ -277,6 +277,8 @@ function savedItemName(item: SavedItem, locale: Locale) {
   return locale === "en" ? item.content.name_en || item.content.name_vi : item.content.name_vi || item.content.name_en;
 }
 
+const pickCoverItem = (rows: SavedItem[]) => rows.find(item => item.available) ?? rows[0];
+
 function CollectionsPage({ locale }: { locale: Locale }) {
   const { request, storageOrigin } = useAccount();
   const text = (vi: string, en: string) => locale === "en" ? en : vi;
@@ -292,6 +294,7 @@ function CollectionsPage({ locale }: { locale: Locale }) {
   const listsHeading = useRef<HTMLHeadingElement>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const focusAfterRemoval = useRef<HTMLHeadingElement | null>(null);
+  const previewBatch = useRef<Set<string> | null>(null);
   const chosenId = chosen?.id;
   useEffect(() => {
     if (!chosenId) return;
@@ -308,11 +311,30 @@ function CollectionsPage({ locale }: { locale: Locale }) {
     try { await work(); } catch { setError(text("Không tải/lưu được. Thử lại hoặc đăng nhập lại.", "Unable to load/save. Retry or sign in again.")); }
     finally { setBusy(false); }
   }
-  const reload = async () => setCollections(await request<Collection[]>("/api/collections") ?? []);
+  async function loadPreviews(list: Collection[], isLive: () => boolean) {
+    // Opening a collection or removing items may update its cover before this batch returns.
+    const updatedCovers = new Set<string>();
+    previewBatch.current = updatedCovers;
+    const previews = await Promise.allSettled(list.map(async c =>
+      [c.id, await request<SavedItem[]>(`/api/collections/${c.id}/items`) ?? []] as const));
+    if (!isLive() || previewBatch.current !== updatedCovers) return;
+    const covers = Object.fromEntries(previews.flatMap(result => {
+      if (result.status !== "fulfilled") return [];
+      const [id, rows] = result.value;
+      return updatedCovers.has(id) ? [] : [[id, pickCoverItem(rows)] as const];
+    }));
+    setFirstItems(old => ({ ...old, ...covers }));
+  }
+  const reload = async () => {
+    const rows = await request<Collection[]>("/api/collections") ?? [];
+    setCollections(rows);
+    void loadPreviews(rows, () => previewBatch.current !== null);
+  };
   const loadItems = async (id: string) => {
     const rows = await request<SavedItem[]>(`/api/collections/${id}/items`) ?? [];
     setItems(rows);
-    setFirstItems(old => ({ ...old, [id]: rows[0] }));
+    previewBatch.current?.add(id);
+    setFirstItems(old => ({ ...old, [id]: pickCoverItem(rows) }));
     setSelectedIds(old => old.filter(targetId => rows.some(item => item.targetId === targetId)));
   };
   async function removeItems(collectionId: string, targets: SavedItem[]) {
@@ -322,17 +344,23 @@ function CollectionsPage({ locale }: { locale: Locale }) {
     const removed = new Set(targets.filter((_, index) => results[index].status === "fulfilled").map(item => item.targetId));
     const remaining = items.filter(item => !removed.has(item.targetId));
     setItems(remaining);
-    setFirstItems(old => ({ ...old, [collectionId]: remaining[0] }));
+    previewBatch.current?.add(collectionId);
+    setFirstItems(old => ({ ...old, [collectionId]: pickCoverItem(remaining) }));
     setSelectedIds(old => old.filter(id => !removed.has(id)));
     if (removed.size !== targets.length) throw new Error("collection_removal_failed");
     focusAfterRemoval.current = detailHeading.current;
     setRemoval(null);
   }
   useEffect(() => { let live = true;
-    request<Collection[]>("/api/collections").then(rows => { if (live) setCollections(rows ?? []); })
+    request<Collection[]>("/api/collections").then(collections => {
+      if (!live) return;
+      const rows = collections ?? [];
+      setCollections(rows);
+      void loadPreviews(rows, () => live);
+    })
       .catch(() => { if (live) setError(text("Không tải được. Thử lại.", "Unable to load. Retry.")); })
       .finally(() => { if (live) setBusy(false); });
-    return () => { live = false; };
+    return () => { live = false; previewBatch.current = null; };
   }, [request]);
   const toggleItem = (targetId: string) => {
     if (busy) return;

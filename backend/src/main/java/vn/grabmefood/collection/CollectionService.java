@@ -88,8 +88,8 @@ public final class CollectionService {
     }
 
     private List<Map<String, Object>> saved(String token, UUID collection) {
-        return api.read(token, "saved_items", "collection_id,target_kind,target_id",
-            Map.of("collection_id", "eq." + collection), "collection_id.asc,target_kind.asc,target_id.asc");
+        return api.read(token, "saved_items", "collection_id,target_kind,target_id,saved_at",
+            Map.of("collection_id", "eq." + collection), "saved_at.desc,collection_id.asc,target_kind.asc,target_id.asc");
     }
 
     private Map<String, Object> content(String token, String kind, UUID id) {

@@ -166,6 +166,36 @@ it("anonymous collections show a login link, not a fake private list", () => {
   expect(screen.queryByText("Quán gần trường")).toBeNull();
 });
 
+it("loads the latest available cover before opening a collection and shows the fallback for empty collections", async () => {
+  const request = vi.fn(async (path: string) => {
+    if (path === "/api/collections") return [
+      { id: "lunch", kind: "restaurant", name: "Lunch" },
+      { id: "empty", kind: "restaurant", name: "Empty" },
+      { id: "failed", kind: "restaurant", name: "Preview failed" },
+    ];
+    if (path === "/api/collections/lunch/items") return [
+      { targetId: "hidden", kind: "restaurant", available: false, content: {} },
+      { targetId: "latest", kind: "restaurant", available: true, content: { image_key: "pho" } },
+      { targetId: "older", kind: "restaurant", available: true, content: { image_key: "rice" } },
+    ];
+    if (path === "/api/collections/empty/items") return [];
+    throw new Error("preview unavailable");
+  });
+  render(<AccountContext.Provider value={{ status: "signed-in", userId: "a", request } as unknown as AccountState}>
+    <AccountPages path="/bo-suu-tap" locale="en" search="" />
+  </AccountContext.Provider>);
+
+  const lunch = await screen.findByRole("button", { name: "Lunch", pressed: false });
+  await waitFor(() => expect(lunch.querySelector("img")?.getAttribute("src")).toBe("/assets/pho.png"));
+  expect(request).toHaveBeenCalledWith("/api/collections/lunch/items");
+  expect(request).toHaveBeenCalledWith("/api/collections/empty/items");
+  const empty = screen.getByRole("button", { name: "Empty", pressed: false });
+  expect(empty.querySelector(".list-card__preview svg")).toBeTruthy();
+  expect(empty.querySelector("img")).toBeNull();
+  expect(screen.getByRole("button", { name: "Preview failed" })).toBeTruthy();
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
 it("renders unavailable markers without linking to removed content", async () => {
   const request = vi.fn(async (path: string) => path.endsWith("/items")
     ? [{ targetId: "gone", kind: "restaurant", available: false, content: {} }]

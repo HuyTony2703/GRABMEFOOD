@@ -1001,6 +1001,7 @@ a {
 
 .save-chooser__header button,
 .save-chooser__new,
+.save-chooser__create-actions button,
 .save-chooser__actions button {
   display: inline-flex;
   align-items: center;
@@ -1024,19 +1025,19 @@ a {
   background: transparent;
 }
 
-.save-chooser__actions .save-chooser__submit {
+.save-chooser__panel .save-chooser__submit {
   background: var(--color-action);
   color: var(--color-on-action);
 }
 
 .save-chooser__header button:hover:not(:disabled),
-.save-chooser__new:hover,
-.save-chooser__actions button:hover:not(:disabled, .save-chooser__submit) {
+.save-chooser__new:hover:not(:disabled),
+:is(.save-chooser__actions, .save-chooser__create-actions) button:hover:not(:disabled, .save-chooser__submit) {
   background: var(--color-action-tint);
   color: var(--color-action-text);
 }
 
-.save-chooser__actions .save-chooser__submit:hover:not(:disabled) {
+.save-chooser__panel .save-chooser__submit:hover:not(:disabled) {
   background: var(--color-action-hover);
 }
 
@@ -1133,9 +1134,36 @@ a {
 .save-chooser__new {
   width: 100%;
   gap: 6px;
-  text-decoration: none;
 }
 
+.save-chooser__create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-chooser__create input {
+  flex: 1 1 13rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.save-chooser__create input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.save-chooser__create-actions {
+  margin-inline-start: auto;
+}
+
+.save-chooser__create-actions,
 .save-chooser__actions {
   display: flex;
   flex-wrap: wrap;
