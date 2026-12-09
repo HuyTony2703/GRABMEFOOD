@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: grabmefood-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: GMF_SUPABASE_URL
+        sync: false
+      - key: GMF_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: GMF_SUPABASE_SECRET_KEY
+        sync: false
+      - key: GMF_STORAGE_STAGING_BUCKET
+        value: gmf-staging
+      - key: GMF_STORAGE_PUBLIC_BUCKET
+        value: gmf-public
+
+  - type: web
+    name: grabmefood-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: GMF_SUPABASE_URL
+        sync: false
+      - key: GMF_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: GMF_PUBLIC_SITE_ORIGIN
+        sync: false
+      - key: GMF_BACKEND_ORIGIN
+        sync: false

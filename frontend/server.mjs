@@ -7,6 +7,7 @@ import { handleApi } from "./api-proxy.mjs";
 const root = process.cwd();
 const production = process.argv.includes("--production");
 const port = Number(process.env.PORT ?? 4173);
+const host = process.env.HOST ?? "127.0.0.1";
 const vite = production
   ? undefined
   : await createViteServer({
@@ -127,8 +128,8 @@ const server = createHttpServer((request, response) => {
   run();
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`GrabMeFood ${production ? "production" : "development"} server listening on http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`GrabMeFood ${production ? "production" : "development"} server listening on http://${host}:${port}`);
 });
 
 server.on("close", () => {
