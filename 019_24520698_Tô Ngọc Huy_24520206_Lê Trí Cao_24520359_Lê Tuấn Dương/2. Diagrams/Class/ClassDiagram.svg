@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="753" viewBox="0 0 940 753">
+<rect width="100%" height="100%" fill="#FAFDF9"/>
+<text x="470" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="19" font-weight="700" fill="#1B4332">Class Diagram — GrabMeFood (Core &amp; Smart Random Architecture)</text>
+<rect x="30" y="62" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="62" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="165" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Restaurant</text>
+<text x="40" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- id: UUID, slug: String</text>
+<text x="40" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- openTime, closeTime: Time</text>
+<text x="40" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- budgetTier: BudgetTier</text>
+<text x="40" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- isPublic: boolean</text>
+<line x1="30" y1="194" x2="300" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ isOpenAt(now): boolean</text>
+<text x="40" y="228" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ getPublicDishes()</text>
+<rect x="330" y="62" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="62" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="465" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Dish</text>
+<text x="340" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- id: UUID, restaurantId: UUID</text>
+<text x="340" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- nameVi, nameEn: String</text>
+<text x="340" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- priceVnd: int</text>
+<text x="340" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- isPublic: boolean</text>
+<line x1="330" y1="194" x2="600" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ matchesBudget(tier): boolean</text>
+<text x="340" y="228" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ isAvailable(): boolean</text>
+<rect x="630" y="62" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="62" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="765" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Collection</text>
+<text x="640" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- id: UUID, ownerId: UUID</text>
+<text x="640" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- name: String</text>
+<text x="640" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- kind: TargetKind</text>
+<line x1="630" y1="194" x2="900" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ getSavedItemIds()</text>
+<text x="640" y="228" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ addSavedItem()</text>
+<text x="640" y="244" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ removeSavedItem()</text>
+<rect x="30" y="283" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="283" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="165" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">RandomConstraint (CORE)</text>
+<text x="40" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- areaIds: List&lt;UUID&gt;</text>
+<text x="40" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- budgetTiers: Set&lt;BudgetTier&gt;</text>
+<text x="40" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- openNowOnly: boolean</text>
+<text x="40" y="379" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- cooldownDays: int (3..7)</text>
+<text x="40" y="395" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- sessionExcludedIds: Set&lt;UUID&gt;</text>
+<line x1="30" y1="415" x2="300" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ isRelaxable(): boolean</text>
+<rect x="330" y="283" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="283" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="465" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">SmartRandomService (CORE)</text>
+<text x="340" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- collectionRepo</text>
+<text x="340" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- catalogRepo</text>
+<text x="340" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- randomHistoryRepo</text>
+<line x1="330" y1="415" x2="600" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ buildEligiblePool()</text>
+<text x="340" y="449" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ spinUniform()</text>
+<text x="340" y="465" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ confirmAndLogHistory()</text>
+<rect x="630" y="283" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="283" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="765" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">RandomHistory (CORE)</text>
+<text x="640" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- id: UUID, userId: UUID</text>
+<text x="640" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- targetKind, targetId</text>
+<text x="640" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- appliedConstraints: Json</text>
+<text x="640" y="379" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- rerollCount: int</text>
+<text x="640" y="395" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- confirmedAt: Instant</text>
+<line x1="630" y1="415" x2="900" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ isWithinCooldown(days)</text>
+<rect x="30" y="504" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="504" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="165" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">CommentService</text>
+<text x="40" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- commentRepo</text>
+<text x="40" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- notificationService</text>
+<line x1="30" y1="636" x2="300" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ postComment()</text>
+<text x="40" y="670" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ replyOneLevel()</text>
+<text x="40" y="686" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ deleteCascade()</text>
+<rect x="330" y="504" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="504" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="465" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">NotificationService</text>
+<text x="340" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- notificationRepo</text>
+<text x="340" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- realtimePublisher</text>
+<line x1="330" y1="636" x2="600" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ emitEvent()</text>
+<text x="340" y="670" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ markAsRead()</text>
+<text x="340" y="686" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ broadcastActive()</text>
+<rect x="630" y="504" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="504" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="765" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">AccountAdminService</text>
+<text x="640" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- accountStateRepo</text>
+<text x="640" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- supabaseAuthAdminClient</text>
+<line x1="630" y1="636" x2="900" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ lockAccount()</text>
+<text x="640" y="670" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ hardDeleteMultiStep()</text>
+<text x="640" y="686" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ verifyNotLastAdmin()</text>
+</svg>

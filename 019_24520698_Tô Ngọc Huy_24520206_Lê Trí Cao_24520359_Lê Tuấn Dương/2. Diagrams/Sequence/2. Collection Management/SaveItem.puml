@@ -1,0 +1,13 @@
+@startuml
+title Sequence Diagram — Save Item to Collection
+participant "User"
+participant "React UI"
+participant "Spring / Data API"
+participant "PostgreSQL (RLS)"
+"User" -> "React UI": Click Save & pick Collection
+"React UI" -> "Spring / Data API": POST saved_items (with user JWT)
+"Spring / Data API" -> "PostgreSQL (RLS)": RLS: verify owner & content_is_available()
+"PostgreSQL (RLS)" --> "Spring / Data API": 201 Created (saved marker)
+"Spring / Data API" --> "React UI": Success response
+"React UI" --> "User": Update saved badge
+@enduml

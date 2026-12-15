@@ -1,0 +1,16 @@
+@startuml
+title Activity — 2. Context-Based Constraint Filtering
+start
+:Receive deduplicated available saved pool;
+:Apply Area Constraint (e.g., Quanh KTX khu A, KTX khu B, Chợ đêm);
+:Apply Student Budget Tier (<35k | 35k–70k | >70k VND);
+if (Is 'Currently Open' (Đang mở cửa) toggle ON?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Evaluate current VN time (UTC+7) against open_time..close_time (incl. overnight);
+if (Remaining candidate count >= 1?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Enable 'Quay ngay!' button (or display 'Nới lỏng bộ lọc' suggestion if 0);
+stop
+@enduml

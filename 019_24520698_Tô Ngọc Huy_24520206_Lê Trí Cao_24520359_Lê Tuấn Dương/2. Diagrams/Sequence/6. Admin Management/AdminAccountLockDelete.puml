@@ -1,0 +1,14 @@
+@startuml
+title Sequence — Admin Lock / Multi-Step Hard Delete
+participant "Admin"
+participant "Admin Portal UI"
+participant "Spring Boot Monolith"
+participant "Supabase Auth & DB"
+"Admin" -> "Admin Portal UI": Confirm Lock/Delete dialog (shows impact)
+"Admin Portal UI" -> "Spring Boot Monolith": POST /api/admin/accounts/{id}/delete
+"Spring Boot Monolith" -> "Supabase Auth & DB": Reserve receipt & verify not self / not last admin
+"Spring Boot Monolith" -> "Supabase Auth & DB": Ban/Delete Auth user + cleanup data & staging storage
+"Supabase Auth & DB" --> "Spring Boot Monolith": Step confirmations (Complete or Partial)
+"Spring Boot Monolith" --> "Admin Portal UI": Return honest operation receipt status
+"Admin Portal UI" --> "Admin": Show Complete or Retry action
+@enduml

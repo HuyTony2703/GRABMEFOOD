@@ -1,0 +1,9 @@
+@startuml
+title Activity Diagram — Real-time Notification Handling
+start
+:System event triggers insert into notifications (dedup_key enforced);
+:Supabase Realtime pushes event to active recipient's bell icon (red dot);
+:User opens Notification Inbox & clicks item (or 'Mark all read');
+:Update read_at via RLS & navigate to target (or fallback if deleted);
+stop
+@enduml

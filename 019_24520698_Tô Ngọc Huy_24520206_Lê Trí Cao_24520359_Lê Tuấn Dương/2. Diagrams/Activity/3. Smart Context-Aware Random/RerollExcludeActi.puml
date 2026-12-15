@@ -1,0 +1,15 @@
+@startuml
+title Activity — 4. Skip & Re-roll with Temporary Session Exclude
+start
+:User reviews Random Result Card;
+if (Satisfied with result or click 'Bỏ qua & quay tiếp'?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Add rejected target_id to session_excluded_ids (current session only);
+if (Remaining candidates in session >= 1?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Immediately spin next candidate from remaining pool (never repeats skipped);
+:If 0 remaining: offer 'Đặt lại danh sách đã bỏ qua' or relax filters;
+stop
+@enduml

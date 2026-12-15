@@ -1,0 +1,25 @@
+@startuml SmartRandomSession_State
+title State Machine Diagram — SmartRandomSession (Behavioral Perspective — SE357 Bài 1–3 & Bài 5)
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #ECFDF5
+  BorderColor #0F766E
+}
+
+[*] --> Idle : Open Smart Random Page
+Idle --> Configuring : selectSourceMode()\n[AllSaved | Collections | Manual]
+Configuring --> Configuring : updateFilters()\n[Area, Budget, OpenNow, Cooldown]
+Configuring --> PoolEmpty : evaluatePool()\n[eligibleCount == 0]
+Configuring --> PoolReady : evaluatePool()\n[eligibleCount >= 1]
+
+PoolEmpty --> Configuring : relaxFilters() / disableCooldown()
+PoolReady --> Spinning : clickSpin()\n[eligibleCount >= 1]
+Spinning --> ResultDisplayed : pickRandomCandidate()
+
+ResultDisplayed --> PoolReady : clickSkipAndReroll()\n[remainingCandidates >= 1] /\naddToSessionExcluded()
+ResultDisplayed --> SessionExhausted : clickSkipAndReroll()\n[remainingCandidates == 0] /\naddToSessionExcluded()
+ResultDisplayed --> ConfirmedLogged : clickConfirmEat()\n/ insertRandomHistory()
+
+SessionExhausted --> PoolReady : clickResetSession()\n/ clearSessionExcluded()
+ConfirmedLogged --> [*] : navigateToMapsOrDetail()
+@enduml

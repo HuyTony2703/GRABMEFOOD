@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="446" viewBox="0 0 780 446">
+<rect width="100%" height="100%" fill="#FAFDF9"/>
+<text x="390" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="18" font-weight="700" fill="#1B4332">Use Case Diagram — Actor: Guest</text>
+<rect x="210" y="58" width="530" height="366" rx="12" fill="#FFFFFF" stroke="#1B4332" stroke-width="2"/>
+<text x="475" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#2D6A4F">GrabMeFood System</text>
+<circle cx="95" cy="185" r="16" fill="#D8F3DC" stroke="#1B4332" stroke-width="2"/>
+<line x1="95" y1="201" x2="95" y2="241" stroke="#1B4332" stroke-width="2"/>
+<line x1="68" y1="217" x2="122" y2="217" stroke="#1B4332" stroke-width="2"/>
+<line x1="95" y1="241" x2="72" y2="269" stroke="#1B4332" stroke-width="2"/>
+<line x1="95" y1="241" x2="118" y2="269" stroke="#1B4332" stroke-width="2"/>
+<text x="95" y="291" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Guest</text>
+<line x1="125" y1="223" x2="290" y2="122" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="122" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="127" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">Browse &amp; Search Restaurants / Dishes</text>
+<line x1="125" y1="223" x2="290" y2="178" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="178" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="183" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">Filter Restaurants by Area (KTX A, B, Chợ đêm)</text>
+<line x1="125" y1="223" x2="290" y2="234" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="234" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="239" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">View Restaurant / Dish Detail &amp; Google Maps</text>
+<line x1="125" y1="223" x2="290" y2="290" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="290" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="295" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">Read Culinary Articles &amp; Editorial Selections</text>
+<line x1="125" y1="223" x2="290" y2="346" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="346" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="351" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">Switch Language (VI/EN) &amp; Theme</text>
+<line x1="125" y1="223" x2="290" y2="402" stroke="#52796F" stroke-width="1.4"/>
+<ellipse cx="485" cy="402" rx="195" ry="21" fill="#F4F8F5" stroke="#52796F" stroke-width="1.5"/>
+<text x="485" y="407" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="500" fill="#111111">Sign Up / Sign In (Email &amp; Google OAuth)</text>
+</svg>

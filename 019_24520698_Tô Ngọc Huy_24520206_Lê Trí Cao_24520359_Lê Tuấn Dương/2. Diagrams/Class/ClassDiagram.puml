@@ -1,0 +1,52 @@
+@startuml
+class Restaurant {
+  - id: UUID
+  - slug: String
+  - nameVi: String
+  - openTime: LocalTime
+  - closeTime: LocalTime
+  - budgetTier: BudgetTier
+  - isPublic: boolean
+  + isOpenAt(LocalTime now): boolean
+}
+class Dish {
+  - id: UUID
+  - restaurantId: UUID
+  - nameVi: String
+  - priceVnd: int
+  - isPublic: boolean
+  + matchesBudget(BudgetTier tier): boolean
+}
+class Collection {
+  - id: UUID
+  - ownerId: UUID
+  - name: String
+  - kind: TargetKind
+  + addItem(UUID targetId): void
+}
+class RandomConstraint {
+  - areaIds: List<UUID>
+  - budgetTiers: List<BudgetTier>
+  - openNowOnly: boolean
+  - cooldownDays: int
+  - sessionExcludedIds: Set<UUID>
+}
+class SmartRandomService {
+  + buildCandidatePool(UUID userId, TargetKind, SourceMode, List<UUID> colIds, RandomConstraint): List<Candidate>
+  + spin(List<Candidate> pool): Candidate
+  + rerollExclude(SessionState, UUID rejectedId): Candidate
+  + confirmChoice(UUID userId, Candidate, RandomConstraint): RandomHistory
+}
+class RandomHistory {
+  - id: UUID
+  - userId: UUID
+  - targetKind: TargetKind
+  - targetId: UUID
+  - confirmedAt: Instant
+}
+SmartRandomService ..> Collection
+SmartRandomService ..> Restaurant
+SmartRandomService ..> Dish
+SmartRandomService ..> RandomConstraint
+SmartRandomService --> RandomHistory
+@enduml

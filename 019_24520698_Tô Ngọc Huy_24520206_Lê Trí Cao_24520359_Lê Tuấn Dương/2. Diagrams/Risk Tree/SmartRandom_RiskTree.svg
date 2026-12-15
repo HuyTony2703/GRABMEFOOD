@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="Segoe UI, Calibri, Arial, sans-serif">
+  <rect width="1120" height="600" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1120" height="56" fill="#0F766E"/>
+  <text x="560" y="26" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold">RISK TREE (AND/OR) &amp; CUT-SET TREE (CST) — SMART RANDOM</text>
+  <text x="560" y="45" text-anchor="middle" fill="#CCFBF1" font-size="12">Phân tích Rủi ro Định tính &amp; Tập cắt tối tiểu (SE357 Bài 4 — NASA DDP Foundation)</text>
+
+  <!-- Top Risk -->
+  <rect x="310" y="78" width="500" height="54" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="560" y="101" text-anchor="middle" font-size="13" font-weight="bold" fill="#991B1B">TOP RISK: Gợi ý quán không ăn được hoặc bị lặp nhàm chán</text>
+  <text x="560" y="120" text-anchor="middle" font-size="10.5" fill="#7F1D1D">(Đe dọa trực tiếp mục tiêu G0: Ra quyết định ăn uống ≤ 2 phút)</text>
+
+  <!-- OR Gate -->
+  <line x1="560" y1="132" x2="560" y2="162" stroke="#DC2626" stroke-width="2"/>
+  <circle cx="560" cy="176" r="16" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+  <text x="560" y="181" text-anchor="middle" font-size="11" font-weight="bold" fill="#713F12">OR</text>
+
+  <!-- Lines from OR to R1..R4 -->
+  <line x1="560" y1="192" x2="155" y2="238" stroke="#475569" stroke-width="1.8"/>
+  <line x1="560" y1="192" x2="430" y2="238" stroke="#475569" stroke-width="1.8"/>
+  <line x1="560" y1="192" x2="690" y2="238" stroke="#475569" stroke-width="1.8"/>
+  <line x1="560" y1="192" x2="965" y2="238" stroke="#475569" stroke-width="1.8"/>
+
+  <!-- R1..R4 -->
+  <rect x="40" y="240" width="230" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="155" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">R1: Gợi ý quán đã đóng cửa</text>
+  <text x="155" y="281" text-anchor="middle" font-size="9.5" fill="#78350F">Exp = 0.70 × 9 = 6.30</text>
+
+  <rect x="315" y="240" width="230" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="430" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">R2: Gợi ý quán bị ẩn/xóa</text>
+  <text x="430" y="281" text-anchor="middle" font-size="9.5" fill="#78350F">Exp = 0.50 × 8 = 4.00</text>
+
+  <rect x="575" y="240" width="230" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="690" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">R3: Lặp lại quán vừa ăn</text>
+  <text x="690" y="281" text-anchor="middle" font-size="9.5" fill="#78350F">Exp = 0.80 × 6 = 4.80</text>
+
+  <rect x="850" y="240" width="230" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="965" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">R4: Bế tắc do tập ứng viên rỗng</text>
+  <text x="965" y="281" text-anchor="middle" font-size="9.5" fill="#78350F">Exp = 0.60 × 7 = 4.20</text>
+
+  <!-- AND Gate under R1 -->
+  <line x1="155" y1="294" x2="155" y2="322" stroke="#0284C7" stroke-width="1.8"/>
+  <circle cx="155" cy="336" r="15" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="155" y="340" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369A1">AND</text>
+
+  <line x1="155" y1="351" x2="85" y2="388" stroke="#475569" stroke-width="1.6"/>
+  <line x1="155" y1="351" x2="225" y2="388" stroke="#475569" stroke-width="1.6"/>
+
+  <!-- Leaf nodes -->
+  <rect x="20" y="390" width="130" height="58" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="85" y="411" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">L1: Quán bán khuya</text>
+  <text x="85" y="427" text-anchor="middle" font-size="9.5" fill="#475569">qua 00:00 (18h-02h)</text>
+
+  <rect x="160" y="390" width="135" height="58" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="227" y="411" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">L2: So sánh giờ sai</text>
+  <text x="227" y="427" text-anchor="middle" font-size="9.5" fill="#475569">Không xử lý open&gt;close</text>
+
+  <line x1="430" y1="294" x2="430" y2="388" stroke="#475569" stroke-width="1.6"/>
+  <rect x="330" y="390" width="200" height="58" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="430" y="411" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">L3: Thiếu guard is_public</text>
+  <text x="430" y="427" text-anchor="middle" font-size="9.5" fill="#475569">Query không lọc deleted_at</text>
+
+  <line x1="690" y1="294" x2="690" y2="388" stroke="#475569" stroke-width="1.6"/>
+  <rect x="590" y="390" width="200" height="58" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="690" y="411" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">L4: Thiếu bộ lọc Cooldown</text>
+  <text x="690" y="427" text-anchor="middle" font-size="9.5" fill="#475569">Không lưu random_histories</text>
+
+  <line x1="965" y1="294" x2="965" y2="388" stroke="#475569" stroke-width="1.6"/>
+  <rect x="860" y="390" width="210" height="58" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="965" y="411" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">L5: Bộ lọc chặt, thiếu nút mở</text>
+  <text x="965" y="427" text-anchor="middle" font-size="9.5" fill="#475569">Không có Empty State + Relax</text>
+
+  <!-- Cut-Set Summary Box -->
+  <rect x="20" y="472" width="1080" height="108" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="40" y="495" font-size="12" font-weight="bold" fill="#064E3B">Tập cắt tối tiểu — Cut-Set Tree (CST) &amp; Biện pháp đối phó DDP (Countermeasures):</text>
+  <text x="40" y="517" font-size="10.5" fill="#065F46">• CS1 = {L1, L2} ⇒ CM1 (RRL = 0.95): Chuẩn hóa UTC+7 và hỗ trợ so sánh khung giờ qua đêm (open_time &gt; close_time) để chặt đứt L2.</text>
+  <text x="40" y="535" font-size="10.5" fill="#065F46">• CS2 = {L3}     ⇒ CM6 (RRL = 0.98): Bắt buộc điều kiện cứng is_public = true AND deleted_at IS NULL ở tầng truy vấn + Marker Unavailable.</text>
+  <text x="40" y="553" font-size="10.5" fill="#065F46">• CS3 = {L4}     ⇒ CM3 (RRL = 0.57): Ghi lịch sử khi bấm "Chốt ăn" vào random_histories + lọc Cooldown 3–7 ngày &amp; Re-roll Exclude.</text>
+  <text x="40" y="571" font-size="10.5" fill="#065F46">• CS4 = {L5}     ⇒ CM2 (RRL = 0.71): Hiển thị Empty State giải thích từng lý do lọc + nút 1 chạm "Nới lỏng bộ lọc / Tạm tắt Cooldown".</text>
+</svg>

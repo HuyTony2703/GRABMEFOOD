@@ -1,0 +1,12 @@
+@startuml
+title Activity Diagram — Admin Catalog & Account Control
+start
+:Admin opens /quan-tri (server-side verified is_admin() & is_active());
+if (Catalog CRUD or Account Lock/Delete?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Catalog: Update Area/Budget/Hours/Visibility; Hide hides child dishes;
+:Account: Verify not self & not last active admin -> execute multi-step receipt;
+:Display honest status (Pending / Partial / Complete) & log result;
+stop
+@enduml

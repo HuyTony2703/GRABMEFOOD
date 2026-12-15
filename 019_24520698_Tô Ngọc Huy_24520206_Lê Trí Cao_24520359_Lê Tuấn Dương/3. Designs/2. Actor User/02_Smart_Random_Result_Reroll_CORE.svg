@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="475" viewBox="0 0 900 475">
+<rect width="100%" height="100%" fill="#F7F7F4"/>
+<rect x="20" y="16" width="860" height="44" rx="8" fill="#1B4332"/>
+<text x="42" y="43" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#FFFFFF">GrabMeFood · V-RND-02 — Random Result &amp; Re-roll Exclude Panel (CORE)</text>
+<text x="860" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#D8F3DC">User | /random (Result)</text>
+<rect x="20" y="66" width="860" height="42" rx="6" fill="#FFFFFF" stroke="#D8DDD8"/>
+<text x="42" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
+<text x="200" y="92" font-family="Segoe UI, Arial" font-size="12" fill="#444444">Khám phá   ·   Tuyển chọn   ·   Bài viết   ·   Bộ sưu tập   ·   [Smart Random]   ·   Thông báo</text>
+<rect x="20" y="124" width="860" height="90" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.6"/>
+<text x="38" y="150" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Highlighted Decision Card</text>
+<text x="44" y="172" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• CƠM TẤM SƯỜN BÌ CHẢ — Quanh KTX khu A · 32.000đ (&lt;35k) · Đang mở cửa đến 21:00</text>
+<text x="44" y="192" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Trích từ bộ sưu tập: &#x27;Ăn trưa nhanh&#x27; · Không bị lặp trong 5 ngày qua</text>
+<rect x="20" y="228" width="860" height="90" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.6"/>
+<text x="38" y="254" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Primary Decision Actions</text>
+<text x="44" y="276" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• [ CHỐT ĂN QUÁN NÀY! ] (Ghi lịch sử Cooldown + mở Chi tiết / Google Maps)</text>
+<text x="44" y="296" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• [ BỎ QUA &amp; QUAY TIẾP ] (Tạm loại quán này khỏi phiên quay hiện tại · Còn 7 ứng viên)</text>
+<rect x="20" y="332" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
+<text x="38" y="358" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Session Exclusion Tracker</text>
+<text x="44" y="380" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Đã bỏ qua trong phiên: 1 quán  |  Nút &#x27;Đặt lại danh sách đã bỏ qua&#x27; khi hết ứng viên</text>
+</svg>

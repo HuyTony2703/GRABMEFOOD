@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "Registered User" as User
+rectangle "Smart Context-Aware Random Module (CORE)" {
+  usecase "UC-RND-01: Select Target (Restaurant/Dish) & Source Scope" as R1
+  usecase "UC-RND-02: Apply Context Constraints (Area, Budget, Open Now)" as R2
+  usecase "UC-RND-03: Spin Smart Random (Deduplicate & Exclude Unavailable)" as R3
+  usecase "UC-RND-04: Skip & Re-roll (Session Temporary Exclude)" as R4
+  usecase "UC-RND-05: Confirm Choice & Apply History Cooldown (3-7 Days)" as R5
+  usecase "UC-RND-06: View Random History & Reset Cooldown" as R6
+}
+User --> R1
+User --> R2
+User --> R3
+R3 ..> R1 : <<include>>
+R3 ..> R2 : <<include>>
+R4 ..> R3 : <<extend>>
+R5 ..> R3 : <<extend>>
+User --> R6
+@enduml

@@ -1,0 +1,41 @@
+@startuml SmartRandom_RiskTree
+title Risk Tree (AND/OR) & Cut-Set Tree — GrabMeFood Smart Random (SE357 Bài 4)
+skinparam shadowing false
+
+rectangle "TOP RISK: Suggesting Unusable or Repeated Restaurant\n(Failure of G0: MealDecisionReachedQuickly)" as TOP #FEE2E2
+circle "OR" as OR1 #FEF08A
+
+rectangle "R1: Closed Restaurant Suggested" as R1 #FEF3C7
+rectangle "R2: Hidden/Deleted Shop Suggested" as R2 #FEF3C7
+rectangle "R3: Recently Eaten Shop Repeated" as R3 #FEF3C7
+rectangle "R4: Empty Pool Dead-end" as R4 #FEF3C7
+
+circle "AND" as AND1 #E0F2FE
+rectangle "L1: Shop spans midnight\n(18:00–02:00)" as L1
+rectangle "L2: Naive time check\n(now between open..close)" as L2
+
+rectangle "L3: Missing is_public=true\nfilter in query" as L3
+rectangle "L4: Cooldown check bypassed\nor history not logged" as L4
+rectangle "L5: Strict filters + No\n1-click Relax UI" as L5
+
+TOP <-- OR1
+OR1 <-- R1
+OR1 <-- R2
+OR1 <-- R3
+OR1 <-- R4
+
+R1 <-- AND1
+AND1 <-- L1
+AND1 <-- L2
+R2 <-- L3
+R3 <-- L4
+R4 <-- L5
+
+note bottom of TOP
+  Cut-Set Tree (CST) Minimal Cut Sets:
+  CS1 = {L1, L2}  -> Fix: UTC+7 Overnight comparator (CM1)
+  CS2 = {L3}      -> Fix: Hard is_public & deleted_at IS NULL guard (CM6)
+  CS3 = {L4}      -> Fix: random_histories + 3-7d cooldown filter (CM3)
+  CS4 = {L5}      -> Fix: Empty State + 1-click Relax / Reset (CM2)
+end note
+@enduml

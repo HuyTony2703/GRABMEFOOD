@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor Guest
+actor "Registered User" as User
+actor Admin
+Guest <|-- User
+User <|-- Admin
+rectangle "GrabMeFood System" {
+  usecase "Public Discovery, Search & Map" as S1
+  usecase "Authentication & Profile" as S2
+  usecase "Private Collections" as S3
+  usecase "Smart Context-Aware Random (CORE)" as S4
+  usecase "Community Comments & Notifications" as S5
+  usecase "Admin Catalog, Moderation & Accounts" as S6
+}
+Guest --> S1
+Guest --> S2
+User --> S3
+User --> S4
+User --> S5
+Admin --> S6
+@enduml

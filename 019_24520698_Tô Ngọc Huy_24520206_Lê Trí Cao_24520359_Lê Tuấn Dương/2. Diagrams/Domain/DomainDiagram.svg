@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="753" viewBox="0 0 940 753">
+<rect width="100%" height="100%" fill="#FAFDF9"/>
+<text x="470" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="19" font-weight="700" fill="#1B4332">Domain Model Diagram — GrabMeFood</text>
+<rect x="30" y="62" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="62" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="165" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Area</text>
+<text x="40" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- id: UUID</text>
+<text x="40" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- slug: String</text>
+<text x="40" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- name_vi / name_en: String</text>
+<line x1="30" y1="194" x2="300" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ groups Restaurants</text>
+<rect x="330" y="62" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="62" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="465" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Restaurant</text>
+<text x="340" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- name_vi/en, address, map_url</text>
+<text x="340" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- open_time, close_time (UTC+7)</text>
+<text x="340" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- budget_tier: LOW|MED|HIGH</text>
+<text x="340" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- is_public: Boolean</text>
+<line x1="330" y1="194" x2="600" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ has many Dishes</text>
+<text x="340" y="228" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ belongs to Areas</text>
+<rect x="630" y="62" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="62" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="765" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Dish</text>
+<text x="640" y="110" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- restaurant_id: UUID</text>
+<text x="640" y="126" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- name_vi / name_en: String</text>
+<text x="640" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- price_vnd: Int</text>
+<text x="640" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- is_public: Boolean</text>
+<line x1="630" y1="194" x2="900" y2="194" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="212" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ belongs to 1 Restaurant</text>
+<rect x="30" y="283" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="283" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="165" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Collection</text>
+<text x="40" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- owner_id: UUID</text>
+<text x="40" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- name: String (e.g. Trời mưa)</text>
+<text x="40" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- kind: restaurant | dish</text>
+<line x1="30" y1="415" x2="300" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ contains SavedItems</text>
+<text x="40" y="449" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ scopes Smart Random</text>
+<rect x="330" y="283" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="283" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="465" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">SavedItem</text>
+<text x="340" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- collection_id: UUID</text>
+<text x="340" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- target_kind, target_id</text>
+<text x="340" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- saved_at: Timestamptz</text>
+<line x1="330" y1="415" x2="600" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ preserves Unavailable marker</text>
+<text x="340" y="449" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ no FK to Catalog</text>
+<rect x="630" y="283" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="283" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="765" y="303" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">SmartRandomEngine (CORE)</text>
+<text x="640" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- sourceMode: ALL|COL|MANUAL</text>
+<text x="640" y="347" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- areaIds, budgetTiers</text>
+<text x="640" y="363" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- openNowOnly: Boolean</text>
+<text x="640" y="379" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- sessionExcludedIds: UUID[]</text>
+<line x1="630" y1="415" x2="900" y2="415" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ buildCandidatePool()</text>
+<text x="640" y="449" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ spin()</text>
+<text x="640" y="465" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ rerollWithExclude()</text>
+<rect x="30" y="504" width="270" height="195" rx="8" fill="#F0FFF4" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="30" y="504" width="270" height="30" rx="6" fill="#2D6A4F"/>
+<text x="165" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">RandomHistory (CORE)</text>
+<text x="40" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- user_id: UUID</text>
+<text x="40" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- target_kind, target_id</text>
+<text x="40" y="584" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- applied_constraints: JSONB</text>
+<text x="40" y="600" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- confirmed_at: Timestamptz</text>
+<line x1="30" y1="636" x2="300" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="40" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ enforces 3–7d Cooldown</text>
+<rect x="330" y="504" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="330" y="504" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="465" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Comment</text>
+<text x="340" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- author_id, parent_id</text>
+<text x="340" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- target_kind, target_id</text>
+<text x="340" y="584" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- body: String (1..2000)</text>
+<line x1="330" y1="636" x2="600" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="340" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ 1-level Reply</text>
+<text x="340" y="670" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ Cascade Delete</text>
+<rect x="630" y="504" width="270" height="195" rx="8" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.8"/>
+<rect x="630" y="504" width="270" height="30" rx="6" fill="#1B4332"/>
+<text x="765" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#FFFFFF">Notification</text>
+<text x="640" y="552" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- recipient_id, kind</text>
+<text x="640" y="568" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- message_vi/en, dedup_key</text>
+<text x="640" y="584" font-family="Consolas, monospace" font-size="10.5" fill="#222222">- read_at: Timestamptz</text>
+<line x1="630" y1="636" x2="900" y2="636" stroke="#B7E4C7" stroke-width="1.2"/>
+<text x="640" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ Realtime Push</text>
+<text x="640" y="670" font-family="Consolas, monospace" font-size="10.5" fill="#1B4332">+ 90-day Retention</text>
+</svg>

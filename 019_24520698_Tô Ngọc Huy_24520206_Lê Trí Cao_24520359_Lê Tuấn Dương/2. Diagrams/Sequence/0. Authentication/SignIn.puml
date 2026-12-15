@@ -1,0 +1,13 @@
+@startuml
+title Sequence Diagram — Sign In & Session Check
+participant "User"
+participant "React UI"
+participant "Supabase Auth"
+participant "PostgreSQL (RLS)"
+"User" -> "React UI": Enter Email/Pass or click Google
+"React UI" -> "Supabase Auth": signInWithPassword / OAuth
+"Supabase Auth" --> "React UI": Return JWT access_token
+"React UI" -> "PostgreSQL (RLS)": Check is_active() via account_states
+"PostgreSQL (RLS)" --> "React UI": Active = true (or Locked -> block)
+"React UI" --> "User": Redirect to previous page
+@enduml

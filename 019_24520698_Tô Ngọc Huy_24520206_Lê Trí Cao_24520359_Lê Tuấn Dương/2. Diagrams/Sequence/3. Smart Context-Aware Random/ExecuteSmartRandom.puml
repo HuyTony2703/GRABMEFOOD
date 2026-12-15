@@ -1,0 +1,16 @@
+@startuml
+title Sequence — Execute Smart Context-Aware Random (CORE)
+participant "User"
+participant "Random Studio UI"
+participant "Spring RandomService"
+participant "PostgreSQL (RLS)"
+"User" -> "Random Studio UI": Pick Scope (Collections) + Area + Budget + OpenNow + Cooldown
+"Random Studio UI" -> "Spring RandomService": POST /api/random/spin (JWT + Constraints + sessionExcludedIds)
+"Spring RandomService" -> "PostgreSQL (RLS)": Query saved_items JOIN restaurants/dishes (RLS owner)
+"PostgreSQL (RLS)" --> "Spring RandomService": Deduplicated available items matching Area, Budget, OpenNow
+"Spring RandomService" -> "PostgreSQL (RLS)": Query random_histories WHERE confirmed_at >= now() - cooldownDays
+"PostgreSQL (RLS)" --> "Spring RandomService": Recent cooldown target_ids
+"Spring RandomService" -> "Spring RandomService": Filter out Cooldown & sessionExcludedIds -> Uniform Pick
+"Spring RandomService" --> "Random Studio UI": 200 OK: Chosen Target + remainingCount
+"Random Studio UI" --> "User": Show Result Card (Chốt ăn / Bỏ qua & quay tiếp / Google Maps)
+@enduml

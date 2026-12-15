@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370">
+<rect width="100%" height="100%" fill="#F7F7F4"/>
+<rect x="20" y="16" width="860" height="44" rx="8" fill="#1B4332"/>
+<text x="42" y="43" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#FFFFFF">GrabMeFood · V-ADM-01 — Admin Catalog Management (Hours &amp; Budget)</text>
+<text x="860" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#D8F3DC">Admin | /quan-tri/noi-dung</text>
+<rect x="20" y="66" width="860" height="42" rx="6" fill="#FFFFFF" stroke="#D8DDD8"/>
+<text x="42" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
+<text x="200" y="92" font-family="Segoe UI, Arial" font-size="12" fill="#444444">Khám phá   ·   Tuyển chọn   ·   Bài viết   ·   Bộ sưu tập   ·   [Smart Random]   ·   Thông báo</text>
+<rect x="20" y="124" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
+<text x="38" y="150" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Restaurant &amp; Dish Table</text>
+<text x="44" y="172" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Filter Public/Hidden, Area, Budget Tier (&lt;35k / 35–70k / &gt;70k), Opening Hours (UTC+7)</text>
+<text x="44" y="192" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Actions: Create, Edit, Publish/Hide (no draft), Delete (with cascade confirmation dialog)</text>
+<rect x="20" y="228" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
+<text x="38" y="254" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Media Staging &amp; Validation</text>
+<text x="44" y="276" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Upload JPEG/PNG (&lt;= 5 MiB, &lt;= 20M px) to private staging -&gt; Spring validates -&gt; Publish</text>
+</svg>

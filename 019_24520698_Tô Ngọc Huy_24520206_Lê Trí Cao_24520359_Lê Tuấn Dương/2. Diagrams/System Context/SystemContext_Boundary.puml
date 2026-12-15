@@ -1,0 +1,39 @@
+@startuml SystemContext_Boundary
+title System Boundary, Context Boundary & Gray Zone — GrabMeFood (SE357 Bài 1–3 & Bài 5)
+skinparam shadowing false
+
+package "Irrelevant Environment (Out of Scope)" #F1F5F9 {
+  [Food Delivery / Shipper]
+  [Online Payment / E-Wallet]
+  [Restaurant POS / Inventory]
+}
+
+package "System Context (External Actors & Services)" #EFF6FF {
+  actor Guest
+  actor "Student / User" as User
+  actor Admin
+  cloud "Supabase Cloud\n(Auth, Data API, Storage, Realtime)" as Supa
+  cloud "Google Maps URL\n(External Directions)" as Maps
+  card "Decree 13/2023/ND-CP\n(Data Privacy)" as Law
+
+  package "Gray Zone (Future Release TBD)" #FEF3C7 {
+    [Group Spin / Vote]
+    [Weather-based Suggestion]
+  }
+
+  package "System Boundary: GrabMeFood Monolith" #ECFDF5 {
+    [Catalog & Search]
+    [Collections (Saved)]
+    [Smart Context-Aware Random\n(Core Focus)]
+    [Community Reviews & Notifications]
+    [Admin Moderation & Account Lock]
+  }
+}
+
+Guest --> [Catalog & Search]
+User --> [Smart Context-Aware Random\n(Core Focus)]
+User --> [Collections (Saved)]
+Admin --> [Admin Moderation & Account Lock]
+[Smart Context-Aware Random\n(Core Focus)] --> Supa
+[Smart Context-Aware Random\n(Core Focus)] ..> Maps : Open directions
+@enduml

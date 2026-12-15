@@ -1,0 +1,13 @@
+@startuml
+title Sequence — Confirm Choice & Activate Smart Cooldown
+participant "User"
+participant "Random Studio UI"
+participant "Spring RandomService"
+participant "PostgreSQL (RLS)"
+"User" -> "Random Studio UI": Click 'Chốt ăn quán/món này!'
+"Random Studio UI" -> "Spring RandomService": POST /api/random/confirm (targetId, constraints, rerollCount)
+"Spring RandomService" -> "PostgreSQL (RLS)": Verify target still public & INSERT into random_histories
+"PostgreSQL (RLS)" --> "Spring RandomService": 201 Created (Cooldown 3–7d active)
+"Spring RandomService" --> "Random Studio UI": Confirmed + Detail/Google Maps URL
+"Random Studio UI" --> "User": Show confirmation toast & open Detail / Maps
+@enduml

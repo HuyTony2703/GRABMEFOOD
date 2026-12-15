@@ -1,0 +1,13 @@
+@startuml
+title Activity — 1. Collection-Scoped Random Source Selection
+start
+:User opens Smart Random Studio (/random);
+:Select Target Type: Restaurant (Quán) or Dish (Món);
+if (Select Source Mode: All Saved / 1+ Collections / Manual Pick?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Load saved_items from chosen scope (e.g., 'Ăn trưa nhanh', 'Trời mưa');
+:Deduplicate target IDs appearing across multiple collections (BR-RND-04);
+:Filter out hidden/deleted targets (Unavailable) & display live pool count;
+stop
+@enduml

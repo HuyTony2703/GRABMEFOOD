@@ -1,0 +1,12 @@
+@startuml
+title Activity Diagram — Explore, Search & Filter Area
+start
+:User/Guest visits Home page (SSR public catalog);
+:Enter restaurant/dish keyword and/or select Area chip;
+:Query public restaurants & matching dishes via Data API;
+if (Results found?) then (Yes)
+else (No / Handle Edge Case)
+endif
+:Render restaurant cards (with matching dish tags) & open Detail + Google Maps;
+stop
+@enduml
