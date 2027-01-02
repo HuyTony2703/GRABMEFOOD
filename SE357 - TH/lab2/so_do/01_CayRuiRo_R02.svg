@@ -92,21 +92,21 @@
   <!-- 6 nút lá nguyên nhân gốc -->
   <rect x="28" y="332" width="172" height="92" rx="5" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
   <text x="114" y="352" text-anchor="middle" class="f s" style="fill:#7F1D1D;">A1 [Điểm hỏng đơn]</text>
-  <text x="114" y="370" text-anchor="middle" class="f xs">API /api/random chỉ đọc</text>
-  <text x="114" y="386" text-anchor="middle" class="f xs">saved_items mà KHÔNG</text>
-  <text x="114" y="402" text-anchor="middle" class="f xs">kiểm tra is_public</text>
+  <text x="114" y="370" text-anchor="middle" class="f xs">Xử lý chọn ngẫu nhiên chỉ</text>
+  <text x="114" y="386" text-anchor="middle" class="f xs">đọc LuuMuc mà KHÔNG</text>
+  <text x="114" y="402" text-anchor="middle" class="f xs">kiểm trangThaiCongKhai</text>
 
   <rect x="208" y="332" width="172" height="92" rx="5" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
   <text x="294" y="352" text-anchor="middle" class="f s" style="fill:#7F1D1D;">A2 [Điểm hỏng đơn]</text>
-  <text x="294" y="370" text-anchor="middle" class="f xs">Lưu sẵn tên/payload</text>
-  <text x="294" y="386" text-anchor="middle" class="f xs">quán trong saved_items</text>
+  <text x="294" y="370" text-anchor="middle" class="f xs">Lưu sẵn tên/chi tiết</text>
+  <text x="294" y="386" text-anchor="middle" class="f xs">quán trong LuuMuc</text>
   <text x="294" y="402" text-anchor="middle" class="f xs">làm lộ mục đã ẩn</text>
 
   <rect x="398" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
   <text x="484" y="352" text-anchor="middle" class="f s">B1 (AFTER)</text>
   <text x="484" y="370" text-anchor="middle" class="f xs">Admin ẩn/xóa quán sau</text>
-  <text x="484" y="386" text-anchor="middle" class="f xs">khi SV mở trang</text>
-  <text x="484" y="402" text-anchor="middle" class="f xs">/random</text>
+  <text x="484" y="386" text-anchor="middle" class="f xs">khi người dùng mở</text>
+  <text x="484" y="402" text-anchor="middle" class="f xs">trang chọn ngẫu nhiên</text>
 
   <rect x="582" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
   <text x="668" y="352" text-anchor="middle" class="f s">B2 (NO)</text>
@@ -117,8 +117,8 @@
   <rect x="774" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
   <text x="860" y="352" text-anchor="middle" class="f s">C1 (Trạng thái)</text>
   <text x="860" y="370" text-anchor="middle" class="f xs">Admin ẩn quán cha</text>
-  <text x="860" y="386" text-anchor="middle" class="f xs">nhưng giữ cờ is_public</text>
-  <text x="860" y="402" text-anchor="middle" class="f xs">riêng của món = true</text>
+  <text x="860" y="386" text-anchor="middle" class="f xs">nhưng giữ riêng món</text>
+  <text x="860" y="402" text-anchor="middle" class="f xs">ở trạng thái CongKhai</text>
 
   <rect x="958" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
   <text x="1044" y="352" text-anchor="middle" class="f s">C2 (LESS)</text>
@@ -130,5 +130,5 @@
   <rect x="28" y="444" width="1102" height="72" rx="4" fill="#FAFAFA" stroke="#333" stroke-dasharray="5,3"/>
   <text x="44" y="466" class="f s">PHÂN TÍCH TẬP CẮT (CUT SETS) VÀ BIỆN PHÁP ĐỐI PHÓ DDP (CM1 → REQ-N-01):</text>
   <text x="44" y="486" class="f x">• 4 tập cắt tối tiểu: {{A1}, {A2}, {B1, B2}, {C1, C2}}. Trong đó A1 và A2 là hai ĐIỂM HỎNG ĐƠN (chỉ 1 nguyên nhân đủ gây sự cố) cần chặn đầu tiên.</text>
-  <text x="44" y="504" class="f x">• Biện pháp CM1 (sinh REQ-N-01): không lưu payload ẩn trong saved_items (chặn A2); tái kiểm is_public của cả Quán và Quán cha lúc đọc &amp; POST /api/random (chặn A1, B2, C2).</text>
+  <text x="44" y="504" class="f x">• Biện pháp CM1 (sinh REQ-N-01): không lưu dữ liệu chi tiết mục ẩn trong LuuMuc (chặn A2); tái kiểm trangThaiCongKhai của Quán &amp; Quán cha lúc đọc và chọn ngẫu nhiên (chặn A1, B2, C2).</text>
 </svg>

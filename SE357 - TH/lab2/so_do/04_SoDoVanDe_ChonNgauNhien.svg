@@ -89,10 +89,10 @@
   <ellipse cx="424" cy="390" rx="242" ry="54" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.5" stroke-dasharray="6,3"/>
   <text x="424" y="370" text-anchor="middle" class="f s" style="fill:#1B5E20;">Yêu cầu (REQ-05..08, REQ-19, REQ-N-01..02)</text>
   <text x="424" y="388" text-anchor="middle" class="f xs">Chỉ gợi ý ngẫu nhiên đồng đều từ mục đã lưu khả dụng (khử trùng đa bộ),</text>
-  <text x="424" y="404" text-anchor="middle" class="f xs">tái kiểm is_public của Quán &amp; Quán cha; chặn tài khoản bị khóa (HTTP 401);</text>
+  <text x="424" y="404" text-anchor="middle" class="f xs">tái kiểm trangThaiCongKhai của Quán &amp; Quán cha; chặn tài khoản khóa (HTTP 401);</text>
   <text x="424" y="420" text-anchor="middle" class="f xs">cập nhật trạng thái PhienRandom và báo rỗng nếu không còn ứng viên hợp lệ.</text>
 
-  <!-- Liên kết chuẩn Jackson: tham chiếu NguoiDung (B, không mũi tên), ràng buộc HoSoCaNhan (X, có mũi tên), tham chiếu DanhMucQuanMon (X, không mũi tên) -->
+  <!-- Liên kết chuẩn Jackson: tham chiếu NguoiDung (B), ràng buộc HoSoCaNhan (X), tham chiếu DanhMucQuanMon (X) -->
   <path d="M 248,354 L 116,250" fill="none" stroke="#1B365D" stroke-width="1.35" stroke-dasharray="5,3"/>
   <text x="150" y="314" text-anchor="middle" class="f i halo" style="fill:#1B365D;">tham chiếu</text>
 
@@ -104,10 +104,10 @@
 
   <!-- Hộp hiện tượng chia sẻ a, b, c -->
   <rect x="38" y="458" width="772" height="94" rx="4" fill="#F8FAFC" stroke="#888"/>
-  <text x="50" y="476" class="f xs"><tspan class="s">a:</tspan> ND ! {chonLoaiVaNguon, bamQuay, moChiTietVaBanDo, chonLaiNguon}  ·  May ! {hienThiKetQua, baoTrangThaiRong, baoTuChoi}</text>
-  <text x="50" y="495" class="f xs"><tspan class="s">b:</tspan> May ! {docLuuMuc, kiemTrangThaiTK, capNhatPhien}  ·  HoSoCaNhan ! {dsLuuMuc, trangThaiTK}</text>
-  <text x="50" y="514" class="f xs"><tspan class="s">c:</tspan> May ! {taiKiemCongKhai}  ·  DanhMucQuanMon ! {dsKhaDung}  (Ký hiệu A ! x: miền A điều khiển hiện tượng x)</text>
-  <text x="50" y="536" class="f i">Ghi chú: nhanUngVienKhaDung và traKetQuaQuay là bước xử lý nội bộ của PhanMemGrabMeFood (khớp Event Trace Hình 3.3–3.4).</text>
+  <text x="48" y="476" class="f xs"><tspan class="s">a:</tspan> ND ! {chonLoaiVaNguon, bamQuay, moChiTietVaBanDo, chonLaiNguon, dongTrang} · May ! {hienThiKetQua, baoTrangThaiRong, baoTuChoi}</text>
+  <text x="48" y="495" class="f xs"><tspan class="s">b:</tspan> May ! {docLuuMuc, kiemTrangThaiTK, capNhatPhien}  ·  HoSoCaNhan ! {dsLuuMuc, trangThaiTK}</text>
+  <text x="48" y="514" class="f xs"><tspan class="s">c:</tspan> May ! {taiKiemCongKhai}  ·  DanhMucQuanMon ! {dsKhaDung}  (Ký hiệu A ! x: miền A điều khiển hiện tượng x)</text>
+  <text x="48" y="536" class="f i">Ghi chú: nhanUngVienKhaDung và traKetQuaQuay là bước xử lý nội bộ của PhanMemGrabMeFood (khớp Event Trace Hình 3.3–3.4).</text>
 
   <!-- Khung phải: Đối chiếu Khung chuẩn Hành vi ra lệnh -->
   <rect x="842" y="48" width="374" height="518" rx="5" fill="#FAFAFA" stroke="#555"/>

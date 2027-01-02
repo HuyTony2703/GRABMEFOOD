@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="564" viewBox="0 0 1140 564">
   <defs>
     <marker id="m3k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
@@ -36,8 +36,8 @@
     </style>
   </defs>
 
-  <rect width="1140" height="540" fill="#FFF"/>
-  <rect x="8" y="8" width="1124" height="524" fill="#FFF" stroke="#222"/>
+  <rect width="1140" height="564" fill="#FFF"/>
+  <rect x="8" y="8" width="1124" height="548" fill="#FFF" stroke="#222"/>
   <text x="570" y="32" text-anchor="middle" class="f t">SƠ ĐỒ NGỮ CẢNH PHIÊN BẢN 2 — HỆ THỐNG GRABMEFOOD (REQ-01..REQ-24, REQ-N-01, REQ-N-02)</text>
 
   <!-- Trung tâm hệ thống -->
@@ -52,7 +52,7 @@
   <text x="425" y="244" class="f x">• Quản trị Catalog, ảnh staging→public &amp; khóa/xóa TK</text>
   <line x1="425" y1="262" x2="715" y2="262" stroke="#BBB" stroke-dasharray="3,2"/>
   <text x="425" y="282" class="f i">Đã chốt VX-01..VX-04 (X-04, X-06, DDP, AHP):</text>
-  <text x="425" y="300" class="f i">+ REQ-N-01 (tái kiểm is_public), REQ-N-02 (khóa P3)</text>
+  <text x="425" y="300" class="f i">+ REQ-N-01 (tái kiểm trangThaiCongKhai), REQ-N-02 (P3)</text>
   <text x="425" y="318" class="f i">− Hoãn REQ-15, REQ-16 sang Phiên bản 2</text>
 
   <!-- Tác nhân con người bên trái -->
@@ -118,10 +118,11 @@
   <text x="827" y="357" text-anchor="middle" class="f i">duongDanAnhCongKhai</text>
 
   <!-- Ghi chú phạm vi và thay đổi so với BTH01 -->
-  <rect x="34" y="392" width="1072" height="122" rx="4" fill="#FAFAFA" stroke="#111" stroke-dasharray="5,3"/>
+  <rect x="34" y="392" width="1072" height="148" rx="4" fill="#FAFAFA" stroke="#111" stroke-dasharray="5,3"/>
   <text x="48" y="414" class="f s">NGOÀI PHẠM VI (Out-of-Scope): Đặt bàn, đặt món, giao hàng, thanh toán, chấm điểm 5 sao (X-04), người dùng tự đăng quán (X-04), scrape Google Maps/Michelin.</text>
   <text x="48" y="436" class="f s">HOÃN SANG RELEASE 2 (theo X-06, CM3 &amp; AHP): Lọc ngân sách/giờ mở cửa bán khuya, chống lặp 3–7 ngày, bỏ qua phiên, quay theo bộ (REQ-15); Quay nhóm &amp; thời tiết (REQ-16).</text>
   <text x="48" y="458" class="f s">Thay đổi so với Sơ đồ ngữ cảnh BTH01:</text>
   <text x="48" y="478" class="f x">1. Chốt đủ 4 vùng xám (VX-01..VX-04); bổ sung giao diện DichVuStorage (staging → public) và cơ chế tái kiểm / biên nhận (REQ-N-01, REQ-N-02).</text>
   <text x="48" y="498" class="f x">2. Loại bỏ hộp "Quán ăn địa phương" khỏi giao diện trực tiếp của sơ đồ v2 vì đã chốt VX-02 (chỉ QuanTriVien biên tập danh mục, chủ quán không tương tác trực tiếp phần mềm).</text>
+  <text x="48" y="520" class="f x">3. Rút 2 hộp "Quy trình nghiệp vụ liên quan" và "Tài liệu quy định &amp; Ràng buộc pháp lý" (Hình 2.1 BTH01) khỏi ranh giới ngữ cảnh to-be (chuyển sang Mục 2.4 Ràng buộc chung).</text>
 </svg>

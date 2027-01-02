@@ -21,6 +21,9 @@
     <marker id="m6open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
     </marker>
+    <marker id="m6open_ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#8A5A00" stroke-width="1.5"/>
+    </marker>
     <style>
       .f{font-family:"Times New Roman",Times,serif;fill:#111;}
       .t{font-size:15px;font-weight:bold;}
@@ -59,7 +62,7 @@
   <line x1="92" y1="330" x2="107" y2="354" stroke="#111" stroke-width="1.5"/>
   <text x="92" y="372" text-anchor="middle" class="f s">NguoiDung</text>
 
-  <!-- Mũi tên kế thừa NguoiDung -> KhachVangLai -->
+  <!-- Kế thừa: NguoiDung -> KhachVangLai và QuanTriVien -> NguoiDung (khớp RLS repo) -->
   <line x1="92" y1="266" x2="92" y2="190" stroke="#111" stroke-width="1.4" marker-end="url(#m6tri)"/>
 
   <circle cx="92" cy="536" r="13" fill="#FFF" stroke="#111" stroke-width="1.5"/>
@@ -68,6 +71,8 @@
   <line x1="92" y1="584" x2="77" y2="608" stroke="#111" stroke-width="1.5"/>
   <line x1="92" y1="584" x2="107" y2="608" stroke="#111" stroke-width="1.5"/>
   <text x="92" y="626" text-anchor="middle" class="f s">QuanTriVien</text>
+
+  <line x1="92" y1="520" x2="92" y2="380" stroke="#111" stroke-width="1.4" marker-end="url(#m6tri)"/>
 
   <!-- Tác nhân hệ thống ngoài bên phải -->
   <rect x="1018" y="96" width="166" height="64" fill="#FFF" stroke="#111" stroke-width="1.4"/>
@@ -93,7 +98,7 @@
 
   <ellipse cx="412" cy="272" rx="164" ry="28" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.8"/>
   <text x="412" y="268" text-anchor="middle" class="f s" style="fill:#1B5E20;">UC-04: Chọn ngẫu nhiên quán/món</text>
-  <text x="412" y="284" text-anchor="middle" class="f xs">(Toàn bộ khử trùng / Tự tích chọn)</text>
+  <text x="412" y="284" text-anchor="middle" class="f xs">(Toàn bộ đã lưu / Tự chọn mục đã lưu)</text>
 
   <ellipse cx="412" cy="356" rx="154" ry="25" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.5"/>
   <text x="412" y="352" text-anchor="middle" class="f s" style="fill:#8A5A00;">UC-05: Xử lý trạng thái rỗng</text>
@@ -109,40 +114,36 @@
   <text x="412" y="550" text-anchor="middle" class="f s">UC-08: Quản trị Catalog, ảnh staging,</text>
   <text x="412" y="566" text-anchor="middle" class="f xs">ẩn/xóa quán-món &amp; xóa bình luận</text>
 
-  <ellipse cx="412" cy="614" rx="164" ry="24" fill="#FFF" stroke="#111" stroke-width="1.4"/>
-  <text x="412" y="610" text-anchor="middle" class="f s">UC-09: Khóa/mở/xóa tài khoản (P3)</text>
-  <text x="412" y="626" text-anchor="middle" class="f xs">&amp; gửi thông báo hệ thống</text>
+  <ellipse cx="412" cy="618" rx="164" ry="24" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <text x="412" y="614" text-anchor="middle" class="f s">UC-09: Khóa/mở/xóa tài khoản (P3)</text>
+  <text x="412" y="630" text-anchor="middle" class="f xs">&amp; gửi thông báo hệ thống</text>
 
   <!-- UC-03 trung tâm xác thực bên phải -->
   <ellipse cx="814" cy="346" rx="136" ry="34" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.8"/>
   <text x="814" y="341" text-anchor="middle" class="f s" style="fill:#1B365D;">UC-03: Đăng ký, đăng nhập, xác thực</text>
   <text x="814" y="358" text-anchor="middle" class="f xs">&amp; kiểm tra trạng thái khóa TK</text>
 
-  <!-- Liên kết tác nhân (nét liền) -->
+  <!-- Liên kết tác nhân (nét liền; QuanTriVien kế thừa NguoiDung -> kế thừa KhachVangLai nên thừa hưởng UC-01..07) -->
   <line x1="112" y1="118" x2="248" y2="118" stroke="#111" stroke-width="1.3"/>
-  <!-- KhachVangLai -> UC-03 (đăng ký / đăng nhập / khôi phục MK, hành lang y=160 sạch) -->
   <polyline points="112,134 226,160 668,160 790,312" fill="none" stroke="#111" stroke-width="1.3"/>
 
-  <!-- NguoiDung -> UC-02, UC-04, UC-06, UC-07 (kế thừa UC-01 & UC-03 từ KhachVangLai) -->
   <line x1="112" y1="296" x2="248" y2="198" stroke="#111" stroke-width="1.3"/>
   <line x1="112" y1="308" x2="248" y2="272" stroke="#111" stroke-width="1.3"/>
   <line x1="112" y1="322" x2="258" y2="428" stroke="#111" stroke-width="1.3"/>
   <line x1="112" y1="334" x2="258" y2="490" stroke="#111" stroke-width="1.3"/>
 
-  <!-- QuanTriVien -> UC-08, UC-09 và UC-03 (đăng nhập quản trị, hành lang đáy y=652 sạch) -->
   <line x1="112" y1="564" x2="248" y2="554" stroke="#111" stroke-width="1.3"/>
-  <line x1="112" y1="578" x2="248" y2="614" stroke="#111" stroke-width="1.3"/>
-  <polyline points="112,592 226,652 894,652 894,374" fill="none" stroke="#111" stroke-width="1.3"/>
+  <line x1="112" y1="578" x2="248" y2="618" stroke="#111" stroke-width="1.3"/>
 
-  <!-- Liên kết hệ thống ngoài (nét liền; UC-04 mở chi tiết qua UC-01 trước khi gọi GoogleMaps) -->
+  <!-- Liên kết hệ thống ngoài -->
   <line x1="604" y1="118" x2="1018" y2="118" stroke="#111" stroke-width="1.3"/>
   <line x1="950" y1="346" x2="1018" y2="346" stroke="#111" stroke-width="1.3"/>
-  <polyline points="576,614 992,614 992,364 1018,364" fill="none" stroke="#111" stroke-width="1.3"/>
+  <polyline points="576,618 992,618 992,364 1018,364" fill="none" stroke="#111" stroke-width="1.3"/>
   <line x1="576" y1="554" x2="1018" y2="546" stroke="#111" stroke-width="1.3"/>
 
   <!-- Quan hệ <<extend>> và <<include>> -->
-  <line x1="412" y1="331" x2="412" y2="302" stroke="#8A5A00" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#m6o)"/>
-  <text x="412" y="320" text-anchor="middle" class="f i halo" style="fill:#8A5A00;">&lt;&lt;extend&gt;&gt; [soUngVien == 0]</text>
+  <line x1="412" y1="331" x2="412" y2="302" stroke="#8A5A00" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#m6open_ext)"/>
+  <text x="412" y="320" text-anchor="middle" class="f i halo" style="fill:#8A5A00;">&lt;&lt;extend&gt;&gt; [soUngVien == 0 || soHopLe == 0]</text>
 
   <line x1="576" y1="198" x2="736" y2="316" stroke="#1B365D" stroke-width="1.25" stroke-dasharray="5,3" marker-end="url(#m6open)"/>
   <text x="648" y="254" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">&lt;&lt;include&gt;&gt;</text>
@@ -159,6 +160,6 @@
   <line x1="576" y1="544" x2="786" y2="380" stroke="#1B365D" stroke-width="1.25" stroke-dasharray="5,3" marker-end="url(#m6open)"/>
   <text x="684" y="463" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">&lt;&lt;include&gt;&gt;</text>
 
-  <line x1="576" y1="600" x2="834" y2="380" stroke="#1B365D" stroke-width="1.25" stroke-dasharray="5,3" marker-end="url(#m6open)"/>
-  <text x="720" y="482" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">&lt;&lt;include&gt;&gt;</text>
+  <line x1="576" y1="604" x2="834" y2="380" stroke="#1B365D" stroke-width="1.25" stroke-dasharray="5,3" marker-end="url(#m6open)"/>
+  <text x="720" y="484" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">&lt;&lt;include&gt;&gt;</text>
 </svg>

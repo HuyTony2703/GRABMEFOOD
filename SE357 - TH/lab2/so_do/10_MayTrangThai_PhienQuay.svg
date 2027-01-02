@@ -59,7 +59,7 @@
 
   <rect x="1028" y="232" width="224" height="68" rx="14" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.8"/>
   <text x="1140" y="260" text-anchor="middle" class="f s">DangXuLyQuay</text>
-  <text x="1140" y="280" text-anchor="middle" class="f i">(Tái kiểm TK &amp; is_public)</text>
+  <text x="1140" y="280" text-anchor="middle" class="f i">(Tái kiểm TK &amp; trangThaiCongKhai)</text>
 
   <rect x="466" y="274" width="212" height="68" rx="14" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.8"/>
   <text x="572" y="302" text-anchor="middle" class="f s">DanhSachRong</text>
@@ -124,7 +124,7 @@
 
   <!-- Hộp kiểm tra tính xác định và đồng bộ -->
   <rect x="34" y="554" width="1232" height="62" rx="4" fill="#FAFAFA" stroke="#333" stroke-dasharray="5,3"/>
-  <text x="48" y="574" class="f s">Kiểm tra tính xác định (5 guard loại trừ lẫn nhau) &amp; Khớp 1-1 với ER + Event Trace + Code thật:</text>
+  <text x="48" y="574" class="f s">Kiểm tra tính xác định (5 guard loại trừ lẫn nhau) &amp; Đối chiếu ER, Event Trace:</text>
   <text x="48" y="592" class="f xs">• Từ DangTaiUngVien (nhanUngVienKhaDung): [soUngVien &gt; 0] vs [soUngVien == 0] rời nhau &amp; phủ kín.  • Từ DangXuLyQuay (traKetQuaQuay): 3 nhánh guard rời nhau &amp; phủ kín (gồm cả Tự chọn = [] → soHopLe == 0).</text>
   <text x="48" y="608" class="f xs">• 7/7 giá trị trạng thái khớp 1-1 PhienRandom.trangThai trong ER (Hình 3.1) · 7/7 sự kiện vòng đời (chonLoaiVaNguon, nhanUngVienKhaDung, bamQuay, traKetQuaQuay, moChiTietVaBanDo, chonLaiNguon, dongTrang) khớp Event Trace.</text>
 </svg>

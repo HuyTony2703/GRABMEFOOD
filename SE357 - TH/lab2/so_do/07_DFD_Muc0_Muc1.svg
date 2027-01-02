@@ -42,7 +42,7 @@
 
   <!-- DFD Mức 0 -->
   <rect x="24" y="48" width="1212" height="148" rx="5" fill="#FAFAFA" stroke="#555"/>
-  <text x="40" y="68" class="f s">DFD Mức 0 (Ngữ cảnh tiến trình P1 — khớp 100% luồng biên với Mức 1)</text>
+  <text x="40" y="68" class="f s">DFD Mức 0 (Ngữ cảnh tiến trình P1 — cân bằng luồng biên với Mức 1)</text>
 
   <rect x="52" y="90" width="160" height="68" fill="#FFF" stroke="#111" stroke-width="1.5"/>
   <text x="132" y="129" text-anchor="middle" class="f s">NguoiDung</text>
@@ -69,7 +69,7 @@
 
   <!-- DFD Mức 1 -->
   <rect x="24" y="210" width="1212" height="486" rx="5" fill="#FFF" stroke="#555"/>
-  <text x="40" y="232" class="f s">DFD Mức 1 (5 tiến trình con 1.1–1.5, 4 kho dữ liệu D1–D4 đều có cả ghi và đọc, cân bằng 100% với Mức 0)</text>
+  <text x="40" y="232" class="f s">DFD Mức 1 (5 tiến trình con 1.1–1.5, 4 kho dữ liệu D1–D4 đều có cả ghi và đọc, cân bằng với Mức 0)</text>
 
   <!-- Tác nhân ngoài Mức 1 -->
   <rect x="44" y="308" width="132" height="68" fill="#FFF" stroke="#111" stroke-width="1.5"/>
@@ -113,7 +113,7 @@
   <line x1="176" y1="592" x2="394" y2="592" stroke="#111" stroke-width="1.5"/>
   <line x1="176" y1="628" x2="394" y2="628" stroke="#111" stroke-width="1.5"/>
   <line x1="176" y1="592" x2="176" y2="628" stroke="#111" stroke-width="1.5"/>
-  <text x="285" y="615" text-anchor="middle" class="f s">D1 | TaiKhoan &amp; TrangThaiTK</text>
+  <text x="285" y="615" text-anchor="middle" class="f s">D1 | TaiKhoan &amp; trangThaiTK</text>
 
   <line x1="454" y1="592" x2="660" y2="592" stroke="#111" stroke-width="1.5"/>
   <line x1="454" y1="628" x2="660" y2="628" stroke="#111" stroke-width="1.5"/>
@@ -159,7 +159,7 @@
   <text x="1030" y="646" text-anchor="middle" class="f i halo">bienNhanThaoTac</text>
 
   <polyline points="944,574 944,478" fill="none" stroke="#991B1B" stroke-width="1.25" marker-end="url(#m7r)"/>
-  <text x="952" y="532" class="f i halo" style="fill:#991B1B;">capNhatTrangThai</text>
+  <text x="952" y="532" class="f i halo" style="fill:#991B1B;">capNhatCongKhai</text>
 
   <polyline points="810,574 810,514 696,514 696,478" fill="none" stroke="#991B1B" stroke-width="1.25" marker-end="url(#m7r)"/>
   <text x="756" y="507" text-anchor="middle" class="f i halo" style="fill:#991B1B;">dauKhongKhaDung (KN)</text>
