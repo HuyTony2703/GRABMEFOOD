@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kịch bản 15 phút — GrabMeFood (SE357 · Nhóm 19)</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --card: #FFFFFF;
+    --red: #BD2333;
+    --red-soft: #FDEEEF;
+    --ink: #1E242B;
+    --slate: #2C3E50;
+    --green: #1E6B52;
+    --green-soft: #EBF5EF;
+    --amber: #B4690E;
+    --amber-soft: #FDF5E6;
+    --muted: #5A6470;
+    --border: #E2DDD5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink); color: #fff;
+    border-bottom: 3px solid var(--red);
+    padding: 10px 20px;
+  }
+  .top-row {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+  }
+  .title-block strong { font-size: 16px; display: block; }
+  .title-block span { font-size: 12px; color: #C7CFD8; }
+  .timer-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 10px;
+  }
+  .clock {
+    font-size: 22px; font-weight: 800; color: #F6D78F;
+    font-variant-numeric: tabular-nums; min-width: 68px; text-align: center;
+  }
+  .clock-sub { font-size: 11.5px; color: #DDE3EA; max-width: 185px; line-height: 1.2; }
+  button {
+    font-family: inherit; font-weight: 700; font-size: 12.5px;
+    border: none; border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  }
+  .b-red { background: var(--red); color: #fff; }
+  .b-ghost { background: rgba(255,255,255,0.15); color: #fff; }
+  .b-light { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+  .b-light.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  main { max-width: 1060px; margin: 18px auto 40px; padding: 0 18px; }
+
+  /* Top mode tabs */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    align-items: center; justify-content: space-between;
+  }
+  .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Progress strip */
+  .slide-pills {
+    display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px;
+    margin-bottom: 16px;
+  }
+  .sp {
+    text-align: center; padding: 6px 2px; border-radius: 7px;
+    background: #fff; border: 1px solid var(--border);
+    font-size: 11.5px; font-weight: 700; color: var(--slate); cursor: pointer;
+  }
+  .sp.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .sp.demo { border-color: var(--red); color: var(--red); }
+  .sp.demo.active { background: var(--red); color: #fff; }
+
+  /* Focus Card (1 slide at a time — super clean!) */
+  .stage {
+    background: var(--card); border: 1px solid var(--border);
+    border-top: 5px solid var(--red); border-radius: 16px;
+    padding: 24px 28px; box-shadow: 0 4px 18px rgba(30,36,43,0.06);
+  }
+  .stage-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 10px;
+  }
+  .tag {
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .t-num { background: var(--red); color: #fff; }
+  .t-time { background: #EEF2F6; color: var(--slate); }
+  .t-sp { background: var(--green-soft); color: var(--green); }
+  .stage h1 { margin: 4px 0 16px; font-size: 22px; color: var(--ink); line-height: 1.3; }
+
+  .cue-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+  }
+  .mini-box {
+    border-radius: 10px; padding: 11px 14px; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--bg);
+  }
+  .mini-box strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .mini-box.point { border-color: #E7B8BD; background: var(--red-soft); }
+  .mini-box.point strong { color: var(--red); }
+  .mini-box.src { border-color: #B9DCCB; background: var(--green-soft); }
+  .mini-box.src strong { color: var(--green); }
+
+  .spoken {
+    background: #FFFFFF; border: 1.5px solid #D9D3CA; border-radius: 12px;
+    padding: 18px 22px; font-size: 17px; line-height: 1.72; color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .spoken p { margin: 0 0 12px; }
+  .spoken p:last-child { margin-bottom: 0; }
+  .cues-ul { font-size: 16.5px; margin: 0; padding-left: 22px; line-height: 1.7; }
+  .cues-ul li { margin-bottom: 8px; }
+
+  .trans {
+    background: var(--amber-soft); border: 1px solid #EBD0A0;
+    border-radius: 10px; padding: 11px 15px; font-size: 14px;
+  }
+  .trans strong { color: var(--amber); }
+
+  .nav-arrows {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+
+  /* Demo & QA sections */
+  .section-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 24px; margin-top: 18px;
+  }
+  .section-card h2 { margin: 0 0 12px; font-size: 18px; color: var(--red); }
+  .demo-row {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px;
+  }
+  .demo-row:last-child { border-bottom: none; }
+  .demo-row input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--red); flex-shrink: 0; }
+  .demo-row.done { opacity: 0.45; text-decoration: line-through; }
+  details {
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 9px; overflow: hidden;
+  }
+  summary {
+    padding: 11px 15px; font-weight: 700; font-size: 14.5px; cursor: pointer;
+    background: var(--bg); color: var(--ink);
+  }
+  details[open] summary { background: var(--green-soft); color: var(--green); border-bottom: 1px solid var(--border); }
+  .qa-a { padding: 11px 15px; font-size: 14px; background: #fff; }
+
+  .hidden { display: none !important; }
+  @media (max-width: 780px) {
+    .slide-pills { grid-template-columns: repeat(8, 1fr); }
+    .cue-strip { grid-template-columns: 1fr; }
+    .spoken { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div class="title-block">
+      <strong>Kịch bản 15 phút — GrabMeFood (SE357 · Nhóm 19)</strong>
+      <span>16 slides thoáng · ~1816 từ văn nói + 3p15 Demo · Dùng phím ◀ ▶ để chuyển slide</span>
+    </div>
+    <div class="timer-wrap">
+      <div class="clock" id="clock">00:00</div>
+      <div class="clock-sub" id="clockSub">Mục tiêu: 15:00 (nói thực ~16–18p)</div>
+      <button class="b-red" id="bStart">▶ Bắt đầu</button>
+      <button class="b-ghost" id="bPause">⏸ Dừng</button>
+      <button class="b-ghost" id="bReset">↺ Reset</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <div class="tab-group">
+      <button class="b-light active" id="viewSlide">1. Kịch bản từng Slide</button>
+      <button class="b-light" id="viewDemo">2. Runbook Demo (3p15)</button>
+      <button class="b-light" id="viewQA">3. Phòng thủ Vấn đáp (8 câu)</button>
+    </div>
+    <div class="tab-group">
+      <button class="b-light active" id="modeFull">Lời nói tự nhiên</button>
+      <button class="b-light" id="modeCue">Gạch ý cầm tay</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: ONE SLIDE AT A TIME -->
+  <section id="panelSlide">
+    <div class="slide-pills" id="pills"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <!-- VIEW 2: LIVE DEMO RUNBOOK -->
+  <section id="panelDemo" class="section-card hidden">
+    <h2>Runbook Demo trực tiếp — http://127.0.0.1:4173/ (3 phút 15 giây)</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">Mở sẵn 2 cửa sổ Chrome: <b>User</b> (bên trái) &amp; <b>Admin</b> (bên phải). Tick từng bước khi diễn tập:</p>
+    <div id="demoList"></div>
+  </section>
+
+  <!-- VIEW 3: Q&A -->
+  <section id="panelQA" class="section-card hidden">
+    <h2>Phòng thủ Vấn đáp — 8 câu thầy hay xoáy nhất</h2>
+    <div id="qaList"></div>
+  </section>
+</main>
+
+<script>
+const SLIDES = [{"num": 1, "part": "Mở đầu", "speaker": "Huy", "start": 0, "end": 40, "time": "00:00 – 00:40 (40s)", "title": "Trang bìa — GrabMeFood & Tinh thần Kỹ nghệ yêu cầu", "point_at": "Chỉ ảnh giao diện thật GrabMeFood bên phải & thanh lộ trình 5 phần ở giữa.", "evidence": "Trang bìa chuẩn đồ án SE357.R12 · Nhóm 19 (Huy – Cao – Dương).", "script": ["Em chào thầy và các bạn. Em là Tô Ngọc Huy, đại diện Nhóm 19 cùng Lê Trí Cao và Lê Tuấn Dương trình bày đồ án môn SE357: GrabMeFood — Cẩm nang ẩm thực và Chọn ngẫu nhiên từ mục đã lưu.", "Kế thừa nền cẩm nang SE104, trong 15 phút tới nhóm trình bày trọn 5 bước Kỹ nghệ yêu cầu để chứng minh: mọi chi tiết của chức năng Chọn ngẫu nhiên đều có bằng chứng thật, có truy vết và được đo đạc rõ ràng."], "cues": ["Chào thầy, giới thiệu Nhóm 19 (Huy – Cao – Dương).", "Dự án Brownfield từ SE104 → 5 phần chứng minh xây đúng hệ thống (getting the right system).", "Sợi chỉ đỏ xuyên suốt: quy trình tạo ra và kiểm chứng chức năng Random."], "transition": "Đầu tiên, vì sao trên nền cẩm nang đã có, nhóm lại chọn làm chức năng Chọn ngẫu nhiên? Mời thầy xem số liệu thực tế."}, {"num": 2, "part": "Phần 1 · Hiện trạng", "speaker": "Huy", "start": 40, "end": 90, "time": "00:40 – 01:30 (50s)", "title": "Hiện trạng System-as-is: Bằng chứng 16,5 phút chốt bữa", "point_at": "Chỉ 2 thanh dài nhất trên biểu đồ Q4 (43,8% và 31,2%) rồi chỉ hộp đen góc phải (16,5 phút · 31,4%).", "evidence": "Quan sát 25 nhóm SV (05/12/2026) · Khảo sát 32 SV hợp lệ (03–07/12/2026) · Thực địa 35 quán (06/12/2026).", "script": ["Nền SE104 đã có cẩm nang và lưu bộ sưu tập nhưng chưa có Chọn ngẫu nhiên. Sinh viên thường lưu trung bình 22 quán rải rác trên TikTok và Google Maps, còn vòng quay ngoài thì phải nhập tay lại từng quán.", "Đo thực địa ở BTH01 trên 25 nhóm sinh viên giờ trưa: mất trung bình 16,5 phút mới chốt được bữa ăn. Trên biểu đồ khảo sát 32 sinh viên, 43,8% chọn phân vân và 31,2% chọn nhầm quán đóng hoặc bị ẩn — chiếm tới 75%. Thực địa 35 quán quanh Làng ĐH cũng ghi nhận 31,4% quán đổi giá hoặc nghỉ sớm đột xuất."], "cues": ["SE104 chưa có Random; SV lưu TB ~22 quán rải rác TikTok (50%) & Maps (31,2%).", "Bằng chứng: 16,5 phút chốt bữa (25 nhóm); 43,8% phân vân + 31,2% quán đóng/ẩn = 75%.", "Thực địa 35 quán: 31,4% quán đổi giá/nghỉ sớm không báo trước."], "transition": "Từ các số liệu đó, nhóm tách rõ phạm vi RE và đặt mục tiêu đo lường cho hệ thống mới."}, {"num": 3, "part": "Phần 1 · Tư duy RE", "speaker": "Huy", "start": 90, "end": 135, "time": "01:30 – 02:15 (45s)", "title": "Phân tách 3 vùng Jackson & 4 Mục tiêu đo được (WHY–WHAT–WHO)", "point_at": "Chỉ khung xanh 'Phạm vi RE' (Thế giới + Vùng chung) tách khỏi khung xám (Máy), rồi quét 4 thẻ MT-01..04 bên dưới.", "evidence": "Mô hình Jackson (Bài 1–3, slide 7) · BTH01 Bảng 2.2 & Mục 2.3.", "script": ["Theo mô hình Jackson trong Bài 1–3, Kỹ nghệ yêu cầu chỉ tập trung Thế giới vấn đề và Vùng chung — ví dụ 31,4% quán nghỉ sớm là Thuộc tính miền ngoài đời thực. Tên bảng SQL, cột is_public hay mã HTTP nằm ở vùng Máy móc, được tách riêng để tránh Đặc tả thừa.", "Trả lời WHY–WHAT–WHO, nhóm chốt 4 mục tiêu đo được bên dưới: chọn quán tối đa 2 phút ở ít nhất 80% người mới; 0% quay trúng mục chưa lưu hay bị ẩn; cô lập 100% dữ liệu A–B và khóa phiên cũ trong 5 giây; vận hành 0 đồng trên gói miễn phí."], "cues": ["RE chỉ chạm Thế giới & Vùng chung; không nhét bảng SQL/API vào yêu cầu (tránh Overspecification).", "31,4% quán đổi giờ/giá = Thuộc tính miền (Dom).", "4 mục tiêu: ≤ 2 phút · 0% sai/ẩn · 100% cô lập A–B & khóa ≤ 5s · 0 đồng/tháng."], "transition": "4 mục tiêu này được khoanh phạm vi cụ thể trên Sơ đồ ngữ cảnh phiên bản 2."}, {"num": 4, "part": "Phần 1 · Ranh giới", "speaker": "Huy", "start": 135, "end": 180, "time": "02:15 – 03:00 (45s)", "title": "Sơ đồ ngữ cảnh v2: 2 Ranh giới & Chốt 4 Vùng xám (t1 → t2)", "point_at": "Chỉ hộp giữa (Ranh giới hệ thống) vs 6 hộp xung quanh (Bối cảnh), rồi chỉ bảng 4 Vùng xám và hộp vàng bên phải.", "evidence": "Sơ đồ ngữ cảnh v2 (BTH02 Hình 2.1) · Lập luận thỏa mãn Bài 1–3 (slide 42).", "script": ["Trên Sơ đồ ngữ cảnh v2, hộp giữa là Ranh giới hệ thống gồm 5 miền nghiệp vụ, còn 6 hộp xung quanh là Ranh giới bối cảnh. So với BTH01, nhóm chốt gọn 4 Vùng xám: đưa đăng nhập Email/Google và cơ chế chỉ Admin biên tập vào Bản 1, đồng thời bỏ tương tác trực tiếp với Chủ quán.", "Hai vùng xám VX-03 (lọc giá, giờ bán khuya, chống lặp) và VX-04 (quay nhóm) được Hoãn sang Bản 2. Theo lập luận SofReq, Asm, Dom suy ra SysReq: vì Dom có 31,4% quán đổi giờ/giá mà không có giả định chủ quán tự cập nhật, nên lọc cứng sẽ làm gãy mục tiêu tin cậy MT-02."], "cues": ["2 ranh giới rõ: Hệ thống (hộp giữa) vs Bối cảnh (6 khối ngoài, đã bỏ hộp Chủ quán).", "Chốt 4 Vùng xám: VX-01, VX-02 vào Bản 1 · VX-03, VX-04 Hoãn Bản 2.", "Lập luận SofReq, Asm, Dom ⊨ SysReq giải thích gốc rễ việc Hoãn lọc giờ/giá."], "transition": "Vậy quy trình nhóm đi lấy yêu cầu thực tế gồm những bước nào để đảm bảo không tự bịa?"}, {"num": 5, "part": "Phần 2 · Quy trình", "speaker": "Huy", "start": 180, "end": 230, "time": "03:00 – 03:50 (50s)", "title": "Quy trình Khai thác 4 bước (3 nguồn × 3 tầng tri thức Kano)", "point_at": "Quét từ Bước 1 → Bước 4 (chỉ rõ Đầu vào → Kỹ thuật → Đầu ra) rồi chỉ dải Kano dưới cùng.", "evidence": "Bài giảng Bài 4 (slide 10, 34, 50, 54) · BTH01 Mục 2–5 (32 REQ thô → 26 REQ-v2).", "script": ["Đây là quy trình 4 bước khai thác yêu cầu nhóm chạy ở BTH01, phủ đủ 3 nguồn của Pohl & Rupp: 10 bên liên quan, 6 tài liệu nền như Nghị định 13/2023 và hạn mức Supabase, cùng hệ thống sẵn có SE104 và Michelin Guide.", "Bước 1 đọc tài liệu và tái sử dụng Cây NFR cùng chuyển vị miền Giữ/Sửa/Bỏ; Bước 2 lọc 6 bên liên quan trực tiếp theo Ảnh hưởng × Tiếp cận; Bước 3 kết hợp 6 kỹ thuật thực địa thuộc cả hai nhóm Hiện vật và Bên liên quan; Bước 4 tổng hợp 32 REQ thô thành 26 REQ-v2, phủ đủ 3 tầng tri thức Kano: Hiển nhiên, Được nói ra và Gây thích thú."], "cues": ["4 bước mạch lạc: Tài liệu & Tái sử dụng → 10 Stakeholder → 6 kỹ thuật thực địa → 26 REQ-v2 (0% tự nghĩ).", "Đủ 3 nguồn Pohl–Rupp & 2 nhóm kỹ thuật (Hiện vật + Bên liên quan).", "Phủ đủ 3 tầng Kano: Hiển nhiên · Được nói ra · Gây thích thú."], "transition": "Mời thầy xem trực tiếp các bằng chứng sống mà nhóm thu được ở Bước 3."}, {"num": 6, "part": "Phần 2 · Bằng chứng #1", "speaker": "Huy", "start": 230, "end": 285, "time": "03:50 – 04:45 (55s)", "title": "Bằng chứng Phỏng vấn 3 vai trò & Khảo sát 32 SV ('Muốn ≠ Cần')", "point_at": "Chỉ 3 hộp trích dẫn phỏng vấn phía trên (nhấn tên, ngày & xác nhận 24h) rồi chỉ biểu đồ 5 thanh bên dưới.", "evidence": "Phụ lục A BTH01 (3 biên bản PV-01..03 xác nhận 24h) · Phụ lục C Bảng C.2 (32/34 phiếu hợp lệ).", "script": ["Phía trên là trích dẫn từ 3 cuộc phỏng vấn 3 vai trò sau 2 vòng tập Role-play, cả 3 biên bản đều được xác nhận trong 24 giờ: sinh viên Minh Quân cần quay 2 chế độ và tách Quán/Món; biên tập viên Ngọc Anh yêu cầu chỉ Admin đăng quán, giữ dấu Không còn khả dụng và chặn phiên khóa; chủ quán Phạm Văn Hùng cảnh báo quán bình dân rất hay nghỉ sớm và đổi giá.", "Đối chiếu biểu đồ khảo sát 32 phiếu hợp lệ bên dưới — đã chạy thử 3 bạn và nhờ Nhóm 18 rà soát — thấy rất rõ câu 'Khách MUỐN chưa chắc là điều họ CẦN': sinh viên PV-01 muốn chấm 5 sao và lọc giờ/giá, nhưng 71,9% lại ngại sao ảo, 84,4% yêu cầu báo rỗng rõ ràng, và 31,4% quán đổi giờ/giá ngoài thực địa."], "cues": ["3 biên bản phỏng vấn thật (Quân SV, Ngọc Anh Biên tập, Hùng Chủ quán) đều xác nhận trong 24h.", "Khảo sát 14 câu (thử 3 SV + Nhóm 18 rà + 2 cặp kiểm nhất quán → 32 hợp lệ).", "'Muốn ≠ Cần': 71,9% ngại sao ảo · 84,4% báo rỗng rõ · 91,2% (4,56/5) ủng hộ Random từ mục đã lưu."], "transition": "Ngoài phỏng vấn và khảo sát, các yêu cầu ẩn còn lộ ra rất rõ khi nhóm chạy Card sort, Storyboard và Wireframe."}, {"num": 7, "part": "Phần 2 · Bằng chứng #2", "speaker": "Huy", "start": 285, "end": 335, "time": "04:45 – 05:35 (50s)", "title": "Storyboard 6 khung, Wireframe bỏ đi & Hạn chế thực nghiệm", "point_at": "Chỉ ảnh Storyboard (trên trái) & Wireframe (dưới trái), đọc nhanh 4 phát hiện bên phải và hộp vàng hạn chế.", "evidence": "BTH01 Bảng 4.5 (Card sort 18 thẻ × 3 người), Hình 4.1 (Storyboard), Hình 4.3 & Bảng 4.8 (Wireframe 11/12/2026).", "script": ["Bên trái là Storyboard 6 khung và Wireframe bỏ đi nhóm cho 2 người dùng thật chạy thử ở BTH01. Bốn yêu cầu mới lộ ra ngay từ đây: Card sort làm rõ lỗi nhầm Tuyển chọn với Bộ sưu tập nên tách 2 nhãn; Storyboard thêm bộ đếm và nút Chọn tất cả; khi thử Wireframe, bạn Đạt khựng 4 giây ở nút 'Tất cả đã lưu' nên thêm chú thích tự khử trùng đa bộ; chị Ngọc Anh lo Wi-Fi KTX yếu trắng bản đồ nên thêm vùng thay thế mở Google Maps.", "Nhóm cũng ghi nhận thẳng hạn chế: 84,4% mẫu khảo sát là sinh viên Làng ĐH và wireframe bỏ đi có 5 hạn chế không đo được hiệu năng, bảo mật hay tranh chấp đồng thời."], "cues": ["4 yêu cầu sinh trực tiếp từ thử nghiệm: tách nhãn (Card sort), bộ đếm (Storyboard), khử trùng & fallback Maps (Wireframe).", "Công bố trung thực: lệch mẫu (84,4% Làng ĐH) + 5 hạn chế wireframe bỏ đi."], "transition": "Toàn bộ mâu thuẫn và rủi ro ghi ở LOG-01 được nhóm mang sang giai đoạn Đánh giá và Thống nhất bằng định lượng."}, {"num": 8, "part": "Phần 3A · Rủi ro & DDP", "speaker": "Huy", "start": 335, "end": 390, "time": "05:35 – 06:30 (55s)", "title": "6 Xung đột, Cây rủi ro R-02 (Điểm hỏng đơn) & DDP NASA", "point_at": "Chỉ 2 hộp đỏ A1, A2 trên Cây rủi ro R-02 (trái) → chỉ cột xanh S1 (72,8%) & cột đỏ S6 (Vượt NS) trên biểu đồ DDP (phải).", "evidence": "Excel BTH02 (392 công thức sống, 0 lỗi · Sheet 1–3) · Bài giảng Bài 4 Phần C.", "script": ["Sang BTH02 — toàn bộ tính trên Excel 392 công thức sống — nhóm giải 6 xung đột từ ma trận 12×12 theo đúng 3 loại: va chạm thuật ngữ, xung đột mạnh và xung đột yếu kèm điều kiện biên.", "Về rủi ro, R-02 có Exposure cao nhất là 6,25 — quay trúng quán bị ẩn/xóa. Cây rủi ro bên trái chỉ thẳng 2 điểm hỏng đơn A1 và A2 nên nhóm chọn biện pháp CM1 chặn trực tiếp (RRL 0,570). Biểu đồ DDP bên phải áp dụng công thức hiệu quả gộp 1 trừ tích (1 trừ Reduction) trong ngân sách 30 giờ: loại S6 vì vượt 8 giờ, chọn tập tối ưu S1 giảm 72,8% tổng Loss và sinh trực tiếp 2 yêu cầu mới REQ-N-01 và REQ-N-02."], "cues": ["392 công thức sống Excel · Giải 6 xung đột (Thuật ngữ / Mạnh / Yếu + Điều kiện biên).", "Cây rủi ro R-02 (6,25) → tập cắt lộ 2 điểm hỏng đơn A1, A2 → chọn CM1.", "DDP 30h (1−Π(1−r)): loại S6 vượt NS, chọn S1 (-72,8% Loss) → sinh REQ-N-01 & REQ-N-02."], "transition": "Với danh sách yêu cầu đã có biện pháp bảo vệ, nhóm chọn phương án kỹ thuật D-01 và xếp ưu tiên bằng AHP."}, {"num": 9, "part": "Phần 3A · Phương án & AHP", "speaker": "Huy", "start": 390, "end": 440, "time": "06:30 – 07:20 (50s)", "title": "Quyết định D-01 (Độ nhạy ±0,10) & Ưu tiên hóa AHP 7×7", "point_at": "Chỉ 3 vùng màu xanh/lam/đỏ trên Đồ thị AHP bên trái, rồi chỉ bảng D-01 (P3 = 0,890) góc trên phải.", "evidence": "Excel BTH02 (Sheet 4_PhuongAn_DoNhay & 5_AHP — Saaty 1–3–5–7–9, CR < 0,1).", "script": ["Ở góc trên phải là quyết định D-01 cho cơ chế khóa tài khoản: chấm 5 tiêu chí NFR, phương án P3 kết hợp Auth Admin với DB/RLS đạt 0,890 và luôn xếp hạng nhất khi thử độ nhạy cộng trừ 0,10.", "Bên trái là Đồ thị AHP 7×7 thang lẻ Saaty 1–3–5–7–9 với CR Giá trị 0,0547 và CR Chi phí 0,0315 đều dưới 0,1. Hai tia phân vùng chỉ rõ: 4 yêu cầu lõi nằm vùng Làm trước — đứng đầu giá trị là REQ-05 Random (39,2%); Bình luận 1 cấp làm sau; còn REQ-15 (0,15) và REQ-16 (0,06) Hoãn sang Release 2. Em xin mời bạn Lê Trí Cao tiếp tục."], "cues": ["D-01: P3 Kết hợp Auth + DB/RLS = 0,890, giữ #1 ở độ nhạy ±0,10.", "AHP Saaty 1–3–5–7–9: CR = 0,0547 & 0,0315 (< 0,1).", "Làm trước: REQ-05 (#1 GT 39,2%), 01, 04, 09 · Làm sau: REQ-10 · Hoãn R2: REQ-15 (0,15), REQ-16 (0,06)."], "transition": "Bàn giao cho Cao: 'Mời Cao trình bày cách nhóm chuyển các yêu cầu đã thống nhất sang Tài liệu RD chuẩn IEEE-830.'"}, {"num": 10, "part": "Phần 3B · Đặc tả & SCR", "speaker": "Cao", "start": 440, "end": 485, "time": "07:20 – 08:05 (45s)", "title": "Đặc tả NL có Kỷ luật (IEEE Std-830) & Bảng quyết định SCR", "point_at": "Chỉ ví dụ sửa câu nháp (đỏ → xanh) bên trái, rồi chỉ 4 cột luật R1..R4 bên phải.", "evidence": "Bài giảng Bài 5 (slide 7–15) · BTH02 RD Mục 3.1–3.2 (Bảng quyết định 2³ = 8 cột).", "script": ["Cảm ơn Huy. Em là Lê Trí Cao. Khi lập tài liệu RD theo IEEE Std-830, nhóm áp dụng kỷ luật ngôn ngữ tự nhiên ở Bài 5: đặt Thuật ngữ v2 trước khi dùng, gom theo 1 tiêu chí duy nhất là 5 miền nghiệp vụ, và tách câu nháp mơ hồ bên trái thành từng câu một ý, dùng 'sẽ' kèm Fit Criterion đo được.", "Với luật lọc ứng viên Random gồm 3 điều kiện C1, C2, C3, nhóm lập đủ bảng 2 mũ 3 bằng 8 cột và gộp chuẩn SCR thành 4 luật R1 đến R4 bên phải — phủ kín 1+1+2+4 bằng 8 trường hợp, trong đó R4 từ chối tài khoản bị khóa bằng HTTP 401."], "cues": ["Sửa câu nháp mơ hồ → 1 câu 1 ý, 'sẽ' bắt buộc, Fit Criterion đo được; 1 tiêu chí phân nhóm (5 miền).", "Bảng quyết định SCR 2³=8 → 4 luật (R1 ứng viên · R2 ngoài phạm vi · R3 loại cứng · R4 HTTP 401)."], "transition": "Từ đặc tả văn bản và bảng quyết định đó, nhóm triển khai sang 3 kịch bản và bộ sơ đồ đa khung nhìn."}, {"num": 11, "part": "Phần 3B · Mô hình hóa", "speaker": "Cao", "start": 485, "end": 535, "time": "08:05 – 08:55 (50s)", "title": "Bộ sơ đồ đa khung nhìn & Máy trạng thái PhienRandom", "point_at": "Chỉ trực tiếp các trạng thái và 5 điều kiện canh [guard] trên Máy trạng thái PhienRandom, rồi lướt nhanh 5 thẻ dưới.", "evidence": "BTH02 RD (11 cặp sơ đồ .svg/.png đồng bộ) · Bài giảng Bài 5 (slide 25–63).", "script": ["Từ 3 kịch bản mức Thế giới — Tích cực, Bất thường và Phản — nhóm dựng trọn 5 khung nhìn đồng bộ: Sơ đồ vấn đề khung Hành vi ra lệnh; Sơ đồ ER 12 thực thể khớp 1-1 với 15 bảng Supabase RLS; 9 Use Case có đủ include và extend; DFD mức 0–1 cân bằng 100%; Event Trace 5 lifeline và Activity 4 làn có Fork/Join.", "Trọng tâm phía trên là Máy trạng thái PhienRandom: đủ 7 trạng thái danh từ/tính từ, có 5 điều kiện canh guard đôi một loại trừ để đảm bảo tất định, và phủ trọn vết cả kịch bản chính lẫn ngoại lệ ẩn quán."], "cues": ["5 khung nhìn đồng bộ: Vấn đề (Hành vi ra lệnh) → ER 12 thực thể → 9 UC → DFD 0–1 → ET 5 lifeline & Activity 4 làn.", "Máy trạng thái PhienRandom: 7 trạng thái danh từ/tính từ, 5 guard loại trừ (tất định), phủ trọn vết ET."], "transition": "Vậy nhóm kiểm tra thế nào để chắc chắn các sơ đồ không đá nhau, và quản lý thay đổi yêu cầu ra sao?"}, {"num": 12, "part": "Phần 3C · Nhất quán & Thay đổi", "speaker": "Cao", "start": 535, "end": 585, "time": "08:55 – 09:45 (50s)", "title": "Kiểm chứng 6 luật (5 lỗi thật), Đặc tả hình thức & Change Log", "point_at": "Chỉ hộp xanh trên phải (5 lỗi thật đã sửa), hộp vàng dưới phải (3 chỗ cần Đặc tả hình thức), rồi chỉ bảng Change Log bên trái.", "evidence": "BTH02 RD Mục 4.1–4.2 · GrabMeFood QA.xlsx (12 lỗi) · Bài 1–3 slide 55 & Bài 5 slide 64.", "script": ["Nhóm chạy kiểm chứng (Verification) theo 6 luật nhất quán ở Bài 5 và tự sửa 5 lỗi thật: bổ sung BienNhanThaoTac, khoaChongTrung, BiTuChoi_Loi vào ER; tách đủ 5 lifeline trên Event Trace; đồng bộ 7/7 sự kiện và cân bằng DFD 0–1. Do sơ đồ là đặc tả bán hình thức, nhóm khoanh rõ 3 điểm trọng yếu cần đặc tả hình thức và test tự động: cô lập A–B & khóa 5 giây, race ẩn quán và bảo vệ admin cuối.", "Bên trái là Change Log với 1 mã định danh thống nhất: thêm REQ-N-01, N-02 từ DDP; chuẩn hóa tách nhãn, bỏ 5 sao; và Hoãn REQ-15, 16 để tránh chức năng 'ma'. Em xin mời bạn Lê Tuấn Dương tiếp tục."], "cues": ["Verification (6 luật): tự bắt & sửa 5 lỗi thật (ER thiếu BienNhan/BiTuChoi_Loi, tách 5 lifeline ET, cân bằng DFD).", "Sơ đồ là bán hình thức → 3 chỗ trọng yếu cần Đặc tả hình thức (A–B/khóa, race ẩn quán, admin cuối).", "Change Log: +2 Thêm (DDP) · ~2 Nhóm sửa · ×2 Hoãn R2, ghi rõ tác động lên sơ đồ & code."], "transition": "Bàn giao cho Dương: 'Mời Dương trình bày Ma trận truy vết trên giao diện thật và chạy Demo trực tiếp.'"}, {"num": 13, "part": "Phần 4 · Truy vết Web", "speaker": "Dương", "start": 585, "end": 635, "time": "09:45 – 10:35 (50s)", "title": "Truy vết hai chiều gắn trực tiếp Ảnh giao diện thật GrabMeFood", "point_at": "Chỉ lần lượt 4 ảnh thật từ trái sang phải — nhấn đặc biệt nhãn 'No longer available' trên ảnh 2 và bộ đếm '0/2 Select all' trên ảnh 3.", "evidence": "Ảnh giao diện thật web GrabMeFood (019.../3. Designs/) · BTH02 Bảng 4.9.", "script": ["Cảm ơn Cao. Em là Lê Tuấn Dương. Trên màn hình là 4 ảnh chụp web GrabMeFood thật gắn thẳng mã REQ và nguồn khách hàng.", "Từ trái sang phải: trang Khám phá đáp ứng REQ-01, 02; Bộ sưu tập đáp ứng REQ-04, 08, 14 tách Quán/Món và hiện rõ thẻ 'No longer available' khi quán bị ẩn; hai ảnh phải là phân hệ Random — đủ 2 chế độ kèm bộ đếm và kết quả đã tái kiểm công khai từ REQ-N-01. Toàn bộ 16 REQ Bản 1 đều đã hiện thực, chỉ 2 mục Hoãn nằm đúng danh mục."], "cues": ["4 ảnh thật gắn thẳng [Mã REQ · Nguồn]: Khám phá → Bộ sưu tập (có No longer available) → Random Chọn (bộ đếm) → Random Kết quả.", "100% tính năng demo có REQ; chỉ REQ-15, 16 nằm ở mục Hoãn Release 2."], "transition": "Ngay bây giờ em xin chiếu nhanh 2 kịch bản demo rồi chuyển sang trình duyệt chạy thật."}, {"num": 14, "part": "Phần 4 · DEMO THẬT", "speaker": "Dương", "start": 635, "end": 830, "time": "10:35 – 13:50 (3p15)", "title": "Demo trực tiếp 2 kịch bản trên GrabMeFood (http://127.0.0.1:4173/)", "point_at": "Chiếu slide 15 giây → Alt+Tab sang Chrome (2 cửa sổ User & Admin) chạy tuần tự Kịch bản 1 (2p) → Kịch bản 2 (1p).", "evidence": "Web thật chạy local Spring Boot (:8080) + Vite SSR (:4173) nối Supabase Cloud thật.", "script": ["Em sẽ demo đúng 2 kịch bản trong 3 phút, vừa bấm vừa đọc mã REQ: Kịch bản 1 đi từ tìm món, lưu 1 quán vào 2 bộ tới quay Random 2 chế độ và mở Google Maps; Kịch bản 2 cho Admin ẩn quán để kiểm dấu Không còn khả dụng, thử trạng thái rỗng và kiểm chứng khóa tài khoản HTTP 401.", "[CHUYỂN SANG CHROME — THAO TÁC THEO RUNBOOK 7 BƯỚC DƯỚI ĐÂY, GIỮ GỌN ≤ 3 PHÚT!]"], "cues": ["15 giây giới thiệu 2 luồng → Alt+Tab sang Chrome (mở sẵn User & Admin).", "Luồng 1 (~2p): Tìm món [REQ-01] → Lưu 1 quán vào 2 bộ [REQ-04,14] → /random Toàn bộ (khử trùng) & Tự chọn (bộ đếm) → Mở chi tiết [REQ-05,06] → Lướt bình luận 1 cấp [REQ-10].", "Luồng 2 (~1p): Admin ẩn quán → User nhận chuông + 'Không còn khả dụng' + quay không trúng [REQ-08, N-01] → Bỏ chọn hết hiện rỗng [REQ-07] → Nhắc/test khóa TK HTTP 401 [REQ-12,20,N-02]."], "transition": "Quay lại slide: 'Vừa rồi là chứng minh trực quan. Để khẳng định hệ thống đạt chuẩn cả FR lẫn NFR bằng số liệu chứ không cảm tính, mời thầy xem Slide 15.'"}, {"num": 15, "part": "Phần 5 · Đo NFR", "speaker": "Dương", "start": 830, "end": 875, "time": "13:50 – 14:35 (45s)", "title": "Kết quả đo kiểm FR/NFR theo Fit Criteria & 5 Giới hạn minh bạch", "point_at": "Chỉ nhanh 3 dòng xanh (Tin cậy 0%, Bảo mật 100%, Chi phí 0đ), rồi dành 20 giây chỉ khung đỏ bên phải.", "evidence": "Hồ sơ nghiệm thu GRAB-10 (07/12/2026) tại docs/evidence/grab10-integration-2026-12-07/.", "script": ["Đối chiếu Fit Criteria với hồ sơ GRAB-10 ngày 07/12/2026 trên Supabase Cloud: Chức năng đạt 198/198 Maven, 170+8 Vitest và 45/45 kiểm tích hợp. NFR Tin cậy đạt 0% gợi ý sai (43/43 lifecycle, 27/27 journey). Bảo mật cô lập A–B chặn 100% và khóa phiên cũ HTTP 401 đạt 17/17 trong 5 giây. Khả dụng đạt 632+125 check trên 4 viewport không tràn ngang; chi phí 0 đồng với CSDL 13,56 MB trên 500 MB.", "Bên phải là 5 giới hạn nhóm công bố trung thực: Google OAuth và hộp thư SMTP chưa E2E thật; tranh chấp admin cuối mới chạy trên PostgreSQL local; chưa load test 100 người dùng và chưa bấm giờ đại trà REQ-18; contrast kiểm heuristic; và chưa bật Cron hay deploy public."], "cues": ["Đo theo Fit Criteria (GRAB-10): FR 198+178 · Tin cậy 0% sai (43/43) · Bảo mật A–B 100% & JWT 17/17 · A11y 632+125 · 0đ (DB 13,56 MB).", "Công bố thẳng 5 giới hạn: SMTP/OAuth E2E · race local · load test 100 user & bấm giờ thật · contrast heuristic · chưa Cron/deploy."], "transition": "Cuối cùng, em xin chốt lại mức độ đạt mục tiêu và 3 bài học RE của nhóm."}, {"num": 16, "part": "Phần 5 · Tổng kết", "speaker": "Dương", "start": 875, "end": 900, "time": "14:35 – 15:00 (25s)", "title": "Tổng kết 4 Mục tiêu, 3 Bài học RE & Lộ trình Release 2", "point_at": "Chỉ 4 huy hiệu mục tiêu phía trên và 3 gạch bài học RE bên trái.", "evidence": "Tổng hợp BTH01, BTH02, GRAB-10 & Nhật ký đổi vai 3 đợt Nhóm 19.", "script": ["Tóm lại: nhóm đạt 100% đo kiểm ở MT-02, MT-03, MT-04 và hoàn thành trọn vẹn MT-01 trên web thật. Ba bài học lớn nhất là: khai thác thật chặn sớm ý tưởng sai; kiểm nhất quán sớm rẻ hơn sửa muộn; và biết Hoãn có căn cứ qua DDP/AHP giúp Release 1 gọn sạch ở chi phí 0 đồng.", "Phần trình bày của Nhóm 19 đến đây là kết thúc. Em cảm ơn thầy và các bạn đã lắng nghe, mời thầy đặt câu hỏi phản biện ạ!"], "cues": ["Chốt 4 mục tiêu MT-01..04 + 3 bài học RE + lộ trình Release 2 (REQ-15, 16).", "Cảm ơn thầy và mời đặt câu hỏi (kết thúc đẹp ở mốc 15:00 — nói thực tế ~16–17p)."], "transition": "Sẵn sàng mở Excel BTH02 (công thức sống) & trình duyệt app để trả lời câu hỏi vấn đáp."}];
+const DEMO = [["Luồng 1 · Tích cực", "B1 [REQ-01, 02 · PV-01, PV-03]", "Ở trang chủ (/), tìm theo tên món & lọc khu vực Làng ĐH → mở 1 quán (/quan/:slug), chỉ danh sách món, nhãn tham khảo & nút 'Xem trên Google Maps'."], ["Luồng 1 · Tích cực", "B2 [REQ-03, 04, 14 · KS-Q13, Card sort]", "Đăng nhập tài khoản User (nhấn mạnh: quay về đúng trang cũ, không tự gửi) → vào 'Đã lưu' (/bo-suu-tap), chỉ rõ nhãn tách với 'Tuyển chọn'; lưu CÙNG 1 QUÁN vào 2 bộ loại Quán."], ["Luồng 1 · Tích cực", "B3 [REQ-05, 06 · PV-01, KS-Q5c/11, Storyboard]", "Vào 'Random' (/random) → chọn Loại 'Quán' → chạy 'Toàn bộ đã lưu' (nói rõ: tự khử trùng quán lưu 2 bộ) → sang 'Tự chọn mục đã lưu' (chỉ bộ đếm selected/total & nút 'Chọn tất cả') → bấm 'Bắt đầu random' → bấm 'Mở trang chi tiết'."], ["Luồng 1 · Tích cực", "B4 [REQ-10, 11, 13 · PV-02, KS-Q7]", "Lướt nhanh phần bình luận 1 cấp (chỉ rõ KHÔNG có chấm 5 sao), chuông thông báo và nút đổi song ngữ English / Tiếng Việt."], ["Luồng 2 · Ngoại lệ", "NL1 [REQ-08, 09, N-01 · DDP R-02/CM1]", "Chuyển cửa sổ Admin (/quan-tri) → bấm Ẩn quán vừa lưu → quay lại cửa sổ User: chỉ chuông Realtime sáng, mở /bo-suu-tap thấy đúng nhãn 'Không còn khả dụng' (0 lộ nội dung ẩn), quay /random không bao giờ trúng quán đó. (Nhớ bật Công khai lại sau demo!)"], ["Luồng 2 · Ngoại lệ", "NL2 [REQ-07 · KS-Q10 84,4% & UC-05]", "Ở 'Tự chọn mục đã lưu', bấm 'Xóa tất cả' (0 mục chọn) rồi bấm 'Bắt đầu random' → chỉ thông báo 'Không có mục đã lưu khả dụng. Hãy lưu/chọn mục rồi thử lại.' — tuyệt đối không quay bừa quán ngoài."], ["Luồng 2 · Phản", "P1 [REQ-12, 20, N-02 · D-01/P3]", "Trình bày/chạy thử khóa tài khoản test (hoặc dẫn chứng log locked 17/17): phiên đang mở sẵn gọi /api/random lập tức bị chặn HTTP 401 (Data API 403), nhưng quay ra trang công khai vẫn đọc được như khách."]];
+const QA = [["1. Yêu cầu này từ đâu ra? Ai nói hay nhóm tự nghĩ?", "100% trong 26 REQ-v2 đều có nguồn thật: 12 REQ từ 3 biên bản phỏng vấn đã xác nhận trong 24h (Nguyễn Minh Quân – SV KTX B 04/12, Trần Thị Ngọc Anh – Biên tập 05/12, Phạm Văn Hùng – Chủ quán 06/12); 4 REQ từ khảo sát 32 SV hợp lệ (sau lọc 2 phiếu mâu thuẫn) & quan sát 60p/35 quán; 3 REQ từ Card sort/Storyboard/Wireframe; 5 REQ từ Brainstorming & Tái sử dụng tri thức (có kiểm chứng Giữ/Sửa/Bỏ); và 2 REQ mới (REQ-N-01, N-02) sinh từ DDP Tập S1."], ["2. Vì sao khảo sát Q9 sinh viên chấm 4,28/5 cho lọc giờ/giá mà nhóm lại Hoãn sang Release 2?", "Dựa trên 3 bằng chứng: (1) Chủ quán PV-03 & thực địa 35 quán chứng minh 31,4% quán bình dân đổi giá/nghỉ sớm đột xuất (Thuộc tính miền Dom), mà gói 0đ không có chủ quán tự cập nhật; (2) Nếu lọc cứng sẽ kích hoạt rủi ro R-01 (Exposure 4,30) gây mất uy tín; (3) Trên AHP thang lẻ Saaty 1–3–5–7–9, REQ-15 chỉ có tỷ số GT/CP = 0,15 (REQ-16 = 0,06). Vì vậy nhóm Hoãn có căn cứ định lượng qua X-06, CM3 và AHP."], ["3. Tại sao không làm chấm điểm 5 sao (Rating) và không quay theo 1 bộ sưu tập?", "Khảo sát Q7 cho thấy 71,9% sinh viên không cần chấm 5 sao vì ngại sao ảo và 59,4% tin nhận xét chữ (đồng thuận với PV-02, PV-03 → X-04). Còn Random Bản 1 chốt 2 chế độ gọn nhất cho 78,1% người dùng điện thoại là Toàn bộ (tự khử trùng đa bộ) và Tự chọn kèm bộ đếm (DEC-046); quay theo từng bộ được xếp vào REQ-15 Hoãn Release 2."], ["4. Trong quá trình làm yêu cầu có thay đổi không? Thay đổi kéo theo sửa những gì?", "Có, ghi rõ tại Change Log (Slide 12): Thêm mới REQ-N-01, N-02 từ DDP → sửa DFD 1.3, thêm BienNhanThaoTac trên ER, cập nhật SM, SQL 10–14 & backend; Sửa chuẩn hóa tách nhãn Tuyển chọn/Bộ sưu tập (X-01), bỏ Rating (X-04), chốt ≤ 2,0s; và Hoãn REQ-15, 16 sang Release 2 nên không tạo bảng/cột thừa."], ["5. Làm sao biết 10 nhóm sơ đồ không mâu thuẫn nhau? Số liệu Excel có gõ tay không?", "Nhóm kiểm tra theo 6 luật nhất quán chéo và tự bắt sửa 5 lỗi thật (ER thiếu BienNhanThaoTac/khoaChongTrung và BiTuChoi_Loi; Event Trace nháp gộp lifeline → tách đủ 5 lifeline; đồng bộ 7/7 sự kiện ET↔SM; cân bằng DFD 0–1). File Excel BTH02 có 392 công thức sống, 0 lỗi (SUMPRODUCT, COUNTIFS, MMULT, 1−Π(1−r)), sẵn sàng mở kiểm chứng trực tiếp."], ["6. Phân biệt Verification vs. Validation trong đồ án và khi nào cần Đặc tả hình thức?", "Verification ('đặc tả đúng cách') gồm 6 luật nhất quán, thanh tra 12 lỗi SRS, bảng SCR đủ 8 cột và 5 guard tất định. Validation ('đặc tả đúng thứ cần') gồm xác nhận biên bản 24h, thử Storyboard/Wireframe và Demo/đo Fit Criteria. 3 điểm trọng yếu cần Đặc tả hình thức: cô lập A–B & khóa ≤ 5s; race ẩn quán lúc quay; bất biến bảo vệ admin cuối."], ["7. Bằng chứng đâu chứng minh hệ thống đạt NFR (Tin cậy, Bảo mật, Khả dụng, 0đ)?", "Từ hồ sơ GRAB-10 (07/12/2026): Tin cậy 0% gợi ý sai (43/43 lifecycle, 27/27 journey); Bảo mật A–B chặn 100% & khóa phiên cũ HTTP 401 ≤ 5s (17/17); Khả dụng/Responsive 632+125 check tự động trên 4 viewport; Chi phí 0đ (DB 13,56 MB < 500 MB). Đồng thời công bố minh bạch 5 giới hạn chưa E2E."], ["8. Phần mềm có chức năng nào ngoài đặc tả (hoặc ngược lại) không?", "Toàn bộ 16 REQ Bản 1 (14 CN + 2 DDP) đều có mặt trên web; 2 REQ chưa làm (REQ-15, 16) nằm rõ ở mục Hoãn. Các trang tiện ích bổ sung của web (/tai-khoan, /cai-dat, Quán gần đó, nút OAuth chờ cấu hình) đều đã khai báo minh bạch trong BTH02 RD Mục 1.2 và Báo cáo Chương 6."]];
+
+let cur = 0;
+let cueMode = false;
+let sec = 0;
+let tid = null;
+
+function fmt(s) {
+  return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+
+function renderPills() {
+  const box = document.getElementById('pills');
+  box.innerHTML = SLIDES.map((s, i) =>
+    `<div class="sp ${i===cur?'active':''} ${s.num===14?'demo':''}" onclick="go(${i})">S${String(s.num).padStart(2,'0')}</div>`
+  ).join('');
+}
+
+function renderStage() {
+  const s = SLIDES[cur];
+  const bodyHtml = cueMode
+    ? `<ul class="cues-ul">${s.cues.map(c => `<li>${c}</li>`).join('')}</ul>`
+    : s.script.map(p => `<p>${p}</p>`).join('');
+  const extraDemo = s.num === 14
+    ? `<p style="margin:10px 0 0;"><button class="b-red" onclick="showTab('demo')">▶ Mở Runbook Demo 7 bước ngay</button></p>` : '';
+  document.getElementById('stage').innerHTML = `
+    <div class="stage-meta">
+      <span class="tag t-num">SLIDE ${String(s.num).padStart(2,'0')} / 16</span>
+      <span class="tag t-time">${s.part} · ${s.time}</span>
+      <span class="tag t-sp">Người nói: ${s.speaker}</span>
+    </div>
+    <h1>${s.title}</h1>
+    <div class="cue-strip">
+      <div class="mini-box point"><strong>👉 Chỉ tay trên màn hình</strong>${s.point_at}</div>
+      <div class="mini-box src"><strong>📌 Nguồn bằng chứng</strong>${s.evidence}</div>
+    </div>
+    <div class="spoken">${bodyHtml}${extraDemo}</div>
+    <div class="trans"><strong>Câu chuyển slide:</strong> ${s.transition}</div>
+    <div class="nav-arrows">
+      <button class="b-light" onclick="go(cur-1)" ${cur===0?'disabled':''}>◀ Slide trước</button>
+      <span style="font-size:13px;color:var(--muted);font-weight:700;">Slide ${s.num} / 16</span>
+      <button class="b-red" onclick="go(cur+1)" ${cur===SLIDES.length-1?'disabled':''}>Slide tiếp theo ▶</button>
+    </div>
+  `;
+  renderPills();
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= SLIDES.length) return;
+  cur = idx;
+  renderStage();
+}
+
+function showTab(which) {
+  document.getElementById('panelSlide').classList.toggle('hidden', which !== 'slide');
+  document.getElementById('panelDemo').classList.toggle('hidden', which !== 'demo');
+  document.getElementById('panelQA').classList.toggle('hidden', which !== 'qa');
+  document.getElementById('viewSlide').classList.toggle('active', which === 'slide');
+  document.getElementById('viewDemo').classList.toggle('active', which === 'demo');
+  document.getElementById('viewQA').classList.toggle('active', which === 'qa');
+}
+
+document.getElementById('viewSlide').onclick = () => showTab('slide');
+document.getElementById('viewDemo').onclick = () => showTab('demo');
+document.getElementById('viewQA').onclick = () => showTab('qa');
+
+document.getElementById('modeFull').onclick = () => {
+  cueMode = false;
+  document.getElementById('modeFull').classList.add('active');
+  document.getElementById('modeCue').classList.remove('active');
+  renderStage();
+};
+document.getElementById('modeCue').onclick = () => {
+  cueMode = true;
+  document.getElementById('modeCue').classList.add('active');
+  document.getElementById('modeFull').classList.remove('active');
+  renderStage();
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+// Timer
+function tickUI() {
+  document.getElementById('clock').textContent = fmt(sec);
+  const match = SLIDES.findIndex(s => sec >= s.start && sec < s.end);
+  const sub = document.getElementById('clockSub');
+  if (sec >= 900) {
+    sub.textContent = '✓ Hết mốc 15:00 (còn vùng an toàn tới 20:00)';
+    document.getElementById('clock').style.color = '#A3E6B8';
+  } else if (match >= 0) {
+    const s = SLIDES[match];
+    sub.textContent = `Nhịp chuẩn: Slide ${s.num} (${s.speaker}) · còn ${fmt(s.end - sec)}`;
+    document.getElementById('clock').style.color = '#F6D78F';
+  }
+}
+document.getElementById('bStart').onclick = () => {
+  if (tid) return;
+  tickUI();
+  tid = setInterval(() => { sec++; tickUI(); }, 1000);
+};
+document.getElementById('bPause').onclick = () => { clearInterval(tid); tid = null; };
+document.getElementById('bReset').onclick = () => {
+  clearInterval(tid); tid = null; sec = 0;
+  document.getElementById('clock').textContent = '00:00';
+  document.getElementById('clockSub').textContent = 'Mục tiêu: 15:00 (nói thực ~16–18p)';
+};
+
+// Render Demo & QA
+document.getElementById('demoList').innerHTML = DEMO.map(([fl, st, ds]) =>
+  `<label class="demo-row"><input type="checkbox" onchange="this.parentElement.classList.toggle('done', this.checked)" />
+   <span><strong style="color:${fl.includes('1')?'var(--green)':'var(--red)'}">[${fl}] ${st}:</strong> ${ds}</span></label>`
+).join('');
+
+document.getElementById('qaList').innerHTML = QA.map(([q, a], i) =>
+  `<details ${i===0?'open':''}><summary>${q}</summary><div class="qa-a">${a}</div></details>`
+).join('');
+
+renderStage();
+</script>
+</body>
+</html>
