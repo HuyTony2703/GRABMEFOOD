@@ -1,20 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="475" viewBox="0 0 900 475">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
 <rect width="100%" height="100%" fill="#F7F7F4"/>
 <rect x="20" y="16" width="860" height="44" rx="8" fill="#1B4332"/>
-<text x="42" y="43" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#FFFFFF">GrabMeFood · V-PUB-01 — Home &amp; Culinary Discovery</text>
-<text x="860" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#D8F3DC">Guest | /</text>
+<text x="40" y="43" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#FFFFFF">GrabMeFood · V-CAT-01 — Trang chủ Khám phá, Tìm kiếm & Lọc khu vực</text>
+<text x="862" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#D8F3DC">Guest / User | /</text>
 <rect x="20" y="66" width="860" height="42" rx="6" fill="#FFFFFF" stroke="#D8DDD8"/>
-<text x="42" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
-<text x="200" y="92" font-family="Segoe UI, Arial" font-size="12" fill="#444444">Khám phá   ·   Tuyển chọn   ·   Bài viết   ·   Bộ sưu tập   ·   [Smart Random]   ·   Thông báo</text>
-<rect x="20" y="124" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
-<text x="38" y="150" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Hero Slider &amp; Search Bar</text>
-<text x="44" y="172" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Search by Restaurant name or Dish name</text>
-<text x="44" y="192" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Quick Area Filter Chips: Tất cả | Quanh KTX khu A | Quanh KTX khu B | Chợ đêm Làng ĐH</text>
-<rect x="20" y="228" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
-<text x="38" y="254" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Restaurant Results Grid (3-Column Desktop / 1-Column Mobile)</text>
-<text x="44" y="276" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Each card displays Photo, Name, Area, Budget Badge (&lt;35k / 35–70k / &gt;70k), Open/Closed badge &amp; Save button</text>
-<text x="44" y="296" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• If matched by dish name, card highlights the matching dish tag</text>
-<rect x="20" y="332" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
-<text x="38" y="358" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Editorial Selections &amp; Culinary Stories</text>
-<text x="44" y="380" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Curated lists by theme + VI/EN language switch &amp; Light/Dark toggle</text>
+<text x="40" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
+<text x="195" y="92" font-family="Segoe UI, Arial" font-size="11.5" fill="#333333">[Khám phá]  ·  Tuyển chọn  ·  Bài viết  ·  Bộ sưu tập  ·  Random  ·  VI/EN  ·  Sáng/Tối</text>
+<rect x="20" y="122" width="860" height="84" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.5"/><text x="38" y="146" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Hero Editorial tối giản (Cảm hứng Michelin Guide) & Thanh tìm kiếm (REQ-01, REQ-13)</text><text x="44" y="168" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Tìm theo tên quán hoặc tên món; khi khớp tên món, thẻ quán hiển thị rõ tên món phù hợp (lấy quán làm trung tâm).</text><text x="44" y="188" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Bộ lọc nhanh theo 13 khu vực (Quanh KTX khu A, Quanh KTX khu B, Quanh Chợ đêm Làng ĐH và các quận TP.HCM).</text><rect x="20" y="220" width="860" height="84" rx="8" fill="#FFFFFF" stroke="#CFD6CF" stroke-width="1.5"/><text x="38" y="244" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Lưới thẻ kết quả Quán ăn công khai (3 cột desktop / 1 cột mobile — REQ-01, REQ-21, REQ-23)</text><text x="44" y="266" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Hiển thị ảnh minh họa có alt/nguồn hợp lệ, tên quán song ngữ, khu vực, nút [Chi tiết] và nút [+] Lưu (không hiển thị điểm sao).</text><text x="44" y="286" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Gắn nhãn dữ liệu demo minh bạch cho nội dung tham khảo; trạng thái rỗng/lỗi có nút Thử lại.</text><rect x="20" y="318" width="860" height="64" rx="8" fill="#FFFFFF" stroke="#CFD6CF" stroke-width="1.5"/><text x="38" y="342" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Khu vực nội dung biên tập công khai (sau kết quả tìm kiếm — REQ-02, REQ-14)</text><text x="44" y="364" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Danh sách tuyển chọn (4 tuyển chọn công khai của biên tập viên) và Câu chuyện ẩm thực (9 bài viết song ngữ).</text>
 </svg>

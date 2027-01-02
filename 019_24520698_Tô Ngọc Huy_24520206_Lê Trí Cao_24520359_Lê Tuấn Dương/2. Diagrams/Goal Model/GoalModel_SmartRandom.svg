@@ -1,141 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Segoe UI, Calibri, Arial, sans-serif">
-  <rect width="1160" height="720" fill="#FFFFFF"/>
-  <!-- Title -->
-  <rect x="0" y="0" width="1160" height="58" fill="#0F766E"/>
-  <text x="580" y="27" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold">KAOS GOAL MODEL — GRABMEFOOD SMART CONTEXT-AWARE RANDOM</text>
-  <text x="580" y="47" text-anchor="middle" fill="#CCFBF1" font-size="12">SE357 (Bài 7 &amp; Bài 8) | Behavioral Goals (Achieve/Maintain/Avoid — Past Participle) • AND/OR Refinement • Obstacles • Agents</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490">
+  <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#111"/></marker></defs>
+  <style>
+    .f{font-family:"Times New Roman",Times,serif;fill:#111;}
+    .t{font-size:13.5px;font-weight:bold;} .s{font-size:10.8px;font-weight:bold;}
+    .x{font-size:9.8px;} .i{font-size:9.5px;font-style:italic;fill:#333;}
+  </style>
+  <rect width="1080" height="490" fill="#FFF"/><rect x="8" y="8" width="1064" height="474" fill="#FFF" stroke="#222"/>
+  <text x="540" y="29" text-anchor="middle" class="f t">MÔ HÌNH MỤC TIÊU KAOS — CHỌN NGẪU NHIÊN TỪ MỤC ĐÃ LƯU (RELEASE 1 · PAST PARTICIPLE)</text>
+  <text x="540" y="45" text-anchor="middle" class="f i">Satisfaction Argument: {REQ-05, REQ-06, REQ-07, REQ-08, REQ-N-01, REQ-N-02, EXP-1, DOM-1} ⊨ G0</text>
 
-  <!-- Legend -->
-  <g transform="translate(20, 68)">
-    <polygon points="10,0 115,0 105,22 0,22" fill="#D1FAE5" stroke="#0F766E" stroke-width="1.5"/>
-    <text x="57" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#065F46">Goal (KAOS)</text>
-    <polygon points="135,0 245,0 235,22 125,22" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
-    <text x="185" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369A1">Requirement (SW)</text>
-    <polygon points="265,0 380,0 370,22 255,22" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.5"/>
-    <text x="318" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B21B6">Expectation (Env)</text>
-    <polygon points="400,0 510,0 500,22 390,22" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
-    <text x="450" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#991B1B">Obstacle</text>
-    <rect x="530" y="0" width="120" height="22" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
-    <text x="590" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Domain Invariant</text>
-    <circle cx="678" cy="11" r="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
-    <text x="748" y="15" font-size="10" fill="#334155">AND-Refinement</text>
-    <line x1="845" y1="11" x2="885" y2="11" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3"/>
-    <text x="955" y="15" font-size="10" fill="#B91C1C">⚡ Potential Conflict / Obstructs</text>
-  </g>
+  <!-- G0 parallelogram -->
+  <polygon points="340,62 760,62 740,108 320,108" fill="#E8EEF5" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="540" y="82" text-anchor="middle" class="f s">G0: Achieve [MealChoiceReachedQuicklyFromSavedItems]</text>
+  <text x="540" y="98" text-anchor="middle" class="f i">(Rút ngắn thời gian chọn quán/món từ 16,5 phút xuống ≤ 2 phút — MT-01)</text>
 
-  <!-- G0 Top Goal -->
-  <polygon points="350,115 830,115 810,170 330,170" fill="#D1FAE5" stroke="#0F766E" stroke-width="2.5"/>
-  <text x="580" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#064E3B">G0: Achieve [MealDecisionReachedQuickly]</text>
-  <text x="580" y="157" text-anchor="middle" font-size="11" fill="#065F46">SoftGoal: Minimize Decision Fatigue (≤ 2 min/meal) &amp; Maximize Satisfaction (≥ 80%)</text>
+  <!-- AND-refinement dot -->
+  <circle cx="540" cy="134" r="7" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="540" y1="127" x2="540" y2="110" stroke="#111" stroke-width="1.2" marker-end="url(#ak)"/>
 
-  <!-- AND circle under G0 -->
-  <line x1="580" y1="170" x2="580" y2="205" stroke="#0F766E" stroke-width="2"/>
-  <circle cx="580" cy="215" r="11" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
-  <text x="580" y="219" text-anchor="middle" font-size="9" font-weight="bold" fill="#713F12">AND</text>
+  <!-- 4 Subgoals -->
+  <polygon points="32,164 268,164 252,216 16,216" fill="#EDF7F1" stroke="#1B4332" stroke-width="1.4"/>
+  <text x="142" y="185" text-anchor="middle" class="f s">G1: Achieve</text>
+  <text x="142" y="200" text-anchor="middle" class="f x">[SavedPoolDeduplicated</text>
+  <text x="142" y="211" text-anchor="middle" class="f x">AndSelectable]</text>
 
-  <!-- Connectors from AND to G1, G2, G3, G4 -->
-  <line x1="580" y1="226" x2="150" y2="275" stroke="#0F766E" stroke-width="1.8"/>
-  <line x1="580" y1="226" x2="435" y2="275" stroke="#0F766E" stroke-width="1.8"/>
-  <line x1="580" y1="226" x2="725" y2="275" stroke="#0F766E" stroke-width="1.8"/>
-  <line x1="580" y1="226" x2="1010" y2="275" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="292,164 528,164 512,216 276,216" fill="#EDF7F1" stroke="#1B4332" stroke-width="1.4"/>
+  <text x="402" y="185" text-anchor="middle" class="f s">G2: Maintain</text>
+  <text x="402" y="200" text-anchor="middle" class="f x">[OnlyPublicSavedItems</text>
+  <text x="402" y="211" text-anchor="middle" class="f x">ReturnedInRandom]</text>
 
-  <!-- Level 2 Goals -->
-  <!-- G1 -->
-  <polygon points="35,275 275,275 260,335 20,335" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
-  <text x="148" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#064E3B">G1: Achieve</text>
-  <text x="148" y="313" text-anchor="middle" font-size="11" fill="#065F46">[CandidatePoolFilteredByContext]</text>
-  <text x="148" y="328" text-anchor="middle" font-size="9.5" fill="#475569">(Milestone-driven Pattern)</text>
+  <polygon points="552,164 788,164 772,216 536,216" fill="#FFFDF4" stroke="#7A5C00" stroke-width="1.4"/>
+  <text x="662" y="185" text-anchor="middle" class="f s">G3: Achieve</text>
+  <text x="662" y="200" text-anchor="middle" class="f x">[EmptyOrHiddenState</text>
+  <text x="662" y="211" text-anchor="middle" class="f x">HandledTransparently]</text>
 
-  <!-- G2 -->
-  <polygon points="315,275 565,275 550,335 300,335" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
-  <text x="433" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#064E3B">G2: Maintain</text>
-  <text x="433" y="313" text-anchor="middle" font-size="11" fill="#065F46">[OnlyOpenAffordablePlacesSuggested]</text>
-  <text x="433" y="328" text-anchor="middle" font-size="9.5" fill="#475569">(Guard Introduction Pattern)</text>
+  <polygon points="812,164 1054,164 1038,216 796,216" fill="#FCECEC" stroke="#9B1C1C" stroke-width="1.4"/>
+  <text x="925" y="185" text-anchor="middle" class="f s">G4: Avoid</text>
+  <text x="925" y="200" text-anchor="middle" class="f x">[PrivateDataLeakedOr</text>
+  <text x="925" y="211" text-anchor="middle" class="f x">LockedSessionAllowed]</text>
 
-  <!-- G3 -->
-  <polygon points="605,275 855,275 840,335 590,335" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-  <text x="723" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400E">G3: Avoid</text>
-  <text x="723" y="313" text-anchor="middle" font-size="11" fill="#92400E">[RecentOrSkippedPlaceRepeated]</text>
-  <text x="723" y="328" text-anchor="middle" font-size="9.5" fill="#78350F">(Cooldown 3-7d + Re-roll Exclude)</text>
+  <line x1="142" y1="164" x2="533" y2="136" stroke="#111" stroke-width="1.15"/>
+  <line x1="402" y1="164" x2="536" y2="140" stroke="#111" stroke-width="1.15"/>
+  <line x1="662" y1="164" x2="544" y2="140" stroke="#111" stroke-width="1.15"/>
+  <line x1="925" y1="164" x2="547" y2="136" stroke="#111" stroke-width="1.15"/>
 
-  <!-- G4 -->
-  <polygon points="895,275 1135,275 1120,335 880,335" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
-  <text x="1008" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991B1B">G4: Avoid</text>
-  <text x="1008" y="313" text-anchor="middle" font-size="11" fill="#991B1B">[PrivateCollectionDisclosed]</text>
-  <text x="1008" y="328" text-anchor="middle" font-size="9.5" fill="#7F1D1D">(Privacy &amp; RLS Enforcement)</text>
+  <!-- Requirements / Expectations / Domain Invariants -->
+  <rect x="24" y="256" width="234" height="72" fill="#FFF" stroke="#1B4332" stroke-width="1.8"/>
+  <text x="141" y="275" text-anchor="middle" class="f s">REQ-05 &amp; REQ-06 (Software)</text>
+  <text x="141" y="291" text-anchor="middle" class="f x">2 chế độ Tất cả (khử trùng ID) / Tự chọn</text>
+  <text x="141" y="305" text-anchor="middle" class="f x">+ bộ đếm &amp; mở chi tiết Google Maps</text>
+  <text x="141" y="320" text-anchor="middle" class="f i">Agent: RandomService &amp; RandomUI</text>
 
-  <!-- Conflict link between G2 and G3 -->
-  <line x1="558" y1="305" x2="598" y2="305" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/>
-  <text x="578" y="297" text-anchor="middle" font-size="12" fill="#DC2626">⚡</text>
+  <rect x="282" y="256" width="234" height="72" fill="#FFF" stroke="#1B4332" stroke-width="1.8"/>
+  <text x="399" y="275" text-anchor="middle" class="f s">REQ-N-01 (Software — DDP)</text>
+  <text x="399" y="291" text-anchor="middle" class="f x">Tái kiểm is_public của Quán &amp; Quán cha</text>
+  <text x="399" y="305" text-anchor="middle" class="f x">ngay lúc đọc &amp; POST /api/random</text>
+  <text x="399" y="320" text-anchor="middle" class="f i">Agent: Catalog &amp; RandomService</text>
 
-  <!-- Level 3 Connectors -->
-  <line x1="148" y1="335" x2="105" y2="410" stroke="#0284C7" stroke-width="1.6"/>
-  <line x1="148" y1="335" x2="260" y2="410" stroke="#0284C7" stroke-width="1.6"/>
-  <line x1="433" y1="335" x2="425" y2="410" stroke="#0284C7" stroke-width="1.6"/>
-  <line x1="433" y1="335" x2="575" y2="410" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
-  <line x1="723" y1="335" x2="725" y2="410" stroke="#0284C7" stroke-width="1.6"/>
-  <line x1="723" y1="335" x2="880" y2="410" stroke="#7C3AED" stroke-width="1.6"/>
-  <line x1="1008" y1="335" x2="1045" y2="410" stroke="#0284C7" stroke-width="1.6"/>
+  <rect x="540" y="256" width="234" height="72" fill="#FFF" stroke="#7A5C00" stroke-width="1.8"/>
+  <text x="657" y="275" text-anchor="middle" class="f s">REQ-07 &amp; REQ-08 (Software)</text>
+  <text x="657" y="291" text-anchor="middle" class="f x">Giữ dấu Không còn khả dụng (không</text>
+  <text x="657" y="305" text-anchor="middle" class="f x">payload ẩn) &amp; báo trạng thái rỗng rõ</text>
+  <text x="657" y="320" text-anchor="middle" class="f i">Agent: CollectionUI &amp; Notification</text>
 
-  <!-- Level 3: Requirements, Expectations, Domain Invariant -->
-  <!-- REQ-1 -->
-  <polygon points="22,410 198,410 188,480 12,480" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="105" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369A1">REQ-1: Achieve</text>
-  <text x="105" y="447" text-anchor="middle" font-size="10" fill="#0C4A6E">[CollectionScopeApplied]</text>
-  <text x="105" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#0284C7">Agent: SmartRandomEngine</text>
+  <rect x="798" y="256" width="256" height="72" fill="#FFF" stroke="#9B1C1C" stroke-width="1.8"/>
+  <text x="926" y="275" text-anchor="middle" class="f s">REQ-12, REQ-20, REQ-N-02</text>
+  <text x="926" y="291" text-anchor="middle" class="f x">RLS cô lập User A–B 100%; khóa P3 chặn</text>
+  <text x="926" y="305" text-anchor="middle" class="f x">JWT cũ ≤ 5s &amp; biên nhận bảo vệ admin cuối</text>
+  <text x="926" y="320" text-anchor="middle" class="f i">Agent: SupabaseRLS &amp; AccountAdmin</text>
 
-  <!-- REQ-4 (Recovery) -->
-  <polygon points="205,410 345,410 335,480 195,480" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="270" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369A1">REQ-4: Achieve</text>
-  <text x="270" y="447" text-anchor="middle" font-size="10" fill="#0C4A6E">[FilterRelaxationOffered]</text>
-  <text x="270" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#0284C7">Agent: SmartRandomUI</text>
+  <line x1="141" y1="256" x2="141" y2="218" stroke="#111" marker-end="url(#ak)"/>
+  <line x1="399" y1="256" x2="399" y2="218" stroke="#111" marker-end="url(#ak)"/>
+  <line x1="657" y1="256" x2="657" y2="218" stroke="#111" marker-end="url(#ak)"/>
+  <line x1="926" y1="256" x2="926" y2="218" stroke="#111" marker-end="url(#ak)"/>
 
-  <!-- REQ-2 -->
-  <polygon points="355,410 515,410 505,480 345,480" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="430" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369A1">REQ-2: Maintain</text>
-  <text x="430" y="447" text-anchor="middle" font-size="10" fill="#0C4A6E">[AreaBudgetOpenMatched]</text>
-  <text x="430" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#0284C7">Agent: SmartRandomEngine</text>
+  <!-- Expectation & Domain Property -->
+  <rect x="24" y="356" width="492" height="54" rx="4" fill="#FFF8E1" stroke="#7A5C00" stroke-dasharray="5,3"/>
+  <text x="270" y="376" text-anchor="middle" class="f s">EXP-1 (Expectation — Environment Agent: StudentUser)</text>
+  <text x="270" y="394" text-anchor="middle" class="f x">Achieve [TrustedPlacesSavedInCollections]: Sinh viên chủ động lưu các quán/món phù hợp khẩu vị vào bộ sưu tập.</text>
 
-  <!-- DOM-1 -->
-  <rect x="520" y="410" width="125" height="70" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/>
-  <text x="582" y="431" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">DOM-1: Invariant</text>
-  <text x="582" y="446" text-anchor="middle" font-size="9.5" fill="#475569">Overnight hours</text>
-  <text x="582" y="460" text-anchor="middle" font-size="9.5" fill="#475569">(open &gt; close UTC+7)</text>
+  <rect x="540" y="356" width="514" height="54" rx="4" fill="#F2F4F7" stroke="#333"/>
+  <text x="797" y="376" text-anchor="middle" class="f s">DOM-1 (Domain Property — Quy luật vòng đời Catalog)</text>
+  <text x="797" y="394" text-anchor="middle" class="f x">DishVisibilityDependsOnParentRestaurant: Một món chỉ khả dụng công khai khi cả Món và Quán cha đều CongKhai.</text>
 
-  <!-- REQ-3 -->
-  <polygon points="658,410 812,410 802,480 648,480" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="730" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369A1">REQ-3: Avoid</text>
-  <text x="730" y="447" text-anchor="middle" font-size="10" fill="#0C4A6E">[CooldownSkippedReturned]</text>
-  <text x="730" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#0284C7">Agent: SmartRandomEngine</text>
-
-  <!-- EXP-1 -->
-  <polygon points="822,410 960,410 950,480 812,480" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/>
-  <text x="886" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#5B21B6">EXP-1: Achieve</text>
-  <text x="886" y="447" text-anchor="middle" font-size="10" fill="#5B21B6">[MealConfirmedByUser]</text>
-  <text x="886" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#7C3AED">Agent: StudentUser</text>
-
-  <!-- REQ-5 -->
-  <polygon points="972,410 1140,410 1130,480 962,480" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="1051" y="432" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369A1">REQ-5: Maintain</text>
-  <text x="1051" y="447" text-anchor="middle" font-size="10" fill="#0C4A6E">[OwnerOnlyRLSEnforced]</text>
-  <text x="1051" y="468" text-anchor="middle" font-size="9" font-style="italic" fill="#0284C7">Agent: SupabaseRLS</text>
-
-  <!-- Obstacles Row -->
-  <polygon points="105,540 365,540 350,600 90,600" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
-  <text x="228" y="562" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B">OBS-1: StrictFiltersYieldEmptyPool</text>
-  <text x="228" y="578" text-anchor="middle" font-size="9.5" fill="#7F1D1D">KTX A + &lt;35k + 23:00 + 7d Cooldown ⇒ Pool = 0</text>
-  <text x="228" y="592" text-anchor="middle" font-size="9" fill="#0F766E" font-weight="bold">Mitigation (Weaken): REQ-4 "Nới lỏng bộ lọc"</text>
-  <line x1="228" y1="540" x2="265" y2="480" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <polygon points="435,540 725,540 710,600 420,600" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
-  <text x="572" y="562" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B">OBS-2: SavedRestaurantHiddenOrDeleted</text>
-  <text x="572" y="578" text-anchor="middle" font-size="9.5" fill="#7F1D1D">Admin ẩn/xóa quán khi User vẫn lưu trong Collection</text>
-  <text x="572" y="592" text-anchor="middle" font-size="9" fill="#0F766E" font-weight="bold">Mitigation (Specialize): Unavailable Marker &amp; Exclude Pool</text>
-  <line x1="540" y1="540" x2="430" y2="480" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- Satisfaction Argument Footer Box -->
-  <rect x="20" y="630" width="1120" height="72" rx="6" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.5"/>
-  <text x="40" y="652" font-size="11.5" font-weight="bold" fill="#0F766E">Satisfaction Argument (Bài 8 — Axel van Lamsweerde): {REQ-1..REQ-5, EXP-1, DOM-1} ⊨ G0</text>
-  <text x="40" y="672" font-size="10.5" fill="#334155">• Nếu SmartRandomEngine áp dụng đúng phạm vi Collection (REQ-1), lọc Area/Budget/OpenNow theo UTC+7 gồm cả quán đêm (REQ-2, DOM-1), loại quán đã bỏ qua &amp;</text>
-  <text x="40" y="689" font-size="10.5" fill="#334155">  Cooldown 3–7 ngày (REQ-3, EXP-1), hỗ trợ nới lỏng khi rỗng (REQ-4) và bảo vệ RLS (REQ-5) ⇒ Mục tiêu G0 (Chốt quán ăn phù hợp ≤ 2 phút) được thỏa mãn đầy đủ.</text>
+  <rect x="24" y="424" width="1030" height="44" rx="4" fill="#FAFAFA" stroke="#444" stroke-dasharray="4,2"/>
+  <text x="36" y="443" class="f s">Phạm vi Hoãn (Deferred — Release 2, ngoài Satisfaction Argument bản 1):</text>
+  <text x="36" y="459" class="f x">Mục tiêu lọc ngân sách/giờ mở cửa bán khuya, chống lặp 3–7 ngày (REQ-15) và quay nhóm/thời tiết (REQ-16) được hoãn sau phân tích DDP/AHP.</text>
 </svg>

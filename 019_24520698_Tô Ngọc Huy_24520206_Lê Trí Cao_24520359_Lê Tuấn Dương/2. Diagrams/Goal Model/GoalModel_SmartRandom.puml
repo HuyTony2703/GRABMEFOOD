@@ -1,47 +1,12 @@
-@startuml GoalModel_SmartRandom
-title KAOS Goal Model — GrabMeFood Smart Context-Aware Random (SE357 Bài 7 & Bài 8)
-skinparam shadowing false
-skinparam defaultFontName Calibri
-skinparam rectangle {
-  BackgroundColor #ECFDF5
-  BorderColor #0F766E
-  RoundCorner 6
-}
-
-' Top-level Goals (Past Participle - avoid Operation Bad Smell!)
-rectangle "G0: Achieve [MealDecisionReachedQuickly]\n(SoftGoal: Reduce Decision Fatigue <= 2 min)" as G0 #D1FAE5
-rectangle "G1: Achieve [CandidatePoolFilteredByContext]\n(Milestone-driven Refinement)" as G1
-rectangle "G2: Maintain [OnlyOpenAffordableSavedPlacesSuggested]\n(Guard Introduction)" as G2
-rectangle "G3: Avoid [RecentlyVisitedOrSkippedPlaceRepeated]\n(Avoid Goal)" as G3 #FEF3C7
-rectangle "G4: Avoid [PrivateCollectionOrHistoryDisclosed]\n(Security Avoid Goal)" as G4 #FEE2E2
-
-' Leaf Requirements (Assigned to Software Agents) & Expectations (Environment Agents)
-rectangle "REQ-1: Achieve [CollectionScopeApplied]\n<<Agent: SmartRandomEngine>>" as R1 #E0F2FE
-rectangle "REQ-2: Maintain [AreaBudgetOpenNowMatched]\n<<Agent: SmartRandomEngine>>" as R2 #E0F2FE
-rectangle "REQ-3: Avoid [SessionSkippedOrCooldownItemReturned]\n<<Agent: SmartRandomEngine>>" as R3 #E0F2FE
-rectangle "REQ-4: Achieve [EmptyPoolRelaxationOffered]\n<<Agent: SmartRandomUI>>" as R4 #E0F2FE
-rectangle "REQ-5: Maintain [OwnerOnlyRLSEnforced]\n<<Agent: SupabaseRLS>>" as R5 #E0F2FE
-rectangle "EXP-1: Achieve [HonestMealConfirmationRecorded]\n<<Agent: StudentUser>>" as E1 #F3E8FF
-rectangle "DOM-1: Invariant [OvernightHoursSpanMidnight]\n(open_time > close_time in UTC+7)" as D1 #F1F5F9
-
-' Obstacles & Conflict
-hexagon "OBS-1: StrictFiltersYieldEmptyPool\n(KTX A + <35k + 23:00 + 7d Cooldown)" as O1 #FEE2E2
-hexagon "OBS-2: SavedRestaurantHiddenByAdmin" as O2 #FEE2E2
-
-G0 <-- G1 : AND-refinement
-G0 <-- G2 : AND-refinement
-G0 <-- G3 : AND-refinement
-G0 <-- G4 : AND-refinement
-
-G1 <-- R1 : AND
-G1 <-- R4 : OR (Recovery)
-G2 <-- R2 : AND
-G2 <-- D1 : Domain Invariant
-G3 <-- R3 : AND
-G3 <-- E1 : Expectation
-G4 <-- R5 : AND
-
-O1 ..> G1 : obstructs (Resolved by REQ-4: Weaken)
-O2 ..> G2 : obstructs (Resolved by Unavailable Marker: Specialize)
-G2 <.right.> G3 : <<Potential Conflict>>\n(Strict Open+Budget vs 7d Cooldown)
+@startuml
+title KAOS Goal Model — GrabMeFood Release 1
+rectangle "G0: Achieve [MealChoiceReachedQuicklyFromSavedItems]" as G0
+rectangle "G1: Achieve [SavedPoolDeduplicatedAndSelectable]" as G1
+rectangle "G2: Maintain [OnlyPublicSavedItemsReturnedInRandom]" as G2
+rectangle "G3: Achieve [EmptyOrHiddenStateHandledTransparently]" as G3
+rectangle "G4: Avoid [PrivateDataLeakedOrLockedSessionAllowed]" as G4
+G0 <-- G1
+G0 <-- G2
+G0 <-- G3
+G0 <-- G4
 @enduml

@@ -1,108 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500">
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="640" viewBox="0 0 1300 640">
   <defs>
-    <marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="m10k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
+    </marker>
+    <marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="m10r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="m10g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B5E20"/>
+    </marker>
+    <marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#8A5A00"/>
+    </marker>
+    <marker id="m10tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+    </marker>
+    <marker id="m10open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
     </marker>
     <style>
       .f{font-family:"Times New Roman",Times,serif;fill:#111;}
-      .t{font-size:14px;font-weight:bold;} .s{font-size:12px;font-weight:bold;}
-      .x{font-size:10.8px;} .i{font-size:10px;font-style:italic;fill:#222;}
+      .t{font-size:15px;font-weight:bold;}
+      .sub{font-size:11.5px;font-style:italic;fill:#333;}
+      .s{font-size:12px;font-weight:bold;}
+      .x{font-size:11px;}
+      .xs{font-size:10.5px;}
+      .i{font-size:11px;font-style:italic;fill:#222;}
+      .g{font-size:10.5px;font-weight:bold;fill:#1B365D;}
+      .r{font-size:10.5px;font-style:italic;fill:#8B1E1E;}
+      .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:7px;stroke-linejoin:round;}
+      .halog{paint-order:stroke;stroke:#F8FAFC;stroke-width:5px;stroke-linejoin:round;}
     </style>
   </defs>
-  <rect width="1100" height="500" fill="#FFF"/>
-  <rect x="8" y="8" width="1084" height="484" fill="#FFF" stroke="#222" stroke-width="1"/>
-  <text x="550" y="30" text-anchor="middle" class="f t">SƠ ĐỒ MÁY TRẠNG THÁI — THỰC THỂ PhienQuay (7 TRẠNG THÁI, 4 GUARD LOẠI TRỪ NHAU, KHỚP ER &amp; EVENT TRACE)</text>
 
-  <!-- Initial Dot -->
-  <circle cx="52" cy="146" r="9" fill="#111"/>
-  <line x1="61" y1="146" x2="108" y2="146" stroke="#111" stroke-width="1.4" marker-end="url(#a10)"/>
+  <rect width="1300" height="640" fill="#FFF"/>
+  <rect x="8" y="8" width="1284" height="624" fill="#FFF" stroke="#222"/>
+  <text x="650" y="32" text-anchor="middle" class="f t">MÁY TRẠNG THÁI THỰC THỂ PhienRandom (7 TRẠNG THÁI · 5 GUARD LOẠI TRỪ · REQ-05..08, REQ-N-01..02)</text>
 
-  <!-- S1: KhoiTao -->
-  <rect x="110" y="122" width="114" height="48" rx="10" fill="#F4F4F4" stroke="#111" stroke-width="1.5"/>
-  <text x="167" y="150" text-anchor="middle" class="f s">KhoiTao</text>
+  <!-- Nút bắt đầu -->
+  <circle cx="52" cy="118" r="12" fill="#111"/>
+  <line x1="64" y1="118" x2="114" y2="118" stroke="#111" stroke-width="1.5" marker-end="url(#m10k)"/>
 
-  <!-- S2: DangLoc -->
-  <rect x="334" y="122" width="126" height="48" rx="10" fill="#F4F4F4" stroke="#111" stroke-width="1.5"/>
-  <text x="397" y="150" text-anchor="middle" class="f s">DangLoc</text>
+  <!-- 7 trạng thái -->
+  <rect x="116" y="84" width="204" height="68" rx="14" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="218" y="112" text-anchor="middle" class="f s">DangChonNguon</text>
+  <text x="218" y="132" text-anchor="middle" class="f i">(Đang chọn Quán/Món &amp; nguồn)</text>
 
-  <!-- S3: SanSangQuay -->
-  <rect x="614" y="122" width="144" height="48" rx="10" fill="#EAEAEA" stroke="#111" stroke-width="1.6"/>
-  <text x="686" y="150" text-anchor="middle" class="f s">SanSangQuay</text>
+  <rect x="466" y="84" width="204" height="68" rx="14" fill="#FFF" stroke="#111" stroke-width="1.6"/>
+  <text x="568" y="112" text-anchor="middle" class="f s">DangTaiUngVien</text>
+  <text x="568" y="132" text-anchor="middle" class="f i">(Tải &amp; khử trùng mục lưu)</text>
 
-  <!-- S4: KhongCoUngVien -->
-  <rect x="316" y="294" width="162" height="50" rx="10" fill="#FFF" stroke="#111" stroke-width="1.5"/>
-  <text x="397" y="323" text-anchor="middle" class="f s">KhongCoUngVien</text>
+  <rect x="860" y="84" width="204" height="68" rx="14" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.8"/>
+  <text x="962" y="112" text-anchor="middle" class="f s">SanSangQuay</text>
+  <text x="962" y="132" text-anchor="middle" class="f i">(Hiển thị ứng viên &amp; bộ đếm)</text>
 
-  <!-- S5: DangHienThiGoiY -->
-  <rect x="610" y="294" width="156" height="50" rx="10" fill="#EAEAEA" stroke="#111" stroke-width="1.6"/>
-  <text x="688" y="323" text-anchor="middle" class="f s">DangHienThiGoiY</text>
+  <rect x="1028" y="232" width="224" height="68" rx="14" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.8"/>
+  <text x="1140" y="260" text-anchor="middle" class="f s">DangXuLyQuay</text>
+  <text x="1140" y="280" text-anchor="middle" class="f i">(Tái kiểm TK &amp; is_public)</text>
 
-  <!-- S6: DaChotAn (Final state 1) -->
-  <rect x="910" y="294" width="118" height="50" rx="10" fill="#E6E6E6" stroke="#111" stroke-width="1.8"/>
-  <text x="969" y="323" text-anchor="middle" class="f s">DaChotAn</text>
+  <rect x="466" y="274" width="212" height="68" rx="14" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.8"/>
+  <text x="572" y="302" text-anchor="middle" class="f s">DanhSachRong</text>
+  <text x="572" y="322" text-anchor="middle" class="f i">(Báo rỗng &amp; gợi ý lưu/chọn)</text>
 
-  <!-- S7: DaHuy (Final state 2) -->
-  <rect x="910" y="122" width="118" height="48" rx="10" fill="#FFF" stroke="#111" stroke-width="1.5"/>
-  <text x="969" y="150" text-anchor="middle" class="f s">DaHuy</text>
+  <rect x="780" y="424" width="228" height="68" rx="14" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.8"/>
+  <text x="894" y="452" text-anchor="middle" class="f s">DaCoKetQua</text>
+  <text x="894" y="472" text-anchor="middle" class="f i">(Đã có thẻ gợi ý + link chi tiết)</text>
 
-  <!-- Final double circles -->
-  <line x1="969" y1="344" x2="969" y2="394" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <circle cx="969" cy="408" r="11" fill="#FFF" stroke="#111" stroke-width="1.5"/>
-  <circle cx="969" cy="408" r="6.5" fill="#111"/>
+  <rect x="130" y="424" width="206" height="68" rx="14" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="233" y="452" text-anchor="middle" class="f s" style="fill:#7F1D1D;">BiTuChoi_Loi</text>
+  <text x="233" y="472" text-anchor="middle" class="f i">(TK bị khóa 401 hoặc lỗi 503)</text>
 
-  <line x1="969" y1="122" x2="969" y2="82" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <circle cx="969" cy="68" r="11" fill="#FFF" stroke="#111" stroke-width="1.5"/>
-  <circle cx="969" cy="68" r="6.5" fill="#111"/>
+  <!-- 2 nút kết thúc -->
+  <circle cx="1178" cy="458" r="15" fill="#FFF" stroke="#111" stroke-width="1.8"/>
+  <circle cx="1178" cy="458" r="9" fill="#111"/>
 
-  <!-- TRANSITIONS -->
-  <!-- KhoiTao -> DangLoc -->
-  <line x1="224" y1="146" x2="332" y2="146" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="278" y="138" text-anchor="middle" class="f x">chonBoLoc</text>
+  <circle cx="40" cy="458" r="13" fill="#FFF" stroke="#991B1B" stroke-width="1.8"/>
+  <circle cx="40" cy="458" r="7.5" fill="#991B1B"/>
 
-  <!-- DangLoc -> SanSangQuay [soUngVien > 0] -->
-  <line x1="460" y1="146" x2="612" y2="146" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="536" y="134" text-anchor="middle" class="f x">traTapUngVien</text>
-  <text x="536" y="162" text-anchor="middle" class="f i">[soUngVien &gt; 0]</text>
+  <!-- Các chuyển trạng thái (toàn bộ nét liền chuẩn UML) -->
+  <line x1="320" y1="118" x2="464" y2="118" stroke="#111" stroke-width="1.4" marker-end="url(#m10k)"/>
+  <text x="392" y="108" text-anchor="middle" class="f s halo">chonLoaiVaNguon</text>
 
-  <!-- DangLoc -> KhongCoUngVien [soUngVien == 0] -->
-  <line x1="397" y1="170" x2="397" y2="292" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <rect x="320" y="214" width="154" height="30" fill="#FFF"/>
-  <text x="397" y="226" text-anchor="middle" class="f x">traTapUngVien</text>
-  <text x="397" y="240" text-anchor="middle" class="f i">[soUngVien == 0]</text>
+  <line x1="670" y1="118" x2="858" y2="118" stroke="#1B5E20" stroke-width="1.4" marker-end="url(#m10g)"/>
+  <text x="764" y="106" text-anchor="middle" class="f xs halo">nhanUngVienKhaDung</text>
+  <text x="764" y="135" text-anchor="middle" class="f g halo" style="fill:#1B5E20;">[soUngVien &gt; 0]</text>
 
-  <!-- KhongCoUngVien -> DangLoc (noiLongBoLoc) -->
-  <path d="M 316 319 L 254 319 L 254 162 L 332 162" fill="none" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="248" y="246" text-anchor="end" class="f x">noiLongBoLoc</text>
+  <line x1="568" y1="152" x2="568" y2="272" stroke="#8A5A00" stroke-width="1.4" marker-end="url(#m10o)"/>
+  <text x="580" y="206" class="f xs halo">nhanUngVienKhaDung</text>
+  <text x="580" y="222" class="f g halo" style="fill:#8A5A00;">[soUngVien == 0]</text>
 
-  <!-- SanSangQuay -> DangHienThiGoiY (bamQuay) -->
-  <line x1="686" y1="170" x2="686" y2="292" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <rect x="646" y="222" width="80" height="16" fill="#FFF"/>
-  <text x="686" y="234" text-anchor="middle" class="f x">bamQuay</text>
+  <polyline points="1064,118 1140,118 1140,230" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#m10k)"/>
+  <text x="1152" y="176" class="f s halo">bamQuay</text>
 
-  <!-- Self loop on DangHienThiGoiY: boQua [conUngVienChuaBoQua] -->
-  <path d="M 654 344 L 654 390 L 724 390 L 724 346" fill="none" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="688" y="408" text-anchor="middle" class="f x">boQua [conUngVienChuaBoQua]</text>
+  <polyline points="1064,300 1064,368 846,368 846,422" fill="none" stroke="#1B5E20" stroke-width="1.5" marker-end="url(#m10g)"/>
+  <text x="974" y="360" text-anchor="middle" class="f xs halo">traKetQuaQuay</text>
+  <text x="974" y="384" text-anchor="middle" class="f g halo" style="fill:#1B5E20;">[trangThaiTK == HoatDong &amp;&amp; soHopLe &gt; 0]</text>
 
-  <!-- DangHienThiGoiY -> KhongCoUngVien: boQua [hetUngVienTrongPhien] -->
-  <line x1="610" y1="319" x2="480" y2="319" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="545" y="310" text-anchor="middle" class="f x">boQua</text>
-  <text x="545" y="335" text-anchor="middle" class="f i">[hetUngVienTrongPhien]</text>
+  <polyline points="1028,274 736,274 736,308 680,308" fill="none" stroke="#8A5A00" stroke-width="1.5" marker-end="url(#m10o)"/>
+  <text x="884" y="264" text-anchor="middle" class="f xs halo">traKetQuaQuay</text>
+  <text x="884" y="294" text-anchor="middle" class="f g halo" style="fill:#8A5A00;">[trangThaiTK == HoatDong &amp;&amp; soHopLe == 0]</text>
 
-  <!-- DangHienThiGoiY -> DaChotAn (chotAn) -->
-  <line x1="766" y1="319" x2="908" y2="319" stroke="#111" stroke-width="1.3" marker-end="url(#a10)"/>
-  <text x="837" y="310" text-anchor="middle" class="f x">chotAn</text>
-  <text x="837" y="335" text-anchor="middle" class="f i">[quanConCongKhai]</text>
+  <polyline points="1252,266 1272,266 1272,530 233,530 233,494" fill="none" stroke="#991B1B" stroke-width="1.5" marker-end="url(#m10r)"/>
+  <text x="748" y="522" text-anchor="middle" class="f g halo" style="fill:#991B1B;">traKetQuaQuay [trangThaiTK == BiKhoa || loiHeThong]</text>
 
-  <!-- SanSangQuay / DangHienThiGoiY / KhongCoUngVien -> DaHuy (thoatPhien) -->
-  <line x1="758" y1="146" x2="908" y2="146" stroke="#111" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#a10)"/>
-  <text x="834" y="138" text-anchor="middle" class="f x">thoatPhien</text>
+  <polyline points="1008,438 1190,438 1190,302" fill="none" stroke="#1B365D" stroke-width="1.4" marker-end="url(#m10b)"/>
+  <text x="1182" y="428" text-anchor="end" class="f i halo" style="fill:#1B365D;">bamQuay (lần mới)</text>
 
-  <path d="M 766 300 L 826 248 L 910 166" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#a10)"/>
-  <rect x="810" y="218" width="66" height="15" fill="#FFF"/>
-  <text x="843" y="229" text-anchor="middle" class="f x">thoatPhien</text>
+  <line x1="1008" y1="464" x2="1161" y2="464" stroke="#111" stroke-width="1.5" marker-end="url(#m10k)"/>
+  <text x="1084" y="482" text-anchor="middle" class="f s halo">moChiTietVaBanDo</text>
 
-  <!-- Traces summary box -->
-  <rect x="24" y="428" width="1052" height="54" rx="4" fill="#FAFAFA" stroke="#888" stroke-width="0.9"/>
-  <text x="38" y="447" class="f x"><tspan font-weight="bold">Vết tích cực:</tspan> ⟨KhoiTao, DangLoc, SanSangQuay, DangHienThiGoiY, DangHienThiGoiY (boQua), DaChotAn⟩</text>
-  <text x="38" y="467" class="f x"><tspan font-weight="bold">Vết ngoại lệ:</tspan> ⟨KhoiTao, DangLoc, KhongCoUngVien, DangLoc, SanSangQuay⟩   |   <tspan font-weight="bold">Vết bổ sung hợp lý:</tspan> ⟨KhoiTao, DangLoc, SanSangQuay, DaHuy⟩</text>
+  <polyline points="466,308 260,308 260,154" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#m10k)"/>
+  <text x="364" y="298" text-anchor="middle" class="f s halo">chonLaiNguon</text>
+
+  <line x1="186" y1="424" x2="186" y2="154" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m10r)"/>
+  <text x="174" y="346" text-anchor="end" class="f i halo" style="fill:#991B1B;">chonLaiNguon</text>
+  <text x="174" y="362" text-anchor="end" class="f xs halo" style="fill:#991B1B;">(sau đăng nhập lại)</text>
+
+  <line x1="130" y1="458" x2="55" y2="458" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m10r)"/>
+  <text x="92" y="446" text-anchor="middle" class="f s halo" style="fill:#991B1B;">dongTrang</text>
+
+  <!-- Hộp kiểm tra tính xác định và đồng bộ -->
+  <rect x="34" y="554" width="1232" height="62" rx="4" fill="#FAFAFA" stroke="#333" stroke-dasharray="5,3"/>
+  <text x="48" y="574" class="f s">Kiểm tra tính xác định (5 guard loại trừ lẫn nhau) &amp; Khớp 1-1 với ER + Event Trace + Code thật:</text>
+  <text x="48" y="592" class="f xs">• Từ DangTaiUngVien (nhanUngVienKhaDung): [soUngVien &gt; 0] vs [soUngVien == 0] rời nhau &amp; phủ kín.  • Từ DangXuLyQuay (traKetQuaQuay): 3 nhánh guard rời nhau &amp; phủ kín (gồm cả Tự chọn = [] → soHopLe == 0).</text>
+  <text x="48" y="608" class="f xs">• 7/7 giá trị trạng thái khớp 1-1 PhienRandom.trangThai trong ER (Hình 3.1) · 7/7 sự kiện vòng đời (chonLoaiVaNguon, nhanUngVienKhaDung, bamQuay, traKetQuaQuay, moChiTietVaBanDo, chonLaiNguon, dongTrang) khớp Event Trace.</text>
 </svg>

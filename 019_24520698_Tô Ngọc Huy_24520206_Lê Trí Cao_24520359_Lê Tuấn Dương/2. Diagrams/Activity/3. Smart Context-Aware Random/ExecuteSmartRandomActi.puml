@@ -1,13 +1,28 @@
 @startuml
-title Activity — 3. Execute Smart Context-Aware Random
+title Activity Swimlane — Chọn ngẫu nhiên từ mục đã lưu (UC-04, UC-05, REQ-05..08, REQ-N-01)
+|NguoiDung|
 start
-:User clicks 'Quay ngay!' button;
-:Fetch user's random_histories within Cooldown window (3–7 days);
-:Subtract Cooldown IDs and Session-Excluded IDs from constrained pool;
-if (Eligible pool >= 1 after Cooldown & Re-roll exclusion?) then (Yes)
-else (No / Handle Edge Case)
+:Mở /random, chọn loại (Quán/Món) & chế độ (Tất cả / Tự chọn);
+|PhanMemGrabMeFood|
+:Tải mục đã lưu, khử trùng đa bộ & lọc mục khả dụng;
+if (soUngVien > 0?) then (Có)
+  |NguoiDung|
+  :Bấm "Bắt đầu random";
+  |PhanMemGrabMeFood|
+  :Tái kiểm trạng thái TK & is_public (Quán và Quán cha);
+  if (TK HoatDong & Mục còn công khai?) then (Đạt)
+    fork
+      :Hiển thị thẻ gợi ý kết quả;
+    fork again
+      :Nạp liên kết trang chi tiết & Google Maps;
+    end fork
+    |NguoiDung|
+    :Mở trang chi tiết & xem Google Maps;
+  else (Không)
+    :Báo trạng thái rỗng hoặc từ chối khóa tài khoản;
+  endif
+else (Không)
+  :Hiển thị trạng thái rỗng & gợi ý lưu/chọn lại;
 endif
-:Re-verify target availability & execute uniform random selection;
-:Display Result Card (Photo, Price, Opening Hours, Area, Google Maps);
 stop
 @enduml

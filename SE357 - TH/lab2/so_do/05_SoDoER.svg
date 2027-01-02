@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="860" viewBox="0 0 1420 860">
+  <defs>
+    <marker id="m5k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
+    </marker>
+    <marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="m5r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="m5g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B5E20"/>
+    </marker>
+    <marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#8A5A00"/>
+    </marker>
+    <marker id="m5tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+    </marker>
+    <marker id="m5open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .f{font-family:"Times New Roman",Times,serif;fill:#111;}
+      .t{font-size:15px;font-weight:bold;}
+      .sub{font-size:11.5px;font-style:italic;fill:#333;}
+      .s{font-size:12px;font-weight:bold;}
+      .x{font-size:11px;}
+      .xs{font-size:10.5px;}
+      .i{font-size:11px;font-style:italic;fill:#222;}
+      .g{font-size:10.5px;font-weight:bold;fill:#1B365D;}
+      .r{font-size:10.5px;font-style:italic;fill:#8B1E1E;}
+      .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:7px;stroke-linejoin:round;}
+      .halog{paint-order:stroke;stroke:#F8FAFC;stroke-width:5px;stroke-linejoin:round;}
+    </style>
+  </defs>
+
+  <rect width="1420" height="860" fill="#FFF"/>
+  <rect x="8" y="8" width="1404" height="844" fill="#FFF" stroke="#222"/>
+  <text x="710" y="30" text-anchor="middle" class="f t">SƠ ĐỒ ER KHÁI NIỆM — HỆ THỐNG GRABMEFOOD (11 THỰC THỂ CHÍNH, 1 CHUYÊN BIỆT HÓA, 1 QH CÓ THUỘC TÍNH)</text>
+  <text x="710" y="47" text-anchor="middle" class="f sub">Phạm vi Release 1 (REQ-01..14, REQ-N-01..02) · Đồng bộ Bảng thuật ngữ v2 &amp; schema PostgreSQL/Supabase thực tế</text>
+
+  <!-- Thực thể 1: TaiKhoan (lớp cha) -->
+  <rect x="46" y="84" width="278" height="86" fill="#EDF2F7" stroke="#111" stroke-width="1.6"/>
+  <line x1="46" y1="110" x2="324" y2="110" stroke="#111"/>
+  <text x="185" y="102" text-anchor="middle" class="f s">TaiKhoan (auth.users + account_states)</text>
+  <text x="56" y="128" class="f xs">maTK (PK), email, vaiTro,</text>
+  <text x="56" y="144" class="f xs">trangThaiTK {HoatDong, BiKhoa}</text>
+  <text x="56" y="160" class="f i">(Chuyên biệt hóa rời nhau, đầy đủ)</text>
+
+  <!-- Tam giác chuyên biệt hóa -->
+  <line x1="185" y1="170" x2="185" y2="196" stroke="#111" stroke-width="1.4"/>
+  <polygon points="185,170 175,186 195,186" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="112" y1="196" x2="274" y2="196" stroke="#111" stroke-width="1.4"/>
+  <line x1="112" y1="196" x2="112" y2="214" stroke="#111" stroke-width="1.4"/>
+  <line x1="274" y1="196" x2="274" y2="214" stroke="#111" stroke-width="1.4"/>
+
+  <!-- Lớp con 1a: NguoiDung -->
+  <rect x="38" y="214" width="148" height="58" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="38" y1="238" x2="186" y2="238" stroke="#111"/>
+  <text x="112" y="231" text-anchor="middle" class="f s">NguoiDung</text>
+  <text x="48" y="256" class="f xs">tenHienThi, ngonNgu</text>
+
+  <!-- Lớp con 1b: QuanTriVien -->
+  <rect x="204" y="214" width="140" height="58" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="204" y1="238" x2="344" y2="238" stroke="#111"/>
+  <text x="274" y="231" text-anchor="middle" class="f s">QuanTriVien</text>
+  <text x="214" y="256" class="f xs">quyenQuanTri</text>
+
+  <!-- Thực thể 2: BoSuuTap -->
+  <rect x="36" y="360" width="190" height="82" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.5"/>
+  <line x1="36" y1="384" x2="226" y2="384" stroke="#1B5E20"/>
+  <text x="131" y="377" text-anchor="middle" class="f s">BoSuuTap (collections)</text>
+  <text x="46" y="402" class="f xs">maBST (PK), tenBST (1..80 kt),</text>
+  <text x="46" y="418" class="f xs">loaiMuc {Quan, Mon}</text>
+  <text x="46" y="434" class="f i">(Mỗi bộ chỉ chứa 1 loại)</text>
+
+  <!-- Thực thể 3: LuuMuc (Quan hệ có thuộc tính) -->
+  <rect x="356" y="356" width="222" height="90" fill="#FFF" stroke="#111" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="356" y1="380" x2="578" y2="380" stroke="#111" stroke-dasharray="4,2"/>
+  <text x="467" y="373" text-anchor="middle" class="f s">LuuMuc (saved_items · QH có TT)</text>
+  <text x="365" y="398" class="f xs">loaiDich {Quan, Mon}, maDich,</text>
+  <text x="365" y="414" class="f xs">thoiDiemLuu</text>
+  <text x="365" y="430" class="f i">(Không FK cứng; dấu không khả dụng</text>
+  <text x="365" y="442" class="f i">suy xuất lúc đọc, không lưu payload ẩn)</text>
+
+  <!-- Thực thể 4: PhienRandom -->
+  <rect x="38" y="528" width="286" height="106" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.5"/>
+  <line x1="38" y1="552" x2="324" y2="552" stroke="#8A5A00"/>
+  <text x="181" y="545" text-anchor="middle" class="f s">PhienRandom (Vòng đời chọn ngẫu nhiên)</text>
+  <text x="48" y="570" class="f xs">maPhien (PK), loaiMuc {Quan, Mon},</text>
+  <text x="48" y="586" class="f xs">cheDoNguon {TatCaKhuTrung, TuChon},</text>
+  <text x="48" y="602" class="f xs">trangThai ∈ {DangChonNguon, DangTaiUngVien,</text>
+  <text x="48" y="618" class="f xs">SanSangQuay, DangXuLyQuay, DaCoKetQua,</text>
+  <text x="48" y="630" class="f xs">DanhSachRong, BiTuChoi_Loi}</text>
+
+  <!-- Thực thể 5: ThongBao -->
+  <rect x="38" y="680" width="286" height="82" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="38" y1="704" x2="324" y2="704" stroke="#111"/>
+  <text x="181" y="697" text-anchor="middle" class="f s">ThongBao (notifications)</text>
+  <text x="48" y="722" class="f xs">maTB (PK), loaiSuKien (5 loại),</text>
+  <text x="48" y="738" class="f xs">daDoc, khoaChongTrung, duongDan</text>
+  <text x="48" y="754" class="f i">(Realtime · Lưu tối đa 90 ngày)</text>
+
+  <!-- Thực thể 6: QuanAn -->
+  <rect x="708" y="218" width="268" height="114" fill="#EDF2F7" stroke="#111" stroke-width="1.6"/>
+  <line x1="708" y1="244" x2="976" y2="244" stroke="#111"/>
+  <text x="842" y="236" text-anchor="middle" class="f s">QuanAn (restaurants)</text>
+  <text x="718" y="262" class="f xs">maQuan (PK), slug, tenVI/EN,</text>
+  <text x="718" y="278" class="f xs">diaChi, mapUrl, toaDo (lat/lng),</text>
+  <text x="718" y="294" class="f xs">anhKey, trangThai {CongKhai, An}</text>
+  <text x="718" y="310" class="f i">(Không nháp; dữ liệu demo gắn nhãn UI)</text>
+
+  <!-- Thực thể 7: MonAn -->
+  <rect x="708" y="432" width="268" height="106" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <line x1="708" y1="456" x2="976" y2="456" stroke="#111"/>
+  <text x="842" y="449" text-anchor="middle" class="f s">MonAn (dishes)</text>
+  <text x="718" y="474" class="f xs">maMon (PK), tenVI/EN, moTaVI/EN,</text>
+  <text x="718" y="490" class="f xs">giaThamKhaoVND (≥ 0), anhKey,</text>
+  <text x="718" y="506" class="f xs">trangThai {CongKhai, An}</text>
+  <text x="718" y="522" class="f i">(Khả dụng công khai khi cả Quán cha CongKhai)</text>
+
+  <!-- Thực thể 8: KhuVuc -->
+  <rect x="1136" y="84" width="244" height="80" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="1136" y1="108" x2="1380" y2="108" stroke="#111"/>
+  <text x="1258" y="101" text-anchor="middle" class="f s">KhuVuc (areas)</text>
+  <text x="1146" y="126" class="f xs">maKV (PK), slug, tenVI/EN, thuTu</text>
+  <text x="1146" y="144" class="f i">(KTX A, KTX B, Chợ đêm &amp; TP.HCM)</text>
+
+  <!-- Thực thể 9: DanhSachTuyenChon -->
+  <rect x="1136" y="218" width="244" height="84" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="1136" y1="242" x2="1380" y2="242" stroke="#111"/>
+  <text x="1258" y="235" text-anchor="middle" class="f s">DanhSachTuyenChon</text>
+  <text x="1146" y="260" class="f xs">maTC (PK), slug, tieuDeVI/EN,</text>
+  <text x="1146" y="276" class="f xs">trangThai {CongKhai, An}</text>
+  <text x="1146" y="292" class="f i">(editorial_selections / selection_items)</text>
+
+  <!-- Thực thể 10: BaiViet -->
+  <rect x="1136" y="346" width="244" height="82" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="1136" y1="370" x2="1380" y2="370" stroke="#111"/>
+  <text x="1258" y="363" text-anchor="middle" class="f s">BaiViet (articles)</text>
+  <text x="1146" y="388" class="f xs">maBV (PK), slug, tieuDeVI/EN,</text>
+  <text x="1146" y="404" class="f xs">noiDungVI/EN, anhKey,</text>
+  <text x="1146" y="420" class="f xs">trangThai {CongKhai, An}</text>
+
+  <!-- Thực thể 11: BinhLuan -->
+  <rect x="1136" y="484" width="244" height="96" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="1136" y1="508" x2="1380" y2="508" stroke="#111"/>
+  <text x="1258" y="501" text-anchor="middle" class="f s">BinhLuan (comments)</text>
+  <text x="1146" y="526" class="f xs">maBL (PK), loaiDich {Quan, Mon},</text>
+  <text x="1146" y="542" class="f xs">noiDungChu (1..2000 kt), maBLCha</text>
+  <text x="1146" y="558" class="f i">(Không chấm sao · Tối đa 1 cấp)</text>
+  <text x="1146" y="572" class="f i">(Xóa cha cascade replies)</text>
+
+  <!-- Thực thể 12: BienNhanThaoTac và TaiSanAnh -->
+  <rect x="498" y="672" width="446" height="92" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <line x1="498" y1="696" x2="944" y2="696" stroke="#111"/>
+  <text x="721" y="689" text-anchor="middle" class="f s">BienNhanThaoTac (account/catalog_operations · TaiSanAnh / catalog_assets)</text>
+  <text x="508" y="714" class="f xs">maThaoTac (PK), loaiTacVu {Khoa, Mo, Xoa, CongKhaiAnh}, khoaAnh</text>
+  <text x="508" y="730" class="f xs">trangThai: TK {DangXuLy, LoiMotPhan, HoanTat} · Catalog {+ DaHuy}</text>
+  <text x="508" y="747" class="f i">(Dọn biên nhận TK hoàn tất sau 30 ngày · Ảnh JPEG/PNG ≤ 5 MiB, ≤ 20 MP)</text>
+
+  <!-- Các mối quan hệ với đầy đủ vai trò 2 đầu -->
+
+  <!-- NguoiDung sở hữu BoSuuTap -->
+  <line x1="134" y1="272" x2="134" y2="360" stroke="#111" stroke-width="1.3"/>
+  <text x="142" y="290" class="f xs halo">1 (chuSoHuu)</text>
+  <text x="142" y="318" class="f s halo">soHuu</text>
+  <text x="142" y="350" class="f xs halo">0..* (boCuaToi)</text>
+
+  <!-- BoSuuTap chứa LuuMuc -->
+  <line x1="226" y1="400" x2="356" y2="400" stroke="#111" stroke-width="1.3"/>
+  <text x="230" y="391" class="f xs halo">1 (boChua)</text>
+  <text x="320" y="418" text-anchor="middle" class="f i halo">chuaMuc</text>
+  <text x="350" y="391" text-anchor="end" class="f xs halo">0..* (mucLuu)</text>
+
+  <!-- LuuMuc tham chiếu QuanAn và MonAn -->
+  <polyline points="578,384 666,384 666,292 708,292" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="603" y="375" class="f xs halo">0..* (mucLuu)</text>
+  <text x="634" y="346" text-anchor="middle" class="f i halo">thamChieu</text>
+  <text x="702" y="282" text-anchor="end" class="f xs halo">0..1 (dichQuan)</text>
+
+  <polyline points="578,424 666,424 666,464 708,464" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="603" y="440" class="f xs halo">0..* (mucLuu)</text>
+  <text x="690" y="480" text-anchor="end" class="f xs halo">0..1 (dichMon)</text>
+
+  <!-- NguoiDung thực hiện PhienRandom -->
+  <polyline points="38,244 20,244 20,578 38,578" fill="none" stroke="#8A5A00" stroke-width="1.3"/>
+  <text x="26" y="294" class="f xs halo" style="fill:#8A5A00;">1 (nguoiQuay)</text>
+  <text x="26" y="478" class="f s halo" style="fill:#8A5A00;">thucHien</text>
+  <text x="26" y="514" class="f xs halo" style="fill:#8A5A00;">0..* (phienQuay)</text>
+
+  <!-- PhienRandom gợi ý QuanAn hoặc MonAn -->
+  <polyline points="324,562 696,562 696,504 708,504" fill="none" stroke="#8A5A00" stroke-width="1.3"/>
+  <polyline points="696,504 696,316 708,316" fill="none" stroke="#8A5A00" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="488" y="554" text-anchor="middle" class="f xs halo" style="fill:#8A5A00;">0..* (luotQuay) — goiY — 0..1 (ketQuaKhaDung)</text>
+
+  <!-- NguoiDung nhận ThongBao -->
+  <polyline points="170,272 170,304 286,304 286,494 348,494 348,720 324,720" fill="none" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="466" y="498" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">1 (nguoiNhan) — nhanTB — 0..* (hopThu)</text>
+
+  <!-- QuanTriVien quản lý Catalog -->
+  <line x1="344" y1="230" x2="708" y2="230" stroke="#111" stroke-width="1.3"/>
+  <text x="548" y="222" text-anchor="middle" class="f xs halo">1 (bienTap) — quanLyCatalog — 0..* (noiDung)</text>
+  <polyline points="384,230 384,186 1048,186 1048,380 1136,380" fill="none" stroke="#111" stroke-width="1.15" stroke-dasharray="4,2"/>
+  <line x1="1048" y1="246" x2="1136" y2="246" stroke="#111" stroke-width="1.15" stroke-dasharray="4,2"/>
+
+  <!-- QuanTriVien khởi tạo BienNhanThaoTac -->
+  <polyline points="344,254 596,254 596,672" fill="none" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="588" y="656" text-anchor="end" class="f xs halo" style="fill:#991B1B;">1 (nguoiKhoiTao) — khoiTao — 0..* (bienNhan)</text>
+
+  <!-- QuanAn phục vụ MonAn -->
+  <line x1="842" y1="332" x2="842" y2="432" stroke="#111" stroke-width="1.5"/>
+  <text x="850" y="352" class="f xs halo">1 (quanCha)</text>
+  <text x="850" y="386" class="f s halo">phucVu</text>
+  <text x="850" y="420" class="f xs halo">0..* (monThuocQuan)</text>
+
+  <!-- QuanAn thuộc KhuVuc -->
+  <polyline points="842,218 842,122 1136,122" fill="none" stroke="#111" stroke-width="1.3"/>
+  <text x="850" y="202" class="f xs halo">0..* (quan)</text>
+  <text x="988" y="114" text-anchor="middle" class="f s halo">thuocKV</text>
+  <text x="1128" y="140" text-anchor="end" class="f xs halo">0..* (khuVucGan)</text>
+
+  <!-- QuanAn và MonAn thuộc DanhSachTuyenChon (selection_items) -->
+  <line x1="976" y1="282" x2="1136" y2="282" stroke="#111" stroke-width="1.3"/>
+  <polyline points="976,464 1026,464 1026,282" fill="none" stroke="#111" stroke-width="1.3"/>
+  <text x="980" y="272" class="f xs halo">0..* (mucTC)</text>
+  <text x="1088" y="272" text-anchor="middle" class="f s halo">chuaMucTC</text>
+  <text x="1132" y="298" text-anchor="end" class="f xs halo">0..* (tuyenChon)</text>
+
+  <!-- QuanAn và MonAn có BinhLuan -->
+  <line x1="976" y1="514" x2="1136" y2="514" stroke="#111" stroke-width="1.3"/>
+  <polyline points="976,316 1004,316 1004,514" fill="none" stroke="#111" stroke-width="1.3"/>
+  <text x="982" y="505" class="f xs halo">1 (dichBL)</text>
+  <text x="1064" y="532" text-anchor="middle" class="f s halo">coBL</text>
+  <text x="1130" y="505" text-anchor="end" class="f xs halo">0..* (nhanXet)</text>
+
+  <!-- TaiKhoan viết BinhLuan -->
+  <polyline points="260,84 260,66 1398,66 1398,532 1380,532" fill="none" stroke="#1B365D" stroke-width="1.25"/>
+  <text x="820" y="61" text-anchor="middle" class="f xs halo" style="fill:#1B365D;">1 (tacGia) — vietBL — 0..* (binhLuan)</text>
+
+  <!-- BinhLuan tự tham chiếu trả lời 1 cấp -->
+  <path d="M 1216,580 C 1216,620 1300,620 1300,580" fill="none" stroke="#111" stroke-width="1.3"/>
+  <text x="1206" y="602" text-anchor="end" class="f xs halo">0..1 (blGoc)</text>
+  <text x="1258" y="636" text-anchor="middle" class="f s halo">traLoi1Cap</text>
+  <text x="1310" y="602" class="f xs halo">0..* (blPhanHoi)</text>
+
+  <!-- Hộp chú thích ràng buộc miền -->
+  <rect x="36" y="778" width="1348" height="60" rx="4" fill="#FAFAFA" stroke="#333" stroke-dasharray="5,3"/>
+  <text x="50" y="798" class="f s">Ràng buộc miền mã hóa bằng bội số &amp; Đồng bộ repo GRABMEFOOD:</text>
+  <text x="50" y="814" class="f xs">(1) Mỗi MonAn thuộc đúng 1 QuanAn (1 : 0..*); (2) QuanAn–KhuVuc là nhiều–nhiều (0..* : 0..*, hỗ trợ vùng giáp ranh LOG-08); (3) DanhSachTuyenChon chứa cả QuanAn &amp; MonAn (selection_items);</text>
+  <text x="50" y="829" class="f xs">(4) BinhLuan tối đa 1 cấp (0..1 : 0..*), gắn trên QuanAn/MonAn &amp; do TaiKhoan viết; (5) LuuMuc tham chiếu 0..1 không FK cứng; (6) BienNhanThaoTac theo dõi cả TaiSanAnh (catalog_assets) &amp; DFD D1–D4.</text>
+</svg>

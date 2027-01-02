@@ -1,22 +1,32 @@
 @startuml
-left to right direction
-actor Guest
-actor "Registered User" as User
-actor Admin
-Guest <|-- User
-User <|-- Admin
-rectangle "GrabMeFood System" {
-  usecase "Public Discovery, Search & Map" as S1
-  usecase "Authentication & Profile" as S2
-  usecase "Private Collections" as S3
-  usecase "Smart Context-Aware Random (CORE)" as S4
-  usecase "Community Comments & Notifications" as S5
-  usecase "Admin Catalog, Moderation & Accounts" as S6
+title GrabMeFood — System Use Case Diagram (UC-01..UC-09, Release 1)
+actor KhachVangLai
+actor NguoiDung
+actor QuanTriVien
+NguoiDung -|> KhachVangLai
+rectangle "GrabMeFood (Release 1)" {
+  usecase "UC-01: Khám phá, tìm kiếm, bản đồ & bài viết" as UC01
+  usecase "UC-02: Quản lý bộ sưu tập & lưu mục" as UC02
+  usecase "UC-03: Xác thực phiên & kiểm tra khóa TK" as UC03
+  usecase "UC-04: Chọn ngẫu nhiên 2 chế độ từ mục đã lưu" as UC04
+  usecase "UC-05: Xử lý trạng thái rỗng & gợi ý chọn lại" as UC05
+  usecase "UC-06: Bình luận chữ & trả lời 1 cấp" as UC06
+  usecase "UC-07: Xem hộp thông báo Realtime" as UC07
+  usecase "UC-08: Quản trị Catalog, ảnh & xóa bình luận" as UC08
+  usecase "UC-09: Khóa/mở/xóa tài khoản (P3) & broadcast" as UC09
 }
-Guest --> S1
-Guest --> S2
-User --> S3
-User --> S4
-User --> S5
-Admin --> S6
+KhachVangLai --> UC01
+NguoiDung --> UC02
+NguoiDung --> UC04
+NguoiDung --> UC06
+NguoiDung --> UC07
+QuanTriVien --> UC08
+QuanTriVien --> UC09
+UC02 ..> UC03 : <<include>>
+UC04 ..> UC03 : <<include>>
+UC06 ..> UC03 : <<include>>
+UC07 ..> UC03 : <<include>>
+UC08 ..> UC03 : <<include>>
+UC09 ..> UC03 : <<include>>
+UC05 ..> UC04 : <<extend>> [soUngVien == 0]
 @enduml

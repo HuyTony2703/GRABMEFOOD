@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680">
+  <defs>
+    <marker id="m8ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
+    </marker>
+    <marker id="m8ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="m8ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="m8ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B5E20"/>
+    </marker>
+    <marker id="m8ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#8A5A00"/>
+    </marker>
+    <marker id="m8atri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+    </marker>
+    <marker id="m8aopen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .f{font-family:"Times New Roman",Times,serif;fill:#111;}
+      .t{font-size:15px;font-weight:bold;}
+      .sub{font-size:11.5px;font-style:italic;fill:#333;}
+      .s{font-size:12px;font-weight:bold;}
+      .x{font-size:11px;}
+      .xs{font-size:10.5px;}
+      .i{font-size:11px;font-style:italic;fill:#222;}
+      .g{font-size:10.5px;font-weight:bold;fill:#1B365D;}
+      .r{font-size:10.5px;font-style:italic;fill:#8B1E1E;}
+      .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:7px;stroke-linejoin:round;}
+      .halog{paint-order:stroke;stroke:#F8FAFC;stroke-width:5px;stroke-linejoin:round;}
+    </style>
+  </defs>
+
+  <rect width="1280" height="680" fill="#FFF"/>
+  <rect x="8" y="8" width="1264" height="664" fill="#FFF" stroke="#222"/>
+  <text x="640" y="32" text-anchor="middle" class="f t">EVENT TRACE KỊCH BẢN TÍCH CỰC — CHỌN NGẪU NHIÊN TỪ MỤC ĐÃ LƯU &amp; MỞ GOOGLE MAPS (REQ-05, REQ-06, REQ-N-01)</text>
+
+  <!-- 5 tuyến vòng đời -->
+  <rect x="32" y="50" width="152" height="38" rx="5" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="108" y="74" text-anchor="middle" class="f s">NguoiDung</text>
+
+  <rect x="324" y="50" width="176" height="38" rx="5" fill="#ECFDF5" stroke="#1B5E20" stroke-width="1.5"/>
+  <text x="412" y="74" text-anchor="middle" class="f s">PhanMemGrabMeFood</text>
+
+  <rect x="602" y="50" width="156" height="38" rx="5" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="680" y="74" text-anchor="middle" class="f s">HoSoCaNhan</text>
+
+  <rect x="864" y="50" width="168" height="38" rx="5" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="948" y="74" text-anchor="middle" class="f s">DanhMucQuanMon</text>
+
+  <rect x="1104" y="50" width="148" height="38" rx="5" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="1178" y="74" text-anchor="middle" class="f s">GoogleMaps</text>
+
+  <line x1="108" y1="88" x2="108" y2="658" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="412" y1="88" x2="412" y2="658" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="680" y1="88" x2="680" y2="658" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="948" y1="88" x2="948" y2="658" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="1178" y1="88" x2="1178" y2="658" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+  <!-- Bước 1 đến 6: Chọn nguồn và nạp ứng viên khả dụng -->
+  <line x1="108" y1="120" x2="410" y2="120" stroke="#111" stroke-width="1.4" marker-end="url(#m8ak)"/>
+  <text x="260" y="112" text-anchor="middle" class="f s halo">1. chonLoaiVaNguon(loai=Quan, cheDo=TatCaKhuTrung)</text>
+
+  <line x1="412" y1="156" x2="678" y2="156" stroke="#111" stroke-width="1.3" marker-end="url(#m8ak)"/>
+  <text x="546" y="148" text-anchor="middle" class="f xs halo">2. docLuuMuc(maTK, loai=Quan)</text>
+
+  <line x1="680" y1="190" x2="414" y2="190" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m8ak)"/>
+  <text x="546" y="182" text-anchor="middle" class="f xs halo">3. dsLuuMuc(dsKhuTrung, soLuu=4)</text>
+
+  <line x1="412" y1="224" x2="946" y2="224" stroke="#111" stroke-width="1.3" marker-end="url(#m8ak)"/>
+  <text x="680" y="216" text-anchor="middle" class="f xs halo">4. taiKiemCongKhai(dsMaDich)</text>
+
+  <line x1="948" y1="258" x2="414" y2="258" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m8ak)"/>
+  <text x="680" y="250" text-anchor="middle" class="f xs halo">5. dsKhaDung(ds=[Q1..Q4], is_public=true)</text>
+
+  <!-- Tự tương tác: PhanMemGrabMeFood chốt tập ứng viên khả dụng -->
+  <polyline points="412,282 454,282 454,308 414,308" fill="none" stroke="#1B5E20" stroke-width="1.5" marker-end="url(#m8ag)"/>
+  <text x="462" y="299" class="f s halo" style="fill:#1B5E20;">6. nhanUngVienKhaDung(soUngVien=4)</text>
+
+  <!-- Bước 7 đến 15: Bấm quay, tái kiểm bảo mật/khả dụng và mở bản đồ -->
+  <line x1="108" y1="344" x2="410" y2="344" stroke="#1B365D" stroke-width="1.6" marker-end="url(#m8ab)"/>
+  <text x="260" y="336" text-anchor="middle" class="f s halo" style="fill:#1B365D;">7. bamQuay(maPhien, cheDo=TatCaKhuTrung)</text>
+
+  <line x1="412" y1="378" x2="678" y2="378" stroke="#111" stroke-width="1.3" marker-end="url(#m8ak)"/>
+  <text x="546" y="370" text-anchor="middle" class="f xs halo">8. kiemTrangThaiTK(maTK)</text>
+
+  <line x1="680" y1="412" x2="414" y2="412" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m8ak)"/>
+  <text x="546" y="404" text-anchor="middle" class="f xs halo">9. trangThaiTK(HoatDong)</text>
+
+  <line x1="412" y1="446" x2="946" y2="446" stroke="#111" stroke-width="1.3" marker-end="url(#m8ak)"/>
+  <text x="680" y="438" text-anchor="middle" class="f xs halo">10. taiKiemCongKhai([Q1..Q4]) [REQ-N-01]</text>
+
+  <line x1="948" y1="480" x2="414" y2="480" stroke="#111" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m8ak)"/>
+  <text x="680" y="472" text-anchor="middle" class="f xs halo">11. dsKhaDung([Q1..Q4], soHopLe=4)</text>
+
+  <!-- Tự tương tác: PhanMemGrabMeFood chọn ngẫu nhiên đồng đều -->
+  <polyline points="412,504 454,504 454,530 414,530" fill="none" stroke="#1B5E20" stroke-width="1.5" marker-end="url(#m8ag)"/>
+  <text x="462" y="521" class="f s halo" style="fill:#1B5E20;">12. traKetQuaQuay(trangThaiTK=HoatDong, soHopLe=4, chon=Q1)</text>
+
+  <line x1="412" y1="566" x2="110" y2="566" stroke="#1B5E20" stroke-width="1.6" marker-end="url(#m8ag)"/>
+  <text x="260" y="558" text-anchor="middle" class="f s halo" style="fill:#1B5E20;">13. hienThiKetQua(Phở Bò Bắc Hải — KTX Khu A)</text>
+
+  <line x1="108" y1="602" x2="410" y2="602" stroke="#111" stroke-width="1.3" marker-end="url(#m8ak)"/>
+  <text x="260" y="594" text-anchor="middle" class="f s halo">14. moChiTietVaBanDo(maQuan=Q1)</text>
+
+  <line x1="412" y1="638" x2="1176" y2="638" stroke="#111" stroke-width="1.4" marker-end="url(#m8ak)"/>
+  <text x="795" y="630" text-anchor="middle" class="f s halo">15. moChiDuong(mapUrl, toaDo=10.8781,106.8065)</text>
+</svg>

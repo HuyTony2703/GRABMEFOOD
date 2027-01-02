@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660">
+  <defs>
+    <marker id="m9k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
+    </marker>
+    <marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="m9r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="m9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B5E20"/>
+    </marker>
+    <marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#8A5A00"/>
+    </marker>
+    <marker id="m9tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+    </marker>
+    <marker id="m9open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .f{font-family:"Times New Roman",Times,serif;fill:#111;}
+      .t{font-size:15px;font-weight:bold;}
+      .sub{font-size:11.5px;font-style:italic;fill:#333;}
+      .s{font-size:12px;font-weight:bold;}
+      .x{font-size:11px;}
+      .xs{font-size:10.5px;}
+      .i{font-size:11px;font-style:italic;fill:#222;}
+      .g{font-size:10.5px;font-weight:bold;fill:#1B365D;}
+      .r{font-size:10.5px;font-style:italic;fill:#8B1E1E;}
+      .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:7px;stroke-linejoin:round;}
+      .halog{paint-order:stroke;stroke:#F8FAFC;stroke-width:5px;stroke-linejoin:round;}
+    </style>
+  </defs>
+
+  <rect width="1280" height="660" fill="#FFF"/>
+  <rect x="8" y="8" width="1264" height="644" fill="#FFF" stroke="#222"/>
+  <text x="640" y="32" text-anchor="middle" class="f t">SƠ ĐỒ ACTIVITY 4 SWIMLANE — LUỒNG CHỌN NGẪU NHIÊN &amp; ĐỒNG BỘ ẨN QUÁN (REQ-05..08, REQ-N-01)</text>
+
+  <!-- 4 làn trách nhiệm (Swimlanes) -->
+  <rect x="24" y="50" width="140" height="130" fill="#EFF6FF" stroke="#444"/>
+  <rect x="164" y="50" width="1092" height="130" fill="#FFF" stroke="#444"/>
+  <text x="94" y="110" text-anchor="middle" class="f s">NguoiDung</text>
+  <text x="94" y="128" text-anchor="middle" class="f i">(Sinh viên)</text>
+
+  <rect x="24" y="180" width="140" height="266" fill="#ECFDF5" stroke="#444"/>
+  <rect x="164" y="180" width="1092" height="266" fill="#FFF" stroke="#444"/>
+  <text x="94" y="308" text-anchor="middle" class="f s">PhanMem</text>
+  <text x="94" y="326" text-anchor="middle" class="f s">GrabMeFood</text>
+
+  <rect x="24" y="446" width="140" height="94" fill="#FEF7E0" stroke="#444"/>
+  <rect x="164" y="446" width="1092" height="94" fill="#FFF" stroke="#444"/>
+  <text x="94" y="497" text-anchor="middle" class="f s">GoogleMaps</text>
+
+  <rect x="24" y="540" width="140" height="96" fill="#FCE8E6" stroke="#444"/>
+  <rect x="164" y="540" width="1092" height="96" fill="#FFF" stroke="#444"/>
+  <text x="94" y="582" text-anchor="middle" class="f s" style="fill:#7F1D1D;">QuanTriVien</text>
+  <text x="94" y="600" text-anchor="middle" class="f i">(Sự kiện đồng thời)</text>
+
+  <!-- Các nút hoạt động làn 1: NguoiDung -->
+  <circle cx="204" cy="114" r="11" fill="#111"/>
+  <line x1="215" y1="114" x2="254" y2="114" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+
+  <rect x="256" y="84" width="194" height="60" rx="12" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="353" y="110" text-anchor="middle" class="f xs">Mở /random, chọn loại</text>
+  <text x="353" y="128" text-anchor="middle" class="f xs">(Quán/Món) &amp; nguồn</text>
+
+  <rect x="598" y="84" width="166" height="60" rx="12" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="681" y="110" text-anchor="middle" class="f xs">Bấm "Bắt đầu</text>
+  <text x="681" y="128" text-anchor="middle" class="f xs">random"</text>
+
+  <rect x="1084" y="84" width="148" height="60" rx="12" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="1158" y="110" text-anchor="middle" class="f xs">Mở chi tiết &amp;</text>
+  <text x="1158" y="128" text-anchor="middle" class="f xs">bấm Google Maps</text>
+
+  <!-- Các nút hoạt động làn 2: PhanMemGrabMeFood -->
+  <rect x="256" y="210" width="194" height="60" rx="12" fill="#F0FDF4" stroke="#1B5E20" stroke-width="1.5"/>
+  <text x="353" y="236" text-anchor="middle" class="f xs">Tải mục đã lưu, khử trùng</text>
+  <text x="353" y="254" text-anchor="middle" class="f xs">ID &amp; lọc mục khả dụng</text>
+
+  <polygon points="528,210 562,240 528,270 494,240" fill="#FEF7E0" stroke="#111" stroke-width="1.4"/>
+  <text x="528" y="244" text-anchor="middle" class="f s">≥ 1?</text>
+
+  <rect x="598" y="210" width="166" height="60" rx="12" fill="#F0FDF4" stroke="#1B5E20" stroke-width="1.5"/>
+  <text x="681" y="236" text-anchor="middle" class="f xs">Tái kiểm TK (HoatDong)</text>
+  <text x="681" y="254" text-anchor="middle" class="f xs">&amp; is_public (REQ-N-01)</text>
+
+  <polygon points="834,210 870,240 834,270 798,240" fill="#FEF7E0" stroke="#111" stroke-width="1.4"/>
+  <text x="834" y="244" text-anchor="middle" class="f xs" style="font-weight:bold;">Hợp lệ?</text>
+
+  <!-- Thanh Fork, 2 hoạt động song song, thanh Join -->
+  <rect x="908" y="196" width="8" height="92" rx="2" fill="#111"/>
+  <text x="912" y="191" text-anchor="middle" class="f i">Fork</text>
+
+  <rect x="936" y="197" width="144" height="38" rx="10" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <text x="1008" y="220" text-anchor="middle" class="f xs">Hiển thị thẻ gợi ý</text>
+
+  <rect x="936" y="247" width="144" height="40" rx="10" fill="#FFF" stroke="#111" stroke-width="1.4"/>
+  <text x="1008" y="264" text-anchor="middle" class="f xs">Nạp ảnh &amp; link</text>
+  <text x="1008" y="279" text-anchor="middle" class="f xs">trang chi tiết</text>
+
+  <rect x="1100" y="196" width="8" height="92" rx="2" fill="#111"/>
+  <text x="1104" y="191" text-anchor="middle" class="f i">Join</text>
+
+  <!-- Nhánh rỗng và nhánh từ chối 401 -->
+  <rect x="434" y="346" width="188" height="58" rx="12" fill="#FEF7E0" stroke="#8A5A00" stroke-width="1.5"/>
+  <text x="528" y="370" text-anchor="middle" class="f xs">Báo trạng thái rỗng</text>
+  <text x="528" y="388" text-anchor="middle" class="f xs">&amp; gợi ý lưu / chọn lại</text>
+
+  <rect x="748" y="346" width="174" height="58" rx="12" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="835" y="370" text-anchor="middle" class="f xs" style="fill:#7F1D1D;">Từ chối HTTP 401</text>
+  <text x="835" y="388" text-anchor="middle" class="f xs" style="fill:#7F1D1D;">(tài khoản bị khóa)</text>
+  <circle cx="972" cy="375" r="13" fill="#FFF" stroke="#991B1B" stroke-width="1.6"/>
+  <circle cx="972" cy="375" r="8" fill="#991B1B"/>
+  <line x1="922" y1="375" x2="957" y2="375" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m9r)"/>
+
+  <!-- Làn 3: GoogleMaps -->
+  <rect x="1064" y="466" width="172" height="52" rx="12" fill="#FFF" stroke="#111" stroke-width="1.5"/>
+  <text x="1150" y="496" text-anchor="middle" class="f xs">Mở chỉ đường Google Maps</text>
+  <circle cx="988" cy="492" r="13" fill="#FFF" stroke="#111" stroke-width="1.6"/>
+  <circle cx="988" cy="492" r="8" fill="#111"/>
+  <line x1="1064" y1="492" x2="1003" y2="492" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+
+  <!-- Làn 4: Sự kiện đồng thời của QuanTriVien -->
+  <circle cx="204" cy="592" r="10" fill="#991B1B"/>
+  <text x="208" y="572" text-anchor="middle" class="f xs" style="fill:#7F1D1D;font-style:italic;">Kích hoạt độc lập</text>
+  <line x1="214" y1="592" x2="254" y2="592" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m9r)"/>
+  <rect x="256" y="566" width="196" height="52" rx="12" fill="#FFF" stroke="#991B1B" stroke-width="1.4"/>
+  <text x="354" y="596" text-anchor="middle" class="f xs" style="fill:#7F1D1D;">Admin ẩn/xóa quán (nếu xảy ra)</text>
+
+  <line x1="452" y1="592" x2="508" y2="592" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m9r)"/>
+  <rect x="510" y="564" width="276" height="56" rx="12" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.4"/>
+  <text x="648" y="588" text-anchor="middle" class="f xs">Cập nhật is_public=false, giữ dấu</text>
+  <text x="648" y="606" text-anchor="middle" class="f xs">Không khả dụng &amp; gửi TB Realtime</text>
+  <circle cx="842" cy="592" r="12" fill="#FFF" stroke="#991B1B" stroke-width="1.5"/>
+  <circle cx="842" cy="592" r="7" fill="#991B1B"/>
+  <line x1="786" y1="592" x2="828" y2="592" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m9r)"/>
+
+  <line x1="646" y1="564" x2="646" y2="272" stroke="#991B1B" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m9r)"/>
+  <text x="654" y="432" class="f i halo" style="fill:#991B1B;">tác động is_public</text>
+
+  <!-- Luồng điều khiển chính -->
+  <line x1="353" y1="144" x2="353" y2="208" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+  <line x1="450" y1="240" x2="492" y2="240" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+
+  <polyline points="562,240 578,240 578,114 596,114" fill="none" stroke="#1B5E20" stroke-width="1.4" marker-end="url(#m9g)"/>
+  <text x="568" y="166" text-anchor="end" class="f i halo" style="fill:#1B5E20;">[&gt; 0]</text>
+
+  <line x1="528" y1="270" x2="528" y2="344" stroke="#8A5A00" stroke-width="1.4" marker-end="url(#m9o)"/>
+  <text x="520" y="308" text-anchor="end" class="f i halo" style="fill:#8A5A00;">[== 0]</text>
+
+  <polyline points="434,375 212,375 212,158 310,158 310,146" fill="none" stroke="#8A5A00" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#m9o)"/>
+  <text x="278" y="368" text-anchor="middle" class="f i halo" style="fill:#8A5A00;">chonLaiNguon</text>
+
+  <line x1="681" y1="144" x2="681" y2="208" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+  <line x1="764" y1="240" x2="796" y2="240" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+
+  <line x1="870" y1="240" x2="906" y2="240" stroke="#1B5E20" stroke-width="1.4" marker-end="url(#m9g)"/>
+  <text x="888" y="232" text-anchor="middle" class="f i halo" style="fill:#1B5E20;">[OK]</text>
+
+  <polyline points="816,256 816,314 584,314 584,344" fill="none" stroke="#8A5A00" stroke-width="1.35" marker-end="url(#m9o)"/>
+  <text x="734" y="306" text-anchor="middle" class="f i halo" style="fill:#8A5A00;">[soHopLe == 0 / vừa bị ẩn]</text>
+
+  <line x1="834" y1="270" x2="834" y2="344" stroke="#991B1B" stroke-width="1.4" marker-end="url(#m9r)"/>
+  <text x="842" y="328" class="f i halo" style="fill:#991B1B;">[BiKhoa]</text>
+
+  <line x1="916" y1="216" x2="934" y2="216" stroke="#111" stroke-width="1.3" marker-end="url(#m9k)"/>
+  <line x1="916" y1="267" x2="934" y2="267" stroke="#111" stroke-width="1.3" marker-end="url(#m9k)"/>
+  <line x1="1080" y1="216" x2="1098" y2="216" stroke="#111" stroke-width="1.3" marker-end="url(#m9k)"/>
+  <line x1="1080" y1="267" x2="1098" y2="267" stroke="#111" stroke-width="1.3" marker-end="url(#m9k)"/>
+
+  <polyline points="1108,240 1134,240 1134,146" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+  <line x1="1176" y1="144" x2="1176" y2="464" stroke="#111" stroke-width="1.4" marker-end="url(#m9k)"/>
+</svg>

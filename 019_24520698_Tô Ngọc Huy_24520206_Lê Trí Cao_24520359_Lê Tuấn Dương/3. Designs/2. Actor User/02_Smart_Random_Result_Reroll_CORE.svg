@@ -1,20 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="475" viewBox="0 0 900 475">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
 <rect width="100%" height="100%" fill="#F7F7F4"/>
 <rect x="20" y="16" width="860" height="44" rx="8" fill="#1B4332"/>
-<text x="42" y="43" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#FFFFFF">GrabMeFood · V-RND-02 — Random Result &amp; Re-roll Exclude Panel (CORE)</text>
-<text x="860" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#D8F3DC">User | /random (Result)</text>
+<text x="40" y="43" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#FFFFFF">GrabMeFood · V-RND-02 — Kết quả Chọn ngẫu nhiên & Trạng thái rỗng (CORE)</text>
+<text x="862" y="43" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#D8F3DC">User | /random</text>
 <rect x="20" y="66" width="860" height="42" rx="6" fill="#FFFFFF" stroke="#D8DDD8"/>
-<text x="42" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
-<text x="200" y="92" font-family="Segoe UI, Arial" font-size="12" fill="#444444">Khám phá   ·   Tuyển chọn   ·   Bài viết   ·   Bộ sưu tập   ·   [Smart Random]   ·   Thông báo</text>
-<rect x="20" y="124" width="860" height="90" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.6"/>
-<text x="38" y="150" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Highlighted Decision Card</text>
-<text x="44" y="172" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• CƠM TẤM SƯỜN BÌ CHẢ — Quanh KTX khu A · 32.000đ (&lt;35k) · Đang mở cửa đến 21:00</text>
-<text x="44" y="192" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Trích từ bộ sưu tập: &#x27;Ăn trưa nhanh&#x27; · Không bị lặp trong 5 ngày qua</text>
-<rect x="20" y="228" width="860" height="90" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.6"/>
-<text x="38" y="254" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Primary Decision Actions</text>
-<text x="44" y="276" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• [ CHỐT ĂN QUÁN NÀY! ] (Ghi lịch sử Cooldown + mở Chi tiết / Google Maps)</text>
-<text x="44" y="296" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• [ BỎ QUA &amp; QUAY TIẾP ] (Tạm loại quán này khỏi phiên quay hiện tại · Còn 7 ứng viên)</text>
-<rect x="20" y="332" width="860" height="90" rx="8" fill="#FFFFFF" stroke="#D8DDD8" stroke-width="1.6"/>
-<text x="38" y="358" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#1B4332">Session Exclusion Tracker</text>
-<text x="44" y="380" font-family="Segoe UI, Arial" font-size="12" fill="#222222">• Đã bỏ qua trong phiên: 1 quán  |  Nút &#x27;Đặt lại danh sách đã bỏ qua&#x27; khi hết ứng viên</text>
+<text x="40" y="92" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1B4332">GRABMEFOOD</text>
+<text x="195" y="92" font-family="Segoe UI, Arial" font-size="11.5" fill="#333333">Khám phá  ·  Tuyển chọn  ·  Bài viết  ·  Bộ sưu tập  ·  [Random]  ·  Thông báo</text>
+<rect x="20" y="122" width="860" height="104" rx="8" fill="#EDF7F1" stroke="#2D6A4F" stroke-width="1.5"/><text x="38" y="146" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Trạng thái A — Thẻ Kết quả "Gợi ý dành cho bạn" (DaCoKetQua — REQ-06)</text><text x="44" y="168" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Hiển thị ảnh xem trước (SavedItemPreview), tên quán/món song ngữ VI/EN và nhãn loại (Quán đã lưu / Món đã lưu).</text><text x="44" y="188" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Nút chính: [ Mở trang chi tiết → ] (dẫn thẳng tới /quan/:slug hoặc /mon/:id có thực đơn món & bản đồ Google Maps).</text><text x="44" y="208" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Cho phép bấm [ Bắt đầu random ] lần tiếp theo (lượt sau có thể lặp lại kết quả trước theo BR-RND-03).</text><rect x="20" y="240" width="860" height="84" rx="8" fill="#FFFDF4" stroke="#8A6D3B" stroke-width="1.5"/><text x="38" y="264" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Trạng thái B — Tập ứng viên rỗng (DanhSachRong — REQ-07, REQ-19)</text><text x="44" y="286" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Thông báo rõ ràng: "Không có mục đã lưu khả dụng. Hãy lưu/chọn mục rồi thử lại."</text><text x="44" y="306" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Tuyệt đối không tự ý gợi ý mục chưa lưu hoặc quán/món vừa bị quản trị viên ẩn/xóa.</text><rect x="20" y="338" width="860" height="64" rx="8" fill="#FFFFFF" stroke="#CFD6CF" stroke-width="1.5"/><text x="38" y="362" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1B4332">Trạng thái C — Bị từ chối / Lỗi (BiTuChoi_Loi — REQ-20, REQ-N-02)</text><text x="44" y="384" font-family="Segoe UI, Arial" font-size="11.5" fill="#222222">• Nếu tài khoản vừa bị khóa (401/403) hoặc lỗi kết nối mạng: hiển thị thông báo rõ ràng kèm nút thử lại / đăng nhập lại.</text>
 </svg>

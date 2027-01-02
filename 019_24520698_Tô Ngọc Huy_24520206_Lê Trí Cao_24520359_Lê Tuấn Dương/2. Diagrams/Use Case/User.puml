@@ -1,26 +1,10 @@
 @startuml
-left to right direction
-actor "Registered User" as User
-rectangle "GrabMeFood System" {
-  usecase "Manage Account, Profile & Password" as UC1
-  usecase "Manage Private Collections (Restaurant/Dish)" as UC2
-  usecase "Save / Unsave Items Across Collections" as UC3
-  usecase "Execute Smart Context-Aware Random" as UC4
-  usecase "Filter by Area, Budget & Opening Hours" as UC4a
-  usecase "Random by 1+ Collections / All / Manual" as UC4b
-  usecase "Skip & Re-roll + History Cooldown (3-7d)" as UC4c
-  usecase "Confirm Choice & View Random History" as UC4d
-  usecase "Post / Reply / Edit / Delete Comments" as UC5
-  usecase "View & Mark Real-time Notifications" as UC6
-}
-User --> UC1
-User --> UC2
-User --> UC3
-User --> UC4
-UC4 ..> UC4a : <<include>>
-UC4 ..> UC4b : <<include>>
-UC4 ..> UC4c : <<extend>>
-UC4 ..> UC4d : <<extend>>
-User --> UC5
-User --> UC6
+title User Use Case (UC-01..UC-07 Release 1)
+actor NguoiDung
+NguoiDung --> (UC-01)
+NguoiDung --> (UC-02)
+NguoiDung --> (UC-04)
+NguoiDung --> (UC-06)
+NguoiDung --> (UC-07)
+(UC-05) ..> (UC-04) : <<extend>> [soUngVien == 0]
 @enduml

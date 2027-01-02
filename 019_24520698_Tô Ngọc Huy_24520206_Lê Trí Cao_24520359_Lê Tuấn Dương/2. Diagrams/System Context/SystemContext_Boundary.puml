@@ -1,39 +1,20 @@
-@startuml SystemContext_Boundary
-title System Boundary, Context Boundary & Gray Zone — GrabMeFood (SE357 Bài 1–3 & Bài 5)
-skinparam shadowing false
-
-package "Irrelevant Environment (Out of Scope)" #F1F5F9 {
-  [Food Delivery / Shipper]
-  [Online Payment / E-Wallet]
-  [Restaurant POS / Inventory]
+@startuml
+title GrabMeFood — System Context & Boundary (Release 1 vs. Deferred Release 2)
+rectangle "Hệ thống GrabMeFood (Release 1)" {
+  [1. Catalog (35 quán, 41 món, 13 khu vực)]
+  [2. Bộ sưu tập riêng tư (Quán / Món)]
+  [3. Chọn ngẫu nhiên 2 chế độ (Tất cả khử trùng / Tự chọn)]
+  [4. Cộng đồng 1 cấp & Thông báo Realtime]
+  [5. Quản trị & Khóa/Xóa tài khoản P3]
 }
-
-package "System Context (External Actors & Services)" #EFF6FF {
-  actor Guest
-  actor "Student / User" as User
-  actor Admin
-  cloud "Supabase Cloud\n(Auth, Data API, Storage, Realtime)" as Supa
-  cloud "Google Maps URL\n(External Directions)" as Maps
-  card "Decree 13/2023/ND-CP\n(Data Privacy)" as Law
-
-  package "Gray Zone (Future Release TBD)" #FEF3C7 {
-    [Group Spin / Vote]
-    [Weather-based Suggestion]
-  }
-
-  package "System Boundary: GrabMeFood Monolith" #ECFDF5 {
-    [Catalog & Search]
-    [Collections (Saved)]
-    [Smart Context-Aware Random\n(Core Focus)]
-    [Community Reviews & Notifications]
-    [Admin Moderation & Account Lock]
-  }
-}
-
-Guest --> [Catalog & Search]
-User --> [Smart Context-Aware Random\n(Core Focus)]
-User --> [Collections (Saved)]
-Admin --> [Admin Moderation & Account Lock]
-[Smart Context-Aware Random\n(Core Focus)] --> Supa
-[Smart Context-Aware Random\n(Core Focus)] ..> Maps : Open directions
+actor KhachVangLai
+actor NguoiDung
+actor QuanTriVien
+cloud "GoogleMaps (Embed & Link)" as Maps
+cloud "DichVuAuthEmail (Supabase Auth / OAuth / SMTP)" as Auth
+cloud "DichVuStorage (gmf-staging -> gmf-public)" as Stor
+note bottom
+  Hoãn Release 2 (AHP/DDP): REQ-15 (lọc ngân sách/giờ bán khuya, chống lặp, bỏ qua, theo bộ), REQ-16 (quay nhóm, thời tiết).
+  Ngoài phạm vi: Đặt bàn, giao hàng, thanh toán, chấm điểm 5 sao.
+end note
 @enduml

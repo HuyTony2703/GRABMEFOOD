@@ -1,55 +1,21 @@
 @startuml
-entity Area {
-  slug
-  name_vi / name_en
-}
-entity Restaurant {
-  name_vi / name_en
-  address, map_url
-  open_time, close_time
-  budget_tier (<35k/35-70k/>70k)
-  is_public
-}
-entity Dish {
-  name_vi / name_en
-  price_vnd
-  is_public
-}
-entity User {
-  email, display_name
-  is_admin, is_locked
-}
-entity Collection {
-  name
-  kind (restaurant | dish)
-}
-entity SavedItem {
-  target_kind, target_id
-  saved_at
-}
-entity RandomHistory {
-  target_kind, target_id
-  source_mode
-  applied_constraints
-  confirmed_at
-}
-entity RandomPreference {
-  cooldown_enabled
-  cooldown_days (3..7)
-  default_open_now_only
-}
-entity Comment {
-  body, parent_id (1-level)
-}
-entity Notification {
-  kind, message, read_at
-}
-Restaurant "0..*" -- "1..*" Area
-Restaurant "1" -- "0..*" Dish
-User "1" -- "0..*" Collection
-Collection "1" -- "0..*" SavedItem
-User "1" -- "0..*" RandomHistory
-User "1" -- "0..1" RandomPreference
-User "1" -- "0..*" Comment
-User "1" -- "0..*" Notification
+title GrabMeFood — Domain Diagram (Đồng bộ 15 bảng public Supabase)
+class TaiKhoan { +maTK; +email; +vaiTro; +trangThaiTK }
+class NguoiDung
+class QuanTriVien
+TaiKhoan <|-- NguoiDung
+TaiKhoan <|-- QuanTriVien
+class KhuVuc { +maKV; +slug; +tenVI; +tenEN }
+class QuanAn { +maQuan; +slug; +tenVI; +diaChi; +mapUrl; +trangThai; +nhanDemo }
+class MonAn { +maMon; +tenVI; +giaThamKhaoVND; +trangThai }
+class BoSuuTap { +maBST; +tenBST; +loaiMuc }
+class LuuMuc { +loaiDich; +maDich; +thoiDiemLuu; +dauKhongKhaDung }
+class PhienRandom { +maPhien; +loaiMuc; +cheDoNguon; +trangThai }
+class BinhLuan { +maBL; +noiDungChu; +maBLCha }
+class ThongBao { +maTB; +loaiSuKien; +daDoc; +khoaChongTrung }
+class BienNhanThaoTac { +maThaoTac; +trangThai }
+NguoiDung "1" -- "0..*" BoSuuTap
+BoSuuTap "1" -- "0..*" LuuMuc
+QuanAn "1" -- "1..*" MonAn
+QuanAn "0..*" -- "1..*" KhuVuc
 @enduml

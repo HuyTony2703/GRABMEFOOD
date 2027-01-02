@@ -1,115 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
-  <defs><style>
-    .f{font-family:"Times New Roman",Times,serif;fill:#111;}
-    .t{font-size:14.5px;font-weight:bold;} .s{font-size:12px;font-weight:bold;}
-    .x{font-size:11px;} .i{font-size:10.5px;font-style:italic;fill:#333;}
-  </style></defs>
-  <rect width="1100" height="540" fill="#FFF"/>
-  <rect x="8" y="8" width="1084" height="524" fill="#FFF" stroke="#222" stroke-width="1"/>
-  <text x="550" y="30" text-anchor="middle" class="f t">CÂY RỦI RO (R-02): ĐẾN QUÁN ĐƯỢC GỢI Ý NHƯNG KHÔNG ĂN ĐƯỢC (REQ-06, REQ-11, REQ-19)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540">
+  <defs>
+    <marker id="m1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#111"/>
+    </marker>
+    <marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="m1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1B5E20"/>
+    </marker>
+    <marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#8A5A00"/>
+    </marker>
+    <marker id="m1tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+    </marker>
+    <marker id="m1open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B365D" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .f{font-family:"Times New Roman",Times,serif;fill:#111;}
+      .t{font-size:15px;font-weight:bold;}
+      .sub{font-size:11.5px;font-style:italic;fill:#333;}
+      .s{font-size:12px;font-weight:bold;}
+      .x{font-size:11px;}
+      .xs{font-size:10.5px;}
+      .i{font-size:11px;font-style:italic;fill:#222;}
+      .g{font-size:10.5px;font-weight:bold;fill:#1B365D;}
+      .r{font-size:10.5px;font-style:italic;fill:#8B1E1E;}
+      .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:7px;stroke-linejoin:round;}
+      .halog{paint-order:stroke;stroke:#F8FAFC;stroke-width:5px;stroke-linejoin:round;}
+    </style>
+  </defs>
 
-  <!-- Root -->
-  <rect x="330" y="48" width="440" height="44" rx="4" fill="#E6E6E6" stroke="#111" stroke-width="1.8"/>
-  <text x="550" y="68" text-anchor="middle" class="f s">Sự cố gốc: Đến quán hệ thống gợi ý nhưng không ăn được</text>
-  <text x="550" y="84" text-anchor="middle" class="f i">(Quán đã đóng cửa, hết hàng hoặc bị quản trị viên ẩn/xóa)</text>
+  <rect width="1160" height="540" fill="#FFF"/>
+  <rect x="8" y="8" width="1144" height="524" fill="#FFF" stroke="#222"/>
+  <text x="580" y="32" text-anchor="middle" class="f t">CÂY RỦI RO CHO SỰ CỐ NGHIÊM TRỌNG NHẤT R-02 (REQ-05, REQ-08, REQ-19, REQ-N-01)</text>
+  <text x="580" y="50" text-anchor="middle" class="f sub">3 tầng · 2 cổng OR, 2 cổng AND · Tập cắt: {{A1}, {A2}, {B1, B2}, {C1, C2}} · Điểm hỏng đơn ưu tiên: A1, A2</text>
 
-  <!-- Root OR gate -->
-  <line x1="550" y1="92" x2="550" y2="112" stroke="#111" stroke-width="1.4"/>
-  <rect x="524" y="112" width="52" height="24" rx="10" fill="#FFF" stroke="#111" stroke-width="1.5"/>
-  <text x="550" y="128" text-anchor="middle" class="f s">OR</text>
+  <!-- Nút gốc sự cố -->
+  <rect x="330" y="64" width="500" height="54" rx="6" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="580" y="86" text-anchor="middle" class="f s" style="fill:#7F1D1D;">SỰ CỐ R-02: Hệ thống gợi ý trúng quán/món đã ẩn hoặc xóa</text>
+  <text x="580" y="104" text-anchor="middle" class="f x">(hoặc làm lộ tên/payload của mục đang ẩn trong tập Random)</text>
 
-  <!-- Branches to Level 1 -->
-  <line x1="550" y1="136" x2="550" y2="152" stroke="#111" stroke-width="1.3"/>
-  <line x1="190" y1="152" x2="910" y2="152" stroke="#111" stroke-width="1.3"/>
-  <line x1="190" y1="152" x2="190" y2="174" stroke="#111" stroke-width="1.3"/>
-  <line x1="550" y1="152" x2="550" y2="174" stroke="#111" stroke-width="1.3"/>
-  <line x1="910" y1="152" x2="910" y2="174" stroke="#111" stroke-width="1.3"/>
+  <!-- Cổng OR tầng trên -->
+  <polygon points="580,132 548,166 612,166" fill="#FEF7E0" stroke="#111" stroke-width="1.4"/>
+  <text x="580" y="159" text-anchor="middle" class="f s">OR</text>
+  <line x1="580" y1="132" x2="580" y2="120" stroke="#111" stroke-width="1.3" marker-end="url(#m1k)"/>
 
-  <!-- Level 1 boxes -->
-  <rect x="30" y="174" width="320" height="46" rx="4" fill="#F4F4F4" stroke="#111" stroke-width="1.4"/>
-  <text x="190" y="194" text-anchor="middle" class="f s">A. Thông tin giờ mở cửa/trạng thái sai lệch</text>
-  <text x="190" y="211" text-anchor="middle" class="f i">(Từ dẫn: AFTER, NO)</text>
+  <!-- 3 nhánh nguyên nhân tầng 2 -->
+  <line x1="560" y1="166" x2="200" y2="196" stroke="#111" stroke-width="1.3"/>
+  <line x1="580" y1="166" x2="580" y2="196" stroke="#111" stroke-width="1.3"/>
+  <line x1="600" y1="166" x2="960" y2="196" stroke="#111" stroke-width="1.3"/>
 
-  <rect x="390" y="174" width="320" height="46" rx="4" fill="#F4F4F4" stroke="#111" stroke-width="1.4"/>
-  <text x="550" y="194" text-anchor="middle" class="f s">B. Quán bị ẩn/xóa đồng thời lúc đang quay</text>
-  <text x="550" y="211" text-anchor="middle" class="f i">(Từ dẫn: BEFORE, NO)</text>
+  <rect x="40" y="196" width="320" height="54" rx="5" fill="#F8FAFC" stroke="#111" stroke-width="1.3"/>
+  <text x="200" y="218" text-anchor="middle" class="f s">Nhánh 1: Thiếu kiểm tra khả dụng</text>
+  <text x="200" y="236" text-anchor="middle" class="f x">trực tiếp tại thời điểm Random (NO)</text>
 
-  <rect x="750" y="174" width="320" height="46" rx="4" fill="#F4F4F4" stroke="#111" stroke-width="1.4"/>
-  <text x="910" y="194" text-anchor="middle" class="f s">C. Sinh viên không thấy cảnh báo đóng cửa</text>
-  <text x="910" y="211" text-anchor="middle" class="f i">(Từ dẫn: NO, LESS)</text>
+  <rect x="420" y="196" width="320" height="54" rx="5" fill="#F8FAFC" stroke="#111" stroke-width="1.3"/>
+  <text x="580" y="218" text-anchor="middle" class="f s">Nhánh 2: Admin ẩn/xóa quán đồng thời</text>
+  <text x="580" y="236" text-anchor="middle" class="f x">SAU khi client tải danh sách (AFTER)</text>
 
-  <!-- Gates Level 1 -->
-  <line x1="190" y1="220" x2="190" y2="240" stroke="#111" stroke-width="1.3"/>
-  <rect x="164" y="240" width="52" height="24" rx="10" fill="#FFF" stroke="#111" stroke-width="1.4"/>
-  <text x="190" y="256" text-anchor="middle" class="f s">OR</text>
+  <rect x="800" y="196" width="320" height="54" rx="5" fill="#F8FAFC" stroke="#111" stroke-width="1.3"/>
+  <text x="960" y="218" text-anchor="middle" class="f s">Nhánh 3: Món thuộc quán đang ẩn vẫn lọt</text>
+  <text x="960" y="236" text-anchor="middle" class="f x">vào tập quay loại Món (LESS)</text>
 
-  <line x1="550" y1="220" x2="550" y2="240" stroke="#111" stroke-width="1.3"/>
-  <rect x="520" y="240" width="60" height="24" rx="10" fill="#FFF" stroke="#111" stroke-width="1.4"/>
-  <text x="550" y="256" text-anchor="middle" class="f s">AND</text>
+  <!-- Các cổng tầng 2 -->
+  <polygon points="200,264 168,298 232,298" fill="#FEF7E0" stroke="#111" stroke-width="1.4"/>
+  <text x="200" y="291" text-anchor="middle" class="f s">OR</text>
+  <line x1="200" y1="264" x2="200" y2="252" stroke="#111" stroke-width="1.3" marker-end="url(#m1k)"/>
 
-  <line x1="910" y1="220" x2="910" y2="240" stroke="#111" stroke-width="1.3"/>
-  <rect x="880" y="240" width="60" height="24" rx="10" fill="#FFF" stroke="#111" stroke-width="1.4"/>
-  <text x="910" y="256" text-anchor="middle" class="f s">AND</text>
+  <rect x="548" y="266" width="64" height="32" rx="16" fill="#E6F4EA" stroke="#1B5E20" stroke-width="1.4"/>
+  <text x="580" y="287" text-anchor="middle" class="f s">AND</text>
+  <line x1="580" y1="266" x2="580" y2="252" stroke="#111" stroke-width="1.3" marker-end="url(#m1k)"/>
 
-  <!-- Connectors to Leaves -->
-  <line x1="190" y1="264" x2="190" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="104" y1="282" x2="276" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="104" y1="282" x2="104" y2="304" stroke="#111" stroke-width="1.3"/>
-  <line x1="276" y1="282" x2="276" y2="304" stroke="#111" stroke-width="1.3"/>
+  <rect x="928" y="266" width="64" height="32" rx="16" fill="#E6F4EA" stroke="#1B5E20" stroke-width="1.4"/>
+  <text x="960" y="287" text-anchor="middle" class="f s">AND</text>
+  <line x1="960" y1="266" x2="960" y2="252" stroke="#111" stroke-width="1.3" marker-end="url(#m1k)"/>
 
-  <line x1="550" y1="264" x2="550" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="464" y1="282" x2="636" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="464" y1="282" x2="464" y2="304" stroke="#111" stroke-width="1.3"/>
-  <line x1="636" y1="282" x2="636" y2="304" stroke="#111" stroke-width="1.3"/>
+  <!-- Đường nối nút lá -->
+  <line x1="184" y1="298" x2="115" y2="332" stroke="#111" stroke-width="1.2"/>
+  <line x1="216" y1="298" x2="290" y2="332" stroke="#111" stroke-width="1.2"/>
+  <line x1="564" y1="298" x2="485" y2="332" stroke="#111" stroke-width="1.2"/>
+  <line x1="596" y1="298" x2="670" y2="332" stroke="#111" stroke-width="1.2"/>
+  <line x1="944" y1="298" x2="865" y2="332" stroke="#111" stroke-width="1.2"/>
+  <line x1="976" y1="298" x2="1045" y2="332" stroke="#111" stroke-width="1.2"/>
 
-  <line x1="910" y1="264" x2="910" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="824" y1="282" x2="996" y2="282" stroke="#111" stroke-width="1.3"/>
-  <line x1="824" y1="282" x2="824" y2="304" stroke="#111" stroke-width="1.3"/>
-  <line x1="996" y1="282" x2="996" y2="304" stroke="#111" stroke-width="1.3"/>
+  <!-- 6 nút lá nguyên nhân gốc -->
+  <rect x="28" y="332" width="172" height="92" rx="5" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="114" y="352" text-anchor="middle" class="f s" style="fill:#7F1D1D;">A1 [Điểm hỏng đơn]</text>
+  <text x="114" y="370" text-anchor="middle" class="f xs">API /api/random chỉ đọc</text>
+  <text x="114" y="386" text-anchor="middle" class="f xs">saved_items mà KHÔNG</text>
+  <text x="114" y="402" text-anchor="middle" class="f xs">kiểm tra is_public</text>
 
-  <!-- Leaves: A1 & A2 highlighted as Single Points of Failure (thick double-feel border + light gray fill) -->
-  <rect x="24" y="304" width="160" height="96" rx="4" fill="#E6E6E6" stroke="#111" stroke-width="2.2"/>
-  <text x="104" y="324" text-anchor="middle" class="f s">A1 [Điểm hỏng đơn]</text>
-  <text x="104" y="342" text-anchor="middle" class="f x">Chủ quán đổi giờ/nghỉ</text>
-  <text x="104" y="358" text-anchor="middle" class="f x">bán nhưng hệ thống</text>
-  <text x="104" y="374" text-anchor="middle" class="f x">cập nhật AFTER sự kiện</text>
-  <text x="104" y="391" text-anchor="middle" class="f i">(Đối phó: CM1 / REQ-N-01)</text>
+  <rect x="208" y="332" width="172" height="92" rx="5" fill="#FCE8E6" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="294" y="352" text-anchor="middle" class="f s" style="fill:#7F1D1D;">A2 [Điểm hỏng đơn]</text>
+  <text x="294" y="370" text-anchor="middle" class="f xs">Lưu sẵn tên/payload</text>
+  <text x="294" y="386" text-anchor="middle" class="f xs">quán trong saved_items</text>
+  <text x="294" y="402" text-anchor="middle" class="f xs">làm lộ mục đã ẩn</text>
 
-  <rect x="196" y="304" width="160" height="96" rx="4" fill="#E6E6E6" stroke="#111" stroke-width="2.2"/>
-  <text x="276" y="324" text-anchor="middle" class="f s">A2 [Điểm hỏng đơn]</text>
-  <text x="276" y="342" text-anchor="middle" class="f x">NO xử lý chuyển ngày</text>
-  <text x="276" y="358" text-anchor="middle" class="f x">UTC+7 cho quán bán</text>
-  <text x="276" y="374" text-anchor="middle" class="f x">khuya qua 00:00</text>
-  <text x="276" y="391" text-anchor="middle" class="f i">(Đối phó: CM2 / REQ-N-02)</text>
+  <rect x="398" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+  <text x="484" y="352" text-anchor="middle" class="f s">B1 (AFTER)</text>
+  <text x="484" y="370" text-anchor="middle" class="f xs">Admin ẩn/xóa quán sau</text>
+  <text x="484" y="386" text-anchor="middle" class="f xs">khi SV mở trang</text>
+  <text x="484" y="402" text-anchor="middle" class="f xs">/random</text>
 
-  <rect x="384" y="304" width="160" height="96" rx="4" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-  <text x="464" y="324" text-anchor="middle" class="f s">B1</text>
-  <text x="464" y="342" text-anchor="middle" class="f x">Admin ẩn/xóa quán</text>
-  <text x="464" y="358" text-anchor="middle" class="f x">BEFORE sinh viên bấm</text>
-  <text x="464" y="374" text-anchor="middle" class="f x">chốt ăn trên phiên cũ</text>
+  <rect x="582" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+  <text x="668" y="352" text-anchor="middle" class="f s">B2 (NO)</text>
+  <text x="668" y="370" text-anchor="middle" class="f xs">Máy chủ không tái</text>
+  <text x="668" y="386" text-anchor="middle" class="f xs">kiểm trạng thái lúc</text>
+  <text x="668" y="402" text-anchor="middle" class="f xs">nhận lệnh quay</text>
 
-  <rect x="556" y="304" width="160" height="96" rx="4" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-  <text x="636" y="324" text-anchor="middle" class="f s">B2</text>
-  <text x="636" y="342" text-anchor="middle" class="f x">Hệ thống NO tái kiểm</text>
-  <text x="636" y="358" text-anchor="middle" class="f x">tra trạng thái công khai</text>
-  <text x="636" y="374" text-anchor="middle" class="f x">ngay lúc quay và chốt</text>
-  <text x="636" y="391" text-anchor="middle" class="f i">(Đối phó: CM2 / REQ-N-02)</text>
+  <rect x="774" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+  <text x="860" y="352" text-anchor="middle" class="f s">C1 (Trạng thái)</text>
+  <text x="860" y="370" text-anchor="middle" class="f xs">Admin ẩn quán cha</text>
+  <text x="860" y="386" text-anchor="middle" class="f xs">nhưng giữ cờ is_public</text>
+  <text x="860" y="402" text-anchor="middle" class="f xs">riêng của món = true</text>
 
-  <rect x="744" y="304" width="160" height="96" rx="4" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-  <text x="824" y="324" text-anchor="middle" class="f s">C1</text>
-  <text x="824" y="342" text-anchor="middle" class="f x">Sinh viên NO bật bộ</text>
-  <text x="824" y="358" text-anchor="middle" class="f x">lọc "Chỉ quán đang</text>
-  <text x="824" y="374" text-anchor="middle" class="f x">mở cửa" do sơ ý</text>
+  <rect x="958" y="332" width="172" height="92" rx="5" fill="#FFF" stroke="#111" stroke-width="1.3"/>
+  <text x="1044" y="352" text-anchor="middle" class="f s">C2 (LESS)</text>
+  <text x="1044" y="370" text-anchor="middle" class="f xs">Lọc loại Món chỉ kiểm</text>
+  <text x="1044" y="386" text-anchor="middle" class="f xs">món, quên kiểm trạng</text>
+  <text x="1044" y="402" text-anchor="middle" class="f xs">thái Quán cha</text>
 
-  <rect x="916" y="304" width="160" height="96" rx="4" fill="#FFF" stroke="#111" stroke-width="1.2"/>
-  <text x="996" y="324" text-anchor="middle" class="f s">C2</text>
-  <text x="996" y="342" text-anchor="middle" class="f x">Thẻ kết quả hiển thị</text>
-  <text x="996" y="358" text-anchor="middle" class="f x">LESS rõ nhãn trạng thái</text>
-  <text x="996" y="374" text-anchor="middle" class="f x">"Đã đóng cửa"</text>
-
-  <!-- Cut set box -->
-  <rect x="24" y="424" width="1052" height="90" rx="4" fill="#F8F8F8" stroke="#111" stroke-width="1.2"/>
-  <text x="40" y="448" class="f s">Tập cắt (Cut Set) dẫn xuất từ cây rủi ro (3 tầng, 2 cổng OR, 2 cổng AND):  { {A1}, {A2}, {B1, B2}, {C1, C2} }</text>
-  <text x="40" y="472" class="f x">• Điểm hỏng đơn (Single Point of Failure): {A1} và {A2} — chỉ cần một trong hai nguyên nhân này xảy ra là đủ gây ra sự cố gốc.</text>
-  <text x="40" y="494" class="f x">• Ưu tiên đối phó: Xử lý trực tiếp A1 bằng CM1 (mốc cập nhật + nút báo sai giờ/giá → REQ-N-01) và chặn đồng thời A2 + B2 bằng CM2 (→ REQ-N-02).</text>
+  <!-- Hộp phân tích tập cắt -->
+  <rect x="28" y="444" width="1102" height="72" rx="4" fill="#FAFAFA" stroke="#333" stroke-dasharray="5,3"/>
+  <text x="44" y="466" class="f s">PHÂN TÍCH TẬP CẮT (CUT SETS) VÀ BIỆN PHÁP ĐỐI PHÓ DDP (CM1 → REQ-N-01):</text>
+  <text x="44" y="486" class="f x">• 4 tập cắt tối tiểu: {{A1}, {A2}, {B1, B2}, {C1, C2}}. Trong đó A1 và A2 là hai ĐIỂM HỎNG ĐƠN (chỉ 1 nguyên nhân đủ gây sự cố) cần chặn đầu tiên.</text>
+  <text x="44" y="504" class="f x">• Biện pháp CM1 (sinh REQ-N-01): không lưu payload ẩn trong saved_items (chặn A2); tái kiểm is_public của cả Quán và Quán cha lúc đọc &amp; POST /api/random (chặn A1, B2, C2).</text>
 </svg>
