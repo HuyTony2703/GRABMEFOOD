@@ -1,7 +1,0 @@
-@startuml
-title Random Use Case (UC-04, UC-05 — Release 1)
-actor NguoiDung
-NguoiDung --> (UC-04: Chọn ngẫu nhiên 2 chế độ từ mục đã lưu)
-(UC-04: Chọn ngẫu nhiên 2 chế độ từ mục đã lưu) ..> (UC-03: Kiểm phiên & khóa) : <<include>>
-(UC-05: Xử lý trạng thái rỗng) ..> (UC-04: Chọn ngẫu nhiên 2 chế độ từ mục đã lưu) : <<extend>> [soUngVien == 0]
-@enduml

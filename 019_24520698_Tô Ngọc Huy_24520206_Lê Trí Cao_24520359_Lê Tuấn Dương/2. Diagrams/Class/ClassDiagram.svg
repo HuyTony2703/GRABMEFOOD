@@ -1,75 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
-  <style>
-    .f{font-family:"Times New Roman",Times,serif;fill:#111;}
-    .t{font-size:13.5px;font-weight:bold;} .s{font-size:11px;font-weight:bold;}
-    .x{font-size:9.8px;} .i{font-size:9.5px;font-style:italic;fill:#333;}
-  </style>
-  <rect width="1080" height="540" fill="#FFF"/><rect x="8" y="8" width="1064" height="524" fill="#FFF" stroke="#222"/>
-  <text x="540" y="29" text-anchor="middle" class="f t">CLASS DIAGRAM — KIẾN TRÚC MONOLITH GRABMEFOOD (5 MIỀN · 15 BẢNG SUPABASE RELEASE 1)</text>
-  <!-- 5 domain boxes -->
-  <rect x="24" y="48" width="320" height="196" fill="#F4F8FB" stroke="#1B365D" stroke-width="1.4"/>
-  <text x="184" y="66" text-anchor="middle" class="f s">1. Catalog Domain (7 bảng)</text>
-  <line x1="24" y1="72" x2="344" y2="72" stroke="#1B365D"/>
-  <text x="34" y="90" class="f s">Restaurant &lt;&lt;restaurants&gt;&gt;</text>
-  <text x="34" y="104" class="f x">- id, slug, nameVi/En, address, mapUrl, lat/lng, imageKey, isPublic</text>
-  <text x="34" y="122" class="f s">Dish &lt;&lt;dishes&gt;&gt;</text>
-  <text x="34" y="136" class="f x">- id, restaurantId, nameVi/En, priceVnd, imageKey, isPublic</text>
-  <text x="34" y="154" class="f s">Area &lt;&lt;areas, restaurant_areas&gt;&gt;</text>
-  <text x="34" y="168" class="f x">- id, slug, nameVi/En (13 khu vực)</text>
-  <text x="34" y="186" class="f s">Editorial &lt;&lt;articles, editorial_selections, selection_items&gt;&gt;</text>
-  <text x="34" y="200" class="f x">- id, slug, titleVi/En, isPublic</text>
-  <text x="34" y="220" class="f i">+ searchPublic(keyword, areaSlug): List&lt;Restaurant&gt;</text>
-  <text x="34" y="234" class="f i">+ isAvailable(kind, targetId): boolean (kiểm cả Quán cha)</text>
-
-  <rect x="380" y="48" width="320" height="196" fill="#EDF7F1" stroke="#1B4332" stroke-width="1.6"/>
-  <text x="540" y="66" text-anchor="middle" class="f s">2. Collection &amp; Random Domain (2 bảng)</text>
-  <line x1="380" y1="72" x2="700" y2="72" stroke="#1B4332"/>
-  <text x="390" y="90" class="f s">Collection &lt;&lt;collections&gt;&gt;</text>
-  <text x="390" y="104" class="f x">- id, ownerId, kind {restaurant|dish}, name</text>
-  <text x="390" y="122" class="f s">SavedItem &lt;&lt;saved_items&gt;&gt;</text>
-  <text x="390" y="136" class="f x">- collectionId, targetKind, targetId, savedAt (không FK cứng)</text>
-  <text x="390" y="156" class="f s">RandomService (POST /api/random)</text>
-  <text x="390" y="171" class="f x">+ listAvailableSaved(userId, kind): List&lt;SavedItem&gt;</text>
-  <text x="390" y="186" class="f x">+ deduplicateByTargetId(items): Set&lt;UUID&gt;</text>
-  <text x="390" y="201" class="f x">+ pickRandom(userId, kind, selectedIds?): RandomResult</text>
-  <text x="390" y="222" class="f i">Trả state: 'picked' | 'empty'; chặn 401 khi tài khoản bị khóa</text>
-
-  <rect x="736" y="48" width="320" height="196" fill="#FFFDF4" stroke="#7A5C00" stroke-width="1.4"/>
-  <text x="896" y="66" text-anchor="middle" class="f s">3. Community &amp; Notification (2 bảng)</text>
-  <line x1="736" y1="72" x2="1056" y2="72" stroke="#7A5C00"/>
-  <text x="746" y="90" class="f s">Comment &lt;&lt;comments&gt;&gt;</text>
-  <text x="746" y="104" class="f x">- id, authorId, targetKind, targetId, parentId (≤1 cấp), body</text>
-  <text x="746" y="118" class="f i">(Không có trường rating/score; xóa parent cascade replies)</text>
-  <text x="746" y="138" class="f s">Notification &lt;&lt;notifications&gt;&gt;</text>
-  <text x="746" y="152" class="f x">- id, recipientId, eventType (5 loại), targetPath, readAt, dedupKey</text>
-  <text x="746" y="172" class="f x">+ createReply(commentId, userId, body)</text>
-  <text x="746" y="187" class="f x">+ markRead(id) / markAllRead(userId)</text>
-  <text x="746" y="202" class="f x">+ broadcastActiveUsers(adminId, message)</text>
-  <text x="746" y="222" class="f i">Kênh Realtime Supabase tự cập nhật chuông chưa đọc</text>
-
-  <rect x="24" y="274" width="500" height="186" fill="#FCECEC" stroke="#9B1C1C" stroke-width="1.4"/>
-  <text x="274" y="292" text-anchor="middle" class="f s">4. Account &amp; Governance Domain (2 bảng: account_states, account_operations)</text>
-  <line x1="24" y1="298" x2="524" y2="298" stroke="#9B1C1C"/>
-  <text x="34" y="316" class="f s">AccountState &lt;&lt;account_states&gt;&gt;</text>
-  <text x="34" y="330" class="f x">- userId (FK auth.users), role {user|admin}, status {active|locked}</text>
-  <text x="34" y="348" class="f s">AccountOperation &lt;&lt;account_operations&gt;&gt;</text>
-  <text x="34" y="362" class="f x">- operationId, action {lock|unlock|delete}, state {pending|partial|complete}</text>
-  <text x="34" y="382" class="f x">+ lockAccountP3(adminId, targetUserId): Receipt (Auth Admin + RLS chặn JWT cũ)</text>
-  <text x="34" y="397" class="f x">+ deleteAccountMultiStep(adminId, targetUserId): Receipt (bảo vệ admin cuối)</text>
-  <text x="34" y="416" class="f i">Không lưu email/nội dung bình luận trong biên nhận; dọn sau 30 ngày kể từ complete</text>
-
-  <rect x="556" y="274" width="500" height="186" fill="#F6F4FA" stroke="#4B2E83" stroke-width="1.4"/>
-  <text x="806" y="292" text-anchor="middle" class="f s">5. Catalog Media &amp; Operations (2 bảng: catalog_assets, catalog_operations)</text>
-  <line x1="556" y1="298" x2="1056" y2="298" stroke="#4B2E83"/>
-  <text x="566" y="316" class="f s">CatalogAsset &lt;&lt;catalog_assets&gt;&gt; + Buckets (gmf-staging, gmf-public)</text>
-  <text x="566" y="330" class="f x">- assetKey, mimeType {JPEG|PNG}, sizeBytes (≤5 MiB), pixels (≤20 MP), status</text>
-  <text x="566" y="348" class="f s">CatalogOperation &lt;&lt;catalog_operations&gt;&gt;</text>
-  <text x="566" y="362" class="f x">- operationId, targetKind, targetId, state {pending|partial|complete}</text>
-  <text x="566" y="382" class="f x">+ validateAndPublishAsset(stagingKey): PublicUrl</text>
-  <text x="566" y="397" class="f x">+ hideOrDeleteCatalogItem(adminId, kind, id): Receipt (chặn đọc trước khi xóa)</text>
-  <text x="566" y="416" class="f i">Mở lại quán giữ nguyên is_public riêng từng món; xóa quán cascade món &amp; bình luận</text>
-
-  <rect x="24" y="476" width="1032" height="44" rx="4" fill="#FAFAFA" stroke="#444" stroke-dasharray="4,2"/>
-  <text x="38" y="495" class="f s">Đồng bộ 100% mã nguồn Spring Boot Monolith + Supabase Cloud (bdhavbwmxbttymerizvx):</text>
-  <text x="38" y="511" class="f x">Đúng 15 bảng public bật RLS + 2 Storage buckets. Không chứa lớp/bảng chưa triển khai (random_histories, random_preferences, Rating, bộ lọc giờ/giá).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="1055" viewBox="0 0 1230 1055">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="615.0" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F4E79">CLASS DIAGRAM — GrabMeFood Website (PostgreSQL &amp; Spring Boot Domain)</text>
+<rect x="30" y="60" width="262" height="160" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="30" y="60" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="161.0" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">auth.users (Supabase)</text>
+<line x1="30" y1="162" x2="292" y2="162" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="38" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="38" y="119" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ email : text</text>
+<text x="38" y="135" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ raw_user_meta_data : jsonb</text>
+<text x="38" y="151" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ banned_until : timestamptz</text>
+<text x="38" y="177" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ signInWithPassword()</text>
+<text x="38" y="193" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ signInWithOAuth()</text>
+<text x="38" y="209" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ updateUser()</text>
+<rect x="330" y="60" width="262" height="144" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="330" y="60" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="461.0" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">AccountState</text>
+<line x1="330" y1="162" x2="592" y2="162" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="338" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ user_id : uuid [PK,FK]</text>
+<text x="338" y="119" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_admin : boolean</text>
+<text x="338" y="135" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_locked : boolean</text>
+<text x="338" y="151" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ locked_at : timestamptz</text>
+<text x="338" y="177" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ isActive() : boolean</text>
+<text x="338" y="193" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ isAdmin() : boolean</text>
+<rect x="630" y="60" width="262" height="192" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="630" y="60" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="761.0" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">AccountOperation</text>
+<line x1="630" y1="194" x2="892" y2="194" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="638" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="638" y="119" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ actor_id : uuid</text>
+<text x="638" y="135" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_id : uuid</text>
+<text x="638" y="151" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ action : text</text>
+<text x="638" y="167" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ status : text</text>
+<text x="638" y="183" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ completed_at : timestamptz</text>
+<text x="638" y="209" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ beginOperation()</text>
+<text x="638" y="225" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ claimExecutor()</text>
+<text x="638" y="241" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ completeOperation()</text>
+<rect x="930" y="60" width="262" height="208" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="930" y="60" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="1061.0" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Notification</text>
+<line x1="930" y1="210" x2="1192" y2="210" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="938" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="938" y="119" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ recipient_id : uuid [FK]</text>
+<text x="938" y="135" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ kind : text</text>
+<text x="938" y="151" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ message_vi/en : text</text>
+<text x="938" y="167" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_kind/id : text/uuid</text>
+<text x="938" y="183" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ dedup_key : text</text>
+<text x="938" y="199" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ read_at : timestamptz</text>
+<text x="938" y="225" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ markRead()</text>
+<text x="938" y="241" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ markAllRead()</text>
+<text x="938" y="257" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ broadcastActive()</text>
+<rect x="30" y="310" width="262" height="176" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="30" y="310" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="161.0" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Collection</text>
+<line x1="30" y1="428" x2="292" y2="428" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="38" y="353" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="38" y="369" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ owner_id : uuid [FK]</text>
+<text x="38" y="385" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ kind : text</text>
+<text x="38" y="401" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ name : text</text>
+<text x="38" y="417" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ created_at : timestamptz</text>
+<text x="38" y="443" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ create()</text>
+<text x="38" y="459" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ rename()</text>
+<text x="38" y="475" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ delete()</text>
+<rect x="330" y="310" width="262" height="160" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="330" y="310" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="461.0" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">SavedItem</text>
+<line x1="330" y1="412" x2="592" y2="412" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="338" y="353" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ collection_id : uuid [PK,FK]</text>
+<text x="338" y="369" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_kind : text [PK,FK]</text>
+<text x="338" y="385" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_id : uuid [PK]</text>
+<text x="338" y="401" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ saved_at : timestamptz</text>
+<text x="338" y="427" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ saveTarget()</text>
+<text x="338" y="443" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ removeTarget()</text>
+<text x="338" y="459" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ pickRandom()</text>
+<rect x="630" y="310" width="262" height="208" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="630" y="310" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="761.0" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Comment</text>
+<line x1="630" y1="444" x2="892" y2="444" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="638" y="353" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="638" y="369" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ author_id : uuid [FK]</text>
+<text x="638" y="385" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_kind : text</text>
+<text x="638" y="401" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ target_id : uuid</text>
+<text x="638" y="417" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ parent_id : uuid [FK]</text>
+<text x="638" y="433" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ body : text</text>
+<text x="638" y="459" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ post()</text>
+<text x="638" y="475" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ reply()</text>
+<text x="638" y="491" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ editOwn()</text>
+<text x="638" y="507" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ delete()</text>
+<rect x="930" y="310" width="262" height="176" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="930" y="310" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="1061.0" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">CatalogAsset</text>
+<line x1="930" y1="428" x2="1192" y2="428" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="938" y="353" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="938" y="369" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ object_key : text [UQ]</text>
+<text x="938" y="385" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ content_type : text</text>
+<text x="938" y="401" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ state : text</text>
+<text x="938" y="417" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ created_at : timestamptz</text>
+<text x="938" y="443" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ validateImage()</text>
+<text x="938" y="459" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ publishSanitized()</text>
+<text x="938" y="475" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ cleanupUnref()</text>
+<rect x="30" y="560" width="262" height="128" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="30" y="560" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="161.0" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Area</text>
+<line x1="30" y1="662" x2="292" y2="662" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="38" y="603" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="38" y="619" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ slug : text [UQ]</text>
+<text x="38" y="635" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ name_vi / name_en : text</text>
+<text x="38" y="651" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ sort_order : int</text>
+<text x="38" y="677" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ listPublic()</text>
+<rect x="330" y="560" width="262" height="208" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="330" y="560" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="461.0" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Restaurant</text>
+<line x1="330" y1="710" x2="592" y2="710" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="338" y="603" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="338" y="619" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ slug : text [UQ]</text>
+<text x="338" y="635" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ name_vi / name_en : text</text>
+<text x="338" y="651" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ address : text</text>
+<text x="338" y="667" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ map_url / lat / lng</text>
+<text x="338" y="683" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ image_key : text</text>
+<text x="338" y="699" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_public : boolean</text>
+<text x="338" y="725" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ search()</text>
+<text x="338" y="741" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ toggleVisibility()</text>
+<text x="338" y="757" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ deleteLifecycle()</text>
+<rect x="630" y="560" width="262" height="176" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="630" y="560" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="761.0" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Dish</text>
+<line x1="630" y1="694" x2="892" y2="694" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="638" y="603" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="638" y="619" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ restaurant_id : uuid [FK]</text>
+<text x="638" y="635" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ name_vi / name_en : text</text>
+<text x="638" y="651" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ price_vnd : int</text>
+<text x="638" y="667" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ image_key : text</text>
+<text x="638" y="683" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_public : boolean</text>
+<text x="638" y="709" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ listByRestaurant()</text>
+<text x="638" y="725" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ toggleVisibility()</text>
+<rect x="930" y="560" width="262" height="192" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="930" y="560" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="1061.0" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">CatalogOperation</text>
+<line x1="930" y1="694" x2="1192" y2="694" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="938" y="603" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="938" y="619" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ actor_id : uuid</text>
+<text x="938" y="635" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ kind / target_id</text>
+<text x="938" y="651" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ action : text</text>
+<text x="938" y="667" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ asset_id : uuid [FK]</text>
+<text x="938" y="683" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ status : text</text>
+<text x="938" y="709" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ reservePublish()</text>
+<text x="938" y="725" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ reserveDelete()</text>
+<text x="938" y="741" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ readReceipt()</text>
+<rect x="30" y="825" width="262" height="128" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="30" y="825" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="161.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">RestaurantArea</text>
+<line x1="30" y1="911" x2="292" y2="911" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="38" y="868" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ restaurant_id : uuid [PK,FK]</text>
+<text x="38" y="884" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ area_id : uuid [PK,FK]</text>
+<text x="38" y="900" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ created_at : timestamptz</text>
+<text x="38" y="926" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ linkArea()</text>
+<text x="38" y="942" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ unlinkArea()</text>
+<rect x="330" y="825" width="262" height="176" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="330" y="825" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="461.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">Article</text>
+<line x1="330" y1="959" x2="592" y2="959" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="338" y="868" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="338" y="884" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ slug : text [UQ]</text>
+<text x="338" y="900" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ title_vi / title_en : text</text>
+<text x="338" y="916" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ body_vi / body_en : text</text>
+<text x="338" y="932" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ image_key : text</text>
+<text x="338" y="948" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_public : boolean</text>
+<text x="338" y="974" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ viewBySlug()</text>
+<text x="338" y="990" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ toggleVisibility()</text>
+<rect x="630" y="825" width="262" height="160" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="630" y="825" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="761.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">EditorialSelection</text>
+<line x1="630" y1="959" x2="892" y2="959" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="638" y="868" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ id : uuid [PK]</text>
+<text x="638" y="884" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ slug : text [UQ]</text>
+<text x="638" y="900" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ title_vi / title_en : text</text>
+<text x="638" y="916" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ sort_order : int</text>
+<text x="638" y="932" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ image_key : text</text>
+<text x="638" y="948" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ is_public : boolean</text>
+<text x="638" y="974" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ viewCurated()</text>
+<rect x="930" y="825" width="262" height="160" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.4"/>
+<rect x="930" y="825" width="262" height="28" fill="#4F81BD" stroke="#1F4E79" stroke-width="1.4"/>
+<text x="1061.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">SelectionItem</text>
+<line x1="930" y1="927" x2="1192" y2="927" stroke="#1F4E79" stroke-width="1.1"/>
+<text x="938" y="868" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ selection_id : uuid [PK,FK]</text>
+<text x="938" y="884" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ item_kind : text [PK]</text>
+<text x="938" y="900" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ item_id : uuid [PK]</text>
+<text x="938" y="916" font-family="Consolas, monospace" font-size="10.5" fill="#111">+ position : int</text>
+<text x="938" y="942" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ addItem()</text>
+<text x="938" y="958" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ reorder()</text>
+<text x="938" y="974" font-family="Consolas, monospace" font-size="10.5" fill="#1F4E79">+ removeItem()</text>
+<line x1="292" y1="140.0" x2="330" y2="132.0" stroke="#333" stroke-width="1.3"/>
+<text x="298" y="135.0" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="308" y="127.0" font-family="Arial, sans-serif" font-size="10" fill="#222">0..1</text>
+<line x1="161.0" y1="220" x2="161.0" y2="310" stroke="#333" stroke-width="1.3"/>
+<text x="167.0" y="234" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="167.0" y="304" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<line x1="292" y1="398.0" x2="330" y2="390.0" stroke="#333" stroke-width="1.3"/>
+<text x="298" y="393.0" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="308" y="385.0" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<line x1="161.0" y1="688" x2="161.0" y2="825" stroke="#333" stroke-width="1.3"/>
+<text x="167.0" y="702" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="167.0" y="819" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<line x1="592" y1="664.0" x2="630" y2="648.0" stroke="#333" stroke-width="1.3"/>
+<text x="598" y="659.0" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="608" y="643.0" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<line x1="892" y1="905.0" x2="930" y2="905.0" stroke="#333" stroke-width="1.3"/>
+<text x="898" y="900.0" font-family="Arial, sans-serif" font-size="10" fill="#222">1</text>
+<text x="908" y="900.0" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<line x1="1061.0" y1="486" x2="1061.0" y2="560" stroke="#333" stroke-width="1.3"/>
+<text x="1067.0" y="500" font-family="Arial, sans-serif" font-size="10" fill="#222">0..1</text>
+<text x="1067.0" y="554" font-family="Arial, sans-serif" font-size="10" fill="#222">0..*</text>
+<path d="M 330 748 L 292 845" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="592" y1="110" x2="630" y2="110" stroke="#555" stroke-width="1.2" stroke-dasharray="5,3"/>
 </svg>
